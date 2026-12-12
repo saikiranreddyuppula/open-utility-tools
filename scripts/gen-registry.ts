@@ -47,6 +47,7 @@ interface RawConfig {
   relatedTools?: string[];
   loadWasm?: boolean;
   hidden?: boolean;
+  websiteOnly?: boolean;
 }
 
 async function main() {
@@ -138,6 +139,7 @@ function serializeMeta(m: RawConfig): string {
   };
   if (m.loadWasm) obj.loadWasm = true;
   if (m.hidden) obj.hidden = true;
+  if (m.websiteOnly) obj.websiteOnly = true;
   return JSON.stringify(obj);
 }
 

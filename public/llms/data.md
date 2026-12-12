@@ -2,7 +2,7 @@
 
 > JSON, CSV, YAML — format, validate, convert
 
-98 tools. Each runs entirely in the browser.
+111 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/data/
 
@@ -10,6 +10,7 @@ Hub: https://www.openutilitytools.com/categories/data/
 
 - [ASCII Box Table from CSV](https://www.openutilitytools.com/tools/ascii-table-from-csv/): Render CSV as a bordered ASCII or Unicode box-drawing table for READMEs, code comments, and terminals.
 - [CSV Add Row Numbers](https://www.openutilitytools.com/tools/csv-add-row-numbers/): Prepend or append a sequential ID / row-number column to a CSV with a configurable start, step, padding, and prefix/suffix.
+- [CSV Change Report](https://www.openutilitytools.com/tools/table-reconcile/): Find inserted, removed and edited records by ID even when rows move.
 - [CSV Column Math](https://www.openutilitytools.com/tools/csv-column-math/): Add a computed column to a CSV using an arithmetic expression over existing numeric columns, evaluated safely without eval.
 - [CSV Column Selector](https://www.openutilitytools.com/tools/csv-column-selector/): Keep, drop, or reorder CSV columns by header name or index.
 - [CSV Column Statistics](https://www.openutilitytools.com/tools/csv-column-stats/): Compute per-column statistics (type, count, nulls, distinct, min/max, mean, median, std-dev) for every column in a CSV.
@@ -19,6 +20,7 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [CSV Fill Blank Cells](https://www.openutilitytools.com/tools/csv-fill-blanks/): Fill empty cells in a CSV by forward-fill, back-fill, a constant value, or per-column mean/median.
 - [CSV Group-By Aggregator](https://www.openutilitytools.com/tools/data-csv-group-by-aggregate/): Group CSV rows by a column and compute count, sum, avg, min, and max on another.
 - [CSV Header Renamer](https://www.openutilitytools.com/tools/csv-rename-headers/): Rename, reorder, and apply naming-convention transforms to CSV column headers.
+- [CSV Lookup Join](https://www.openutilitytools.com/tools/csv-lookup-join/): Append columns from a lookup table by matching a named key.
 - [CSV Merge Columns](https://www.openutilitytools.com/tools/csv-merge-columns/): Concatenate two or more CSV columns into a single column using a chosen separator and template.
 - [CSV Pivot Table Builder](https://www.openutilitytools.com/tools/csv-pivot-table/): Build a spreadsheet-style pivot table from CSV by choosing row, column, and value fields with an aggregation.
 - [CSV Row Filter](https://www.openutilitytools.com/tools/csv-filter-rows/): Keep or drop CSV rows that match conditions on chosen columns (equals, contains, regex, numeric ranges).
@@ -31,9 +33,12 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [CSV to NDJSON](https://www.openutilitytools.com/tools/csv-to-ndjson/): Convert CSV with a header row into newline-delimited JSON (one JSON object per line).
 - [CSV to SQL INSERT](https://www.openutilitytools.com/tools/csv-to-sql/): Generate SQL INSERT statements from CSV with a configurable table name and quoting.
 - [CSV Transpose](https://www.openutilitytools.com/tools/csv-transpose/): Swap rows and columns of a CSV so the first column becomes the header row and vice versa.
+- [CSV Unpivot](https://www.openutilitytools.com/tools/csv-unpivot/): Turn measurement columns into rows and preserve identifier columns.
 - [CSV Viewer](https://www.openutilitytools.com/tools/csv-viewer/): Paste CSV and view it as a sortable, searchable table.
 - [Delimited Column Reorder](https://www.openutilitytools.com/tools/data-tsv-column-reorder/): Reorders, drops, or duplicates columns in CSV/TSV data by index or header name.
+- [Dependency Build Order](https://www.openutilitytools.com/tools/topological-batches/): Group dependent jobs into parallel stages and flag blocked work.
 - [Fixed-Width to CSV](https://www.openutilitytools.com/tools/fixed-width-to-csv/): Parse fixed-width / column-aligned text into CSV by defining field widths or cut positions.
+- [Histogram Quantile Estimate](https://www.openutilitytools.com/tools/histogram-quantile/): Estimate a quantile from cumulative monitoring buckets when raw samples are unavailable.
 - [HTML Table to CSV](https://www.openutilitytools.com/tools/html-table-to-csv/): Extract one or all <table> elements from pasted HTML into CSV.
 - [HTML Table to JSON](https://www.openutilitytools.com/tools/html-table-to-json/): Convert an HTML <table> into a JSON array of objects keyed by the header row.
 - [JSON Array Chunker](https://www.openutilitytools.com/tools/data-json-array-chunk/): Split a large JSON array into fixed-size chunks of smaller arrays.
@@ -91,6 +96,8 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [JSON Validator](https://www.openutilitytools.com/tools/json-validator/): Validate JSON and pinpoint the exact line, column, and reason for any syntax error.
 - [JSONC / JSON5 to JSON](https://www.openutilitytools.com/tools/jsonc-to-json/): Strip comments and trailing commas from JSONC or JSON5 to produce strict, valid JSON.
 - [JSONL Record Deduplicator](https://www.openutilitytools.com/tools/data-jsonl-deduplicate/): Remove duplicate JSON objects from JSON Lines input, optionally keyed by selected fields.
+- [LCOV Missing Lines](https://www.openutilitytools.com/tools/lcov-uncovered/): Locate untested lines and see line coverage per source file.
+- [Log Pattern Counter](https://www.openutilitytools.com/tools/log-template-counter/): Group repeated log messages with changing timestamps, IDs and numbers.
 - [Markdown Front Matter Extractor](https://www.openutilitytools.com/tools/data-yaml-frontmatter-extractor/): Splits Markdown into its YAML/TOML front matter and body, and parses the front matter to JSON.
 - [Markdown Table Formatter](https://www.openutilitytools.com/tools/markdown-table-formatter/): Reformat a messy Markdown table into clean column-aligned pipes with chosen alignment.
 - [Markdown Table to JSON](https://www.openutilitytools.com/tools/markdown-table-to-json/): Convert a Markdown table into a JSON array of objects keyed by the header row.
@@ -98,11 +105,17 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [NDJSON to CSV](https://www.openutilitytools.com/tools/ndjson-to-csv/): Convert newline-delimited JSON objects into a CSV table with a unified header.
 - [NDJSON to JSON Array](https://www.openutilitytools.com/tools/ndjson-to-json-array/): Convert NDJSON / JSON Lines to a single JSON array and back.
 - [Nested JSON to Flat CSV](https://www.openutilitytools.com/tools/data-json-to-csv-flat-nested/): Flatten an array of nested JSON objects into CSV using dot-path column headers.
+- [npm Duplicate Versions](https://www.openutilitytools.com/tools/npm-version-skew/): Find dependencies installed at multiple versions in a package-lock file.
+- [Request Latency Percentiles](https://www.openutilitytools.com/tools/request-percentiles/): Measure tail latency and the share of requests within a target.
+- [SPDX License Inventory](https://www.openutilitytools.com/tools/spdx-license-inventory/): Group SPDX packages by declared license and flag missing declarations.
 - [SQL CREATE TABLE from CSV](https://www.openutilitytools.com/tools/sql-create-table-from-csv/): Generate a CREATE TABLE statement (with inferred column types) from a CSV header and sample rows.
 - [SQL CREATE TABLE from JSON](https://www.openutilitytools.com/tools/sql-create-table-from-json/): Generate a CREATE TABLE statement by inferring columns and types from a JSON array of objects.
 - [SQL Formatter](https://www.openutilitytools.com/tools/sql-formatter/): Format and indent SQL queries with keyword casing.
 - [SQL INSERT from JSON](https://www.openutilitytools.com/tools/sql-insert-from-json/): Generate INSERT statements from a JSON array of objects with type-aware value quoting.
 - [SQL SELECT Builder](https://www.openutilitytools.com/tools/sql-select-builder/): Visually build a SELECT query with columns, WHERE conditions, ORDER BY, and LIMIT, then copy the SQL.
 - [SQL UPDATE Builder](https://www.openutilitytools.com/tools/sql-update-builder/): Build a safe parameterized UPDATE statement from column=value pairs and WHERE conditions.
+- [Time Series Gap Finder](https://www.openutilitytools.com/tools/sample-gaps/): Find holes, duplicates and off-grid times in a timestamp series.
+- [Trace Waterfall](https://www.openutilitytools.com/tools/trace-waterfall/): Visualize overlapping operations and measure active versus idle time.
+- [Translation Key Checker](https://www.openutilitytools.com/tools/translation-parity/): Compare nested language files for missing keys and mismatched placeholders.
 - [TSV to Markdown Table](https://www.openutilitytools.com/tools/data-tsv-to-markdown-table/): Convert tab-separated values into a GitHub-flavored Markdown table.
 - [YAML Anchor & Alias Expander](https://www.openutilitytools.com/tools/data-yaml-anchor-expander/): Resolve YAML anchors and aliases by inlining their referenced values.

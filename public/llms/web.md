@@ -2,7 +2,7 @@
 
 > URLs, headers, CSS, references
 
-188 tools. Each runs entirely in the browser.
+198 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/web/
 
@@ -19,12 +19,14 @@ Hub: https://www.openutilitytools.com/categories/web/
 - [Basic Auth Generator](https://www.openutilitytools.com/tools/basic-auth-generator/): Build an HTTP Basic Authorization header from a username and password.
 - [BEM Class Name Generator](https://www.openutilitytools.com/tools/web-bem-class-generator/): Generate Block__Element--Modifier CSS class names from block, element and modifier inputs with HTML/CSS preview.
 - [BIMI Record Checker](https://www.openutilitytools.com/tools/bimi-record-checker/): Inspect BIMI TXT records for version, logo URL, authority URL, and deployment checklist.
+- [Bundle Size Budget](https://www.openutilitytools.com/tools/bundle-budget/): Compare shipped asset sizes to a shared budget and find growth by file.
 - [Cache-Control Builder](https://www.openutilitytools.com/tools/web-cache-control-builder/): Compose and explain a Cache-Control header from caching directive checkboxes and durations.
 - [Cache-Control Header Explainer](https://www.openutilitytools.com/tools/web-http-cache-header-explainer/): Break down a Cache-Control header and explain each directive and its effect.
 - [Chmod Calculator](https://www.openutilitytools.com/tools/chmod-calculator/): Toggle Unix permission bits and get the octal + symbolic chmod value.
 - [CIDR / IP Range Calculator](https://www.openutilitytools.com/tools/web-cidr-calculator/): Expand an IPv4/IPv6 CIDR block into network, broadcast, mask, and host range.
 - [CloudEvents Validator](https://www.openutilitytools.com/tools/cloudevents-validator/): Validate a CloudEvents JSON event for required attributes and common content-type issues.
 - [Common Regex Patterns Library](https://www.openutilitytools.com/tools/web-regex-pattern-library/): Searchable reference of ready-to-copy regex patterns for emails, URLs, IPs, dates, and other common validations.
+- [Container Image Reference](https://www.openutilitytools.com/tools/container-image-reference/): Separate Docker image names into registry, repository, tag and digest.
 - [Content-Disposition Builder](https://www.openutilitytools.com/tools/web-content-disposition-builder/): Build and parse Content-Disposition headers with RFC 5987 filename encoding.
 - [Content-Security-Policy Builder](https://www.openutilitytools.com/tools/web-csp-builder/): Build a CSP header from per-directive source lists with keyword and nonce/hash helpers.
 - [Content-Security-Policy Linter](https://www.openutilitytools.com/tools/web-content-security-policy-linter/): Parses a CSP header string and flags unsafe or redundant directives.
@@ -76,6 +78,9 @@ Hub: https://www.openutilitytools.com/categories/web/
 - [Email Obfuscator](https://www.openutilitytools.com/tools/email-obfuscator/): Obfuscate an email address (entities / JS) to deter scrapers.
 - [ETag & Conditional Request Builder](https://www.openutilitytools.com/tools/web-etag-conditional-builder/): Generate ETag values and matching If-None-Match / If-Modified-Since request headers.
 - [Favicon Link Tags Generator](https://www.openutilitytools.com/tools/web-favicon-link-generator/): Generate the full set of favicon and app-icon link tags for all platforms.
+- [Feature Rollout Sample](https://www.openutilitytools.com/tools/feature-rollout/): Preview stable percentage cohorts for a gradual feature release.
+- [File Glob Preview](https://www.openutilitytools.com/tools/glob-preview/): Preview which project paths match a file pattern.
+- [Git Change Summary](https://www.openutilitytools.com/tools/git-churn/): Summarize lines added and removed by directory, with binary file counts.
 - [GraphQL Introspection Viewer](https://www.openutilitytools.com/tools/graphql-introspection-viewer/): Summarize GraphQL introspection JSON types, queries, mutations, interfaces, and scalars.
 - [GraphQL Operation Complexity Estimator](https://www.openutilitytools.com/tools/graphql-operation-complexity-estimator/): Estimate GraphQL query depth, field count, aliases, fragments, and repeated selections.
 - [GraphQL Variables Validator](https://www.openutilitytools.com/tools/graphql-variables-validator/): Compare GraphQL variable definitions with a variables JSON payload.
@@ -132,6 +137,7 @@ Hub: https://www.openutilitytools.com/categories/web/
 - [OpenAPI Security Scheme Inspector](https://www.openutilitytools.com/tools/openapi-security-scheme-inspector/): Summarize API keys, HTTP auth, OAuth flows, OpenID Connect URLs, and operation security.
 - [OpenAPI Validator & Linter](https://www.openutilitytools.com/tools/openapi-validator-linter/): Validate common OpenAPI structure and flag missing info, paths, responses, and schemas.
 - [Permissions-Policy Builder](https://www.openutilitytools.com/tools/web-permissions-policy-builder/): Build a Permissions-Policy (Feature-Policy) header from per-feature allowlists.
+- [Pod Capacity Planner](https://www.openutilitytools.com/tools/pod-bin-capacity/): Estimate identical pods per node and identify the limiting resource.
 - [Postman Collection Viewer](https://www.openutilitytools.com/tools/postman-collection-viewer/): Summarize a Postman collection without importing it into Postman.
 - [Protobuf JSON Converter](https://www.openutilitytools.com/tools/protobuf-json-converter/): Normalize protobuf JSON field names and scalar wrappers for debugging.
 - [PX ↔ REM Converter](https://www.openutilitytools.com/tools/px-rem-converter/): Convert between px, rem and em given a configurable root font size.
@@ -171,11 +177,13 @@ Hub: https://www.openutilitytools.com/categories/web/
 - [Set-Cookie Header Builder](https://www.openutilitytools.com/tools/web-set-cookie-builder/): Build a syntactically correct Set-Cookie header from name, value, and attribute toggles.
 - [Set-Cookie String Builder](https://www.openutilitytools.com/tools/web-cookie-string-builder/): Build a Set-Cookie header from name, value and attributes with validation.
 - [Shell Argument Escaper](https://www.openutilitytools.com/tools/web-shell-arg-escaper/): Safely quote and escape strings for bash, sh, PowerShell, or cmd.exe.
+- [SLO Error Budget](https://www.openutilitytools.com/tools/slo-error-budget/): Calculate remaining failed requests and budget burn for a request SLO.
 - [Slugify Variants Comparator](https://www.openutilitytools.com/tools/web-slugify-variants/): Generate multiple slug styles (kebab, snake, dot, path, GitHub-anchor) from one input at once for comparison.
 - [SOAP Envelope Builder](https://www.openutilitytools.com/tools/soap-envelope-builder/): Build SOAP 1.1 or 1.2 envelopes from namespace, operation, and body XML.
 - [SOAP Fault Parser](https://www.openutilitytools.com/tools/soap-fault-parser/): Parse SOAP 1.1/1.2 faults into code, reason, actor/node, role, and detail.
 - [SOAP Request Debugger](https://www.openutilitytools.com/tools/soap-request-debugger/): Inspect SOAP HTTP headers, envelope version, operation, and body payload.
 - [SOAPAction Header Builder](https://www.openutilitytools.com/tools/soap-action-header-builder/): Build SOAPAction and Content-Type headers for SOAP 1.1 or 1.2 requests.
+- [Source Map Lookup](https://www.openutilitytools.com/tools/source-map-lookup/): Resolve a generated line and column to an original source position.
 - [SPF Flattening Analyzer](https://www.openutilitytools.com/tools/spf-flattening-analyzer/): Count SPF mechanisms and estimate DNS lookup pressure before flattening.
 - [SPF Record Builder](https://www.openutilitytools.com/tools/spf-record-builder/): Build SPF TXT records from mechanisms, includes, IPv4, IPv6, and all-policy.
 - [Text Data URI Builder](https://www.openutilitytools.com/tools/web-data-uri-builder-text/): Build a data: URI from pasted text with MIME type, charset, and base64 options.
@@ -190,9 +198,11 @@ Hub: https://www.openutilitytools.com/categories/web/
 - [User-Agent Parser](https://www.openutilitytools.com/tools/user-agent-parser/): Parse a User-Agent string into browser, engine, OS and device.
 - [User-Agent String Builder](https://www.openutilitytools.com/tools/web-user-agent-builder/): Compose a browser User-Agent string from platform, engine, and version selectors.
 - [Webhook Retry Schedule Calculator](https://www.openutilitytools.com/tools/webhook-retry-schedule-calculator/): Model webhook retry attempts using delay, multiplier, jitter, and max delay.
+- [Worker Pool Sizing](https://www.openutilitytools.com/tools/worker-capacity/): Estimate steady-state concurrency and the time needed to drain a backlog.
 - [WSDL Operation Explorer](https://www.openutilitytools.com/tools/wsdl-operation-explorer/): Parse WSDL XML and list services, ports, bindings, operations, and messages.
 - [WSDL to Sample SOAP](https://www.openutilitytools.com/tools/wsdl-to-sample-soap/): Generate a starter SOAP envelope for a selected operation name.
 - [WWW-Authenticate Parser](https://www.openutilitytools.com/tools/web-www-authenticate-parser/): Parse WWW-Authenticate / Authorization challenge headers into scheme and parameters.
 - [XML Formatter](https://www.openutilitytools.com/tools/web-xml-formatter/): Pretty-print and indent minified XML, or minify verbose XML by stripping whitespace between tags, with self-closing tag handling.
+- [XML Sitemap Builder](https://www.openutilitytools.com/tools/sitemap-xml/): Create a deduplicated sitemap from same-origin page URLs.
 - [XML to JSON (DOM)](https://www.openutilitytools.com/tools/web-xml-to-json/): Convert an XML document into a structured JSON object, mapping elements, attributes, and text content with a predictable convention.
 - [Z-Index Scale Generator](https://www.openutilitytools.com/tools/web-z-index-scale-generator/): Generate a documented z-index scale with named layers as CSS variables or a Sass/JS map to avoid stacking chaos.

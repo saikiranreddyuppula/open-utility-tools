@@ -1235,6 +1235,14 @@
       "types": "./dist/tools/crypto/pbkdf2-key-derivation.d.ts",
       "import": "./dist/tools/crypto/pbkdf2-key-derivation.js"
     },
+    "./tools/crypto/pqc-signature-check": {
+      "types": "./dist/tools/crypto/pqc-signature-check.d.ts",
+      "import": "./dist/tools/crypto/pqc-signature-check.js"
+    },
+    "./tools/crypto/pqc-standards-lab": {
+      "types": "./dist/tools/crypto/pqc-standards-lab.d.ts",
+      "import": "./dist/tools/crypto/pqc-standards-lab.js"
+    },
     "./tools/crypto/random-bytes-generator": {
       "types": "./dist/tools/crypto/random-bytes-generator.d.ts",
       "import": "./dist/tools/crypto/random-bytes-generator.js"
@@ -1258,6 +1266,10 @@
     "./tools/crypto/scrypt-style-kdf-params": {
       "types": "./dist/tools/crypto/scrypt-style-kdf-params.d.ts",
       "import": "./dist/tools/crypto/scrypt-style-kdf-params.js"
+    },
+    "./tools/crypto/secret-scanner-redactor": {
+      "types": "./dist/tools/crypto/secret-scanner-redactor.d.ts",
+      "import": "./dist/tools/crypto/secret-scanner-redactor.js"
     },
     "./tools/crypto/sha-multi-hash-text": {
       "types": "./dist/tools/crypto/sha-multi-hash-text.d.ts",
@@ -1335,6 +1347,10 @@
       "types": "./dist/tools/data/csv-filter-rows.d.ts",
       "import": "./dist/tools/data/csv-filter-rows.js"
     },
+    "./tools/data/csv-lookup-join": {
+      "types": "./dist/tools/data/csv-lookup-join.d.ts",
+      "import": "./dist/tools/data/csv-lookup-join.js"
+    },
     "./tools/data/csv-merge-columns": {
       "types": "./dist/tools/data/csv-merge-columns.d.ts",
       "import": "./dist/tools/data/csv-merge-columns.js"
@@ -1382,6 +1398,10 @@
     "./tools/data/csv-transpose": {
       "types": "./dist/tools/data/csv-transpose.d.ts",
       "import": "./dist/tools/data/csv-transpose.js"
+    },
+    "./tools/data/csv-unpivot": {
+      "types": "./dist/tools/data/csv-unpivot.d.ts",
+      "import": "./dist/tools/data/csv-unpivot.js"
     },
     "./tools/data/csv-viewer": {
       "types": "./dist/tools/data/csv-viewer.d.ts",
@@ -1438,6 +1458,10 @@
     "./tools/data/fixed-width-to-csv": {
       "types": "./dist/tools/data/fixed-width-to-csv.d.ts",
       "import": "./dist/tools/data/fixed-width-to-csv.js"
+    },
+    "./tools/data/histogram-quantile": {
+      "types": "./dist/tools/data/histogram-quantile.d.ts",
+      "import": "./dist/tools/data/histogram-quantile.js"
     },
     "./tools/data/html-table-to-csv": {
       "types": "./dist/tools/data/html-table-to-csv.d.ts",
@@ -1647,6 +1671,14 @@
       "types": "./dist/tools/data/jsonc-to-json.d.ts",
       "import": "./dist/tools/data/jsonc-to-json.js"
     },
+    "./tools/data/lcov-uncovered": {
+      "types": "./dist/tools/data/lcov-uncovered.d.ts",
+      "import": "./dist/tools/data/lcov-uncovered.js"
+    },
+    "./tools/data/log-template-counter": {
+      "types": "./dist/tools/data/log-template-counter.d.ts",
+      "import": "./dist/tools/data/log-template-counter.js"
+    },
     "./tools/data/markdown-table-formatter": {
       "types": "./dist/tools/data/markdown-table-formatter.d.ts",
       "import": "./dist/tools/data/markdown-table-formatter.js"
@@ -1666,6 +1698,22 @@
     "./tools/data/ndjson-to-json-array": {
       "types": "./dist/tools/data/ndjson-to-json-array.d.ts",
       "import": "./dist/tools/data/ndjson-to-json-array.js"
+    },
+    "./tools/data/npm-version-skew": {
+      "types": "./dist/tools/data/npm-version-skew.d.ts",
+      "import": "./dist/tools/data/npm-version-skew.js"
+    },
+    "./tools/data/request-percentiles": {
+      "types": "./dist/tools/data/request-percentiles.d.ts",
+      "import": "./dist/tools/data/request-percentiles.js"
+    },
+    "./tools/data/sample-gaps": {
+      "types": "./dist/tools/data/sample-gaps.d.ts",
+      "import": "./dist/tools/data/sample-gaps.js"
+    },
+    "./tools/data/spdx-license-inventory": {
+      "types": "./dist/tools/data/spdx-license-inventory.d.ts",
+      "import": "./dist/tools/data/spdx-license-inventory.js"
     },
     "./tools/data/sql-create-table-from-csv": {
       "types": "./dist/tools/data/sql-create-table-from-csv.d.ts",
@@ -1690,6 +1738,22 @@
     "./tools/data/sql-update-builder": {
       "types": "./dist/tools/data/sql-update-builder.d.ts",
       "import": "./dist/tools/data/sql-update-builder.js"
+    },
+    "./tools/data/table-reconcile": {
+      "types": "./dist/tools/data/table-reconcile.d.ts",
+      "import": "./dist/tools/data/table-reconcile.js"
+    },
+    "./tools/data/topological-batches": {
+      "types": "./dist/tools/data/topological-batches.d.ts",
+      "import": "./dist/tools/data/topological-batches.js"
+    },
+    "./tools/data/trace-waterfall": {
+      "types": "./dist/tools/data/trace-waterfall.d.ts",
+      "import": "./dist/tools/data/trace-waterfall.js"
+    },
+    "./tools/data/translation-parity": {
+      "types": "./dist/tools/data/translation-parity.d.ts",
+      "import": "./dist/tools/data/translation-parity.js"
     },
     "./tools/encoding/ascii85": {
       "types": "./dist/tools/encoding/ascii85.d.ts",
@@ -1899,6 +1963,10 @@
       "types": "./dist/tools/encoding/html-entities.d.ts",
       "import": "./dist/tools/encoding/html-entities.js"
     },
+    "./tools/encoding/magic-decoder": {
+      "types": "./dist/tools/encoding/magic-decoder.d.ts",
+      "import": "./dist/tools/encoding/magic-decoder.js"
+    },
     "./tools/encoding/protobuf-binary-decoder": {
       "types": "./dist/tools/encoding/protobuf-binary-decoder.d.ts",
       "import": "./dist/tools/encoding/protobuf-binary-decoder.js"
@@ -1918,6 +1986,10 @@
     "./tools/generators/bic-swift-test-generator": {
       "types": "./dist/tools/generators/bic-swift-test-generator.d.ts",
       "import": "./dist/tools/generators/bic-swift-test-generator.js"
+    },
+    "./tools/generators/calendar-invite": {
+      "types": "./dist/tools/generators/calendar-invite.d.ts",
+      "import": "./dist/tools/generators/calendar-invite.js"
     },
     "./tools/generators/crontab-recipe-generator": {
       "types": "./dist/tools/generators/crontab-recipe-generator.d.ts",
@@ -2147,6 +2219,14 @@
       "types": "./dist/tools/generators/random-username-generator.d.ts",
       "import": "./dist/tools/generators/random-username-generator.js"
     },
+    "./tools/generators/round-robin-fixtures": {
+      "types": "./dist/tools/generators/round-robin-fixtures.d.ts",
+      "import": "./dist/tools/generators/round-robin-fixtures.js"
+    },
+    "./tools/generators/seating-groups": {
+      "types": "./dist/tools/generators/seating-groups.d.ts",
+      "import": "./dist/tools/generators/seating-groups.js"
+    },
     "./tools/generators/snowflake-id-generator": {
       "types": "./dist/tools/generators/snowflake-id-generator.d.ts",
       "import": "./dist/tools/generators/snowflake-id-generator.js"
@@ -2363,6 +2443,10 @@
       "types": "./dist/tools/math/angle-converter.d.ts",
       "import": "./dist/tools/math/angle-converter.js"
     },
+    "./tools/math/appliance-energy-cost": {
+      "types": "./dist/tools/math/appliance-energy-cost.d.ts",
+      "import": "./dist/tools/math/appliance-energy-cost.js"
+    },
     "./tools/math/arbitrary-base-converter": {
       "types": "./dist/tools/math/arbitrary-base-converter.d.ts",
       "import": "./dist/tools/math/arbitrary-base-converter.js"
@@ -2395,6 +2479,10 @@
       "types": "./dist/tools/math/bmi-calculator.d.ts",
       "import": "./dist/tools/math/bmi-calculator.js"
     },
+    "./tools/math/bread-formula": {
+      "types": "./dist/tools/math/bread-formula.d.ts",
+      "import": "./dist/tools/math/bread-formula.js"
+    },
     "./tools/math/break-even-calculator": {
       "types": "./dist/tools/math/break-even-calculator.d.ts",
       "import": "./dist/tools/math/break-even-calculator.js"
@@ -2406,6 +2494,10 @@
     "./tools/math/circle-calculator": {
       "types": "./dist/tools/math/circle-calculator.d.ts",
       "import": "./dist/tools/math/circle-calculator.js"
+    },
+    "./tools/math/coffee-brew-ratio": {
+      "types": "./dist/tools/math/coffee-brew-ratio.d.ts",
+      "import": "./dist/tools/math/coffee-brew-ratio.js"
     },
     "./tools/math/collatz-calculator": {
       "types": "./dist/tools/math/collatz-calculator.d.ts",
@@ -2434,6 +2526,10 @@
     "./tools/math/currency-split-calculator": {
       "types": "./dist/tools/math/currency-split-calculator.d.ts",
       "import": "./dist/tools/math/currency-split-calculator.js"
+    },
+    "./tools/math/cut-list-optimizer": {
+      "types": "./dist/tools/math/cut-list-optimizer.d.ts",
+      "import": "./dist/tools/math/cut-list-optimizer.js"
     },
     "./tools/math/data-rate-converter": {
       "types": "./dist/tools/math/data-rate-converter.d.ts",
@@ -2479,6 +2575,10 @@
       "types": "./dist/tools/math/engineering-notation-converter.d.ts",
       "import": "./dist/tools/math/engineering-notation-converter.js"
     },
+    "./tools/math/ev-charge-plan": {
+      "types": "./dist/tools/math/ev-charge-plan.d.ts",
+      "import": "./dist/tools/math/ev-charge-plan.js"
+    },
     "./tools/math/exponent-power-calculator": {
       "types": "./dist/tools/math/exponent-power-calculator.d.ts",
       "import": "./dist/tools/math/exponent-power-calculator.js"
@@ -2503,6 +2603,10 @@
       "types": "./dist/tools/math/fibonacci-calculator.d.ts",
       "import": "./dist/tools/math/fibonacci-calculator.js"
     },
+    "./tools/math/final-exam-target": {
+      "types": "./dist/tools/math/final-exam-target.d.ts",
+      "import": "./dist/tools/math/final-exam-target.js"
+    },
     "./tools/math/fixed-point-converter": {
       "types": "./dist/tools/math/fixed-point-converter.d.ts",
       "import": "./dist/tools/math/fixed-point-converter.js"
@@ -2522,6 +2626,10 @@
     "./tools/math/fuel-economy-converter": {
       "types": "./dist/tools/math/fuel-economy-converter.d.ts",
       "import": "./dist/tools/math/fuel-economy-converter.js"
+    },
+    "./tools/math/garden-bed-fill": {
+      "types": "./dist/tools/math/garden-bed-fill.d.ts",
+      "import": "./dist/tools/math/garden-bed-fill.js"
     },
     "./tools/math/gcd-lcm": {
       "types": "./dist/tools/math/gcd-lcm.d.ts",
@@ -2639,6 +2747,10 @@
       "types": "./dist/tools/math/pace-calculator.d.ts",
       "import": "./dist/tools/math/pace-calculator.js"
     },
+    "./tools/math/paint-shopping-list": {
+      "types": "./dist/tools/math/paint-shopping-list.d.ts",
+      "import": "./dist/tools/math/paint-shopping-list.js"
+    },
     "./tools/math/percent-change": {
       "types": "./dist/tools/math/percent-change.d.ts",
       "import": "./dist/tools/math/percent-change.js"
@@ -2711,6 +2823,10 @@
       "types": "./dist/tools/math/ratio-proportion-solver.d.ts",
       "import": "./dist/tools/math/ratio-proportion-solver.js"
     },
+    "./tools/math/recipe-scaler": {
+      "types": "./dist/tools/math/recipe-scaler.d.ts",
+      "import": "./dist/tools/math/recipe-scaler.js"
+    },
     "./tools/math/rectangle-square-calculator": {
       "types": "./dist/tools/math/rectangle-square-calculator.d.ts",
       "import": "./dist/tools/math/rectangle-square-calculator.js"
@@ -2723,6 +2839,10 @@
       "types": "./dist/tools/math/repeating-decimal-to-fraction.d.ts",
       "import": "./dist/tools/math/repeating-decimal-to-fraction.js"
     },
+    "./tools/math/road-trip-cost": {
+      "types": "./dist/tools/math/road-trip-cost.d.ts",
+      "import": "./dist/tools/math/road-trip-cost.js"
+    },
     "./tools/math/roi-calculator": {
       "types": "./dist/tools/math/roi-calculator.d.ts",
       "import": "./dist/tools/math/roi-calculator.js"
@@ -2734,6 +2854,10 @@
     "./tools/math/roman-numerals": {
       "types": "./dist/tools/math/roman-numerals.d.ts",
       "import": "./dist/tools/math/roman-numerals.js"
+    },
+    "./tools/math/roommate-rent": {
+      "types": "./dist/tools/math/roommate-rent.d.ts",
+      "import": "./dist/tools/math/roommate-rent.js"
     },
     "./tools/math/rounding-calculator": {
       "types": "./dist/tools/math/rounding-calculator.d.ts",
@@ -2775,6 +2899,14 @@
       "types": "./dist/tools/math/statistics.d.ts",
       "import": "./dist/tools/math/statistics.js"
     },
+    "./tools/math/subscription-calendar": {
+      "types": "./dist/tools/math/subscription-calendar.d.ts",
+      "import": "./dist/tools/math/subscription-calendar.js"
+    },
+    "./tools/math/tile-layout": {
+      "types": "./dist/tools/math/tile-layout.d.ts",
+      "import": "./dist/tools/math/tile-layout.js"
+    },
     "./tools/math/tip-split-calculator": {
       "types": "./dist/tools/math/tip-split-calculator.d.ts",
       "import": "./dist/tools/math/tip-split-calculator.js"
@@ -2786,6 +2918,10 @@
     "./tools/math/triangle-solver": {
       "types": "./dist/tools/math/triangle-solver.d.ts",
       "import": "./dist/tools/math/triangle-solver.js"
+    },
+    "./tools/math/trip-settlement": {
+      "types": "./dist/tools/math/trip-settlement.d.ts",
+      "import": "./dist/tools/math/trip-settlement.js"
     },
     "./tools/math/twos-complement-converter": {
       "types": "./dist/tools/math/twos-complement-converter.d.ts",
@@ -2807,6 +2943,14 @@
       "types": "./dist/tools/math/vector-calculator-2d-3d.d.ts",
       "import": "./dist/tools/math/vector-calculator-2d-3d.js"
     },
+    "./tools/math/wall-gallery-spacing": {
+      "types": "./dist/tools/math/wall-gallery-spacing.d.ts",
+      "import": "./dist/tools/math/wall-gallery-spacing.js"
+    },
+    "./tools/math/water-tank-balance": {
+      "types": "./dist/tools/math/water-tank-balance.d.ts",
+      "import": "./dist/tools/math/water-tank-balance.js"
+    },
     "./tools/math/weighted-average-calculator": {
       "types": "./dist/tools/math/weighted-average-calculator.d.ts",
       "import": "./dist/tools/math/weighted-average-calculator.js"
@@ -2814,6 +2958,10 @@
     "./tools/math/z-score-calculator": {
       "types": "./dist/tools/math/z-score-calculator.d.ts",
       "import": "./dist/tools/math/z-score-calculator.js"
+    },
+    "./tools/pdf/image-to-pdf": {
+      "types": "./dist/tools/pdf/image-to-pdf.d.ts",
+      "import": "./dist/tools/pdf/image-to-pdf.js"
     },
     "./tools/pdf/merge-pdf": {
       "types": "./dist/tools/pdf/merge-pdf.d.ts",
@@ -2951,6 +3099,10 @@
       "types": "./dist/tools/text/fuzzy-dedupe-lines.d.ts",
       "import": "./dist/tools/text/fuzzy-dedupe-lines.js"
     },
+    "./tools/text/grocery-combiner": {
+      "types": "./dist/tools/text/grocery-combiner.d.ts",
+      "import": "./dist/tools/text/grocery-combiner.js"
+    },
     "./tools/text/gunning-fog-index": {
       "types": "./dist/tools/text/gunning-fog-index.d.ts",
       "import": "./dist/tools/text/gunning-fog-index.js"
@@ -3002,6 +3154,10 @@
     "./tools/text/markdown-list-renumber": {
       "types": "./dist/tools/text/markdown-list-renumber.d.ts",
       "import": "./dist/tools/text/markdown-list-renumber.js"
+    },
+    "./tools/text/markdown-reference-audit": {
+      "types": "./dist/tools/text/markdown-reference-audit.d.ts",
+      "import": "./dist/tools/text/markdown-reference-audit.js"
     },
     "./tools/text/morse-code": {
       "types": "./dist/tools/text/morse-code.d.ts",
@@ -3055,6 +3211,10 @@
       "types": "./dist/tools/text/random-name-generator.d.ts",
       "import": "./dist/tools/text/random-name-generator.js"
     },
+    "./tools/text/ranked-choice-count": {
+      "types": "./dist/tools/text/ranked-choice-count.d.ts",
+      "import": "./dist/tools/text/ranked-choice-count.js"
+    },
     "./tools/text/reading-time-estimator": {
       "types": "./dist/tools/text/reading-time-estimator.d.ts",
       "import": "./dist/tools/text/reading-time-estimator.js"
@@ -3062,6 +3222,10 @@
     "./tools/text/regex-tester": {
       "types": "./dist/tools/text/regex-tester.d.ts",
       "import": "./dist/tools/text/regex-tester.js"
+    },
+    "./tools/text/release-note-grouper": {
+      "types": "./dist/tools/text/release-note-grouper.d.ts",
+      "import": "./dist/tools/text/release-note-grouper.js"
     },
     "./tools/text/remove-accents": {
       "types": "./dist/tools/text/remove-accents.d.ts",
@@ -3279,6 +3443,10 @@
       "types": "./dist/tools/time/business-days-calculator.d.ts",
       "import": "./dist/tools/time/business-days-calculator.js"
     },
+    "./tools/time/calendar-free-slots": {
+      "types": "./dist/tools/time/calendar-free-slots.d.ts",
+      "import": "./dist/tools/time/calendar-free-slots.js"
+    },
     "./tools/time/countdown-timer-builder": {
       "types": "./dist/tools/time/countdown-timer-builder.d.ts",
       "import": "./dist/tools/time/countdown-timer-builder.js"
@@ -3339,6 +3507,10 @@
       "types": "./dist/tools/time/days-until.d.ts",
       "import": "./dist/tools/time/days-until.js"
     },
+    "./tools/time/deadline-backplanner": {
+      "types": "./dist/tools/time/deadline-backplanner.d.ts",
+      "import": "./dist/tools/time/deadline-backplanner.js"
+    },
     "./tools/time/duration-humanizer": {
       "types": "./dist/tools/time/duration-humanizer.d.ts",
       "import": "./dist/tools/time/duration-humanizer.js"
@@ -3350,6 +3522,10 @@
     "./tools/time/epoch-precision-converter": {
       "types": "./dist/tools/time/epoch-precision-converter.d.ts",
       "import": "./dist/tools/time/epoch-precision-converter.js"
+    },
+    "./tools/time/event-run-sheet": {
+      "types": "./dist/tools/time/event-run-sheet.d.ts",
+      "import": "./dist/tools/time/event-run-sheet.js"
     },
     "./tools/time/fixed-offset-timezone-math": {
       "types": "./dist/tools/time/fixed-offset-timezone-math.d.ts",
@@ -3406,6 +3582,10 @@
     "./tools/time/strftime-playground": {
       "types": "./dist/tools/time/strftime-playground.d.ts",
       "import": "./dist/tools/time/strftime-playground.js"
+    },
+    "./tools/time/subtitle-sync": {
+      "types": "./dist/tools/time/subtitle-sync.d.ts",
+      "import": "./dist/tools/time/subtitle-sync.js"
     },
     "./tools/time/time-12-24-converter": {
       "types": "./dist/tools/time/time-12-24-converter.d.ts",
@@ -3515,6 +3695,10 @@
       "types": "./dist/tools/web/bimi-record-checker.d.ts",
       "import": "./dist/tools/web/bimi-record-checker.js"
     },
+    "./tools/web/bundle-budget": {
+      "types": "./dist/tools/web/bundle-budget.d.ts",
+      "import": "./dist/tools/web/bundle-budget.js"
+    },
     "./tools/web/chmod-calculator": {
       "types": "./dist/tools/web/chmod-calculator.d.ts",
       "import": "./dist/tools/web/chmod-calculator.js"
@@ -3522,6 +3706,10 @@
     "./tools/web/cloudevents-validator": {
       "types": "./dist/tools/web/cloudevents-validator.d.ts",
       "import": "./dist/tools/web/cloudevents-validator.js"
+    },
+    "./tools/web/container-image-reference": {
+      "types": "./dist/tools/web/container-image-reference.d.ts",
+      "import": "./dist/tools/web/container-image-reference.js"
     },
     "./tools/web/cookie-parser": {
       "types": "./dist/tools/web/cookie-parser.d.ts",
@@ -3562,6 +3750,18 @@
     "./tools/web/email-obfuscator": {
       "types": "./dist/tools/web/email-obfuscator.d.ts",
       "import": "./dist/tools/web/email-obfuscator.js"
+    },
+    "./tools/web/feature-rollout": {
+      "types": "./dist/tools/web/feature-rollout.d.ts",
+      "import": "./dist/tools/web/feature-rollout.js"
+    },
+    "./tools/web/git-churn": {
+      "types": "./dist/tools/web/git-churn.d.ts",
+      "import": "./dist/tools/web/git-churn.js"
+    },
+    "./tools/web/glob-preview": {
+      "types": "./dist/tools/web/glob-preview.d.ts",
+      "import": "./dist/tools/web/glob-preview.js"
     },
     "./tools/web/graphql-introspection-viewer": {
       "types": "./dist/tools/web/graphql-introspection-viewer.d.ts",
@@ -3667,6 +3867,10 @@
       "types": "./dist/tools/web/openapi-validator-linter.d.ts",
       "import": "./dist/tools/web/openapi-validator-linter.js"
     },
+    "./tools/web/pod-bin-capacity": {
+      "types": "./dist/tools/web/pod-bin-capacity.d.ts",
+      "import": "./dist/tools/web/pod-bin-capacity.js"
+    },
     "./tools/web/postman-collection-viewer": {
       "types": "./dist/tools/web/postman-collection-viewer.d.ts",
       "import": "./dist/tools/web/postman-collection-viewer.js"
@@ -3743,6 +3947,14 @@
       "types": "./dist/tools/web/server-sent-events-event-parser.d.ts",
       "import": "./dist/tools/web/server-sent-events-event-parser.js"
     },
+    "./tools/web/sitemap-xml": {
+      "types": "./dist/tools/web/sitemap-xml.d.ts",
+      "import": "./dist/tools/web/sitemap-xml.js"
+    },
+    "./tools/web/slo-error-budget": {
+      "types": "./dist/tools/web/slo-error-budget.d.ts",
+      "import": "./dist/tools/web/slo-error-budget.js"
+    },
     "./tools/web/soap-action-header-builder": {
       "types": "./dist/tools/web/soap-action-header-builder.d.ts",
       "import": "./dist/tools/web/soap-action-header-builder.js"
@@ -3758,6 +3970,10 @@
     "./tools/web/soap-request-debugger": {
       "types": "./dist/tools/web/soap-request-debugger.d.ts",
       "import": "./dist/tools/web/soap-request-debugger.js"
+    },
+    "./tools/web/source-map-lookup": {
+      "types": "./dist/tools/web/source-map-lookup.d.ts",
+      "import": "./dist/tools/web/source-map-lookup.js"
     },
     "./tools/web/spf-flattening-analyzer": {
       "types": "./dist/tools/web/spf-flattening-analyzer.d.ts",
@@ -4238,6 +4454,10 @@
     "./tools/web/webhook-retry-schedule-calculator": {
       "types": "./dist/tools/web/webhook-retry-schedule-calculator.d.ts",
       "import": "./dist/tools/web/webhook-retry-schedule-calculator.js"
+    },
+    "./tools/web/worker-capacity": {
+      "types": "./dist/tools/web/worker-capacity.d.ts",
+      "import": "./dist/tools/web/worker-capacity.js"
     },
     "./tools/web/wsdl-operation-explorer": {
       "types": "./dist/tools/web/wsdl-operation-explorer.d.ts",

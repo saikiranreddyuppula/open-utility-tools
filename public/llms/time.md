@@ -2,7 +2,7 @@
 
 > Timestamps, timezones, durations
 
-56 tools. Each runs entirely in the browser.
+60 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/time/
 
@@ -29,11 +29,14 @@ Hub: https://www.openutilitytools.com/categories/time/
 - [Day Percentage Elapsed](https://www.openutilitytools.com/tools/day-percentage-elapsed/): Show how much of a day, week, month, year, hour, or minute has elapsed for a given moment.
 - [Days Between in Many Units](https://www.openutilitytools.com/tools/days-between-units/): Measure the span between two datetimes simultaneously in years, months, weeks, days, hours, minutes, and seconds.
 - [Days Until Date](https://www.openutilitytools.com/tools/days-until/): Count the exact days, weeks, hours, and minutes between today and a target future or past date.
+- [Deadline Backplanner](https://www.openutilitytools.com/tools/deadline-backplanner/): Schedule consecutive tasks backwards from a fixed deadline.
 - [Duration Humanizer](https://www.openutilitytools.com/tools/duration-humanizer/): Turn a raw number of seconds or milliseconds into a human phrase like '2 days, 3 hours, 5 minutes'.
 - [Duration String Parser](https://www.openutilitytools.com/tools/duration-parser/): Parse human duration text like '1h30m', '2 days 4 hours', or '90s' into total seconds and milliseconds.
 - [Epoch Precision Converter](https://www.openutilitytools.com/tools/epoch-precision-converter/): Convert a Unix timestamp between seconds, milliseconds, microseconds, and nanoseconds with auto-detection.
+- [Event Run Sheet](https://www.openutilitytools.com/tools/event-run-sheet/): Build a timed running order with gaps between activities.
 - [Fixed UTC Offset Converter](https://www.openutilitytools.com/tools/fixed-offset-timezone-math/): Convert a datetime across fixed UTC offsets (e.g. +05:30 to -08:00) without DST guessing.
 - [Fixed-Offset Meeting Planner](https://www.openutilitytools.com/tools/time-zone-meeting-planner/): See one meeting time across multiple fixed UTC offsets to find an overlap.
+- [Free Time Finder](https://www.openutilitytools.com/tools/calendar-free-slots/): Find uninterrupted time between appointments in a daily window.
 - [ISO 8601 Duration Parser](https://www.openutilitytools.com/tools/iso-duration-parser/): Parse ISO 8601 duration strings like P1Y2M10DT2H30M into total seconds and a human-readable breakdown.
 - [ISO 8601 Parser](https://www.openutilitytools.com/tools/iso-8601-parser/): Break down an ISO 8601 date-time string into its components (year, month, day, hour, offset, week) and validate it.
 - [ISO Week Date Converter](https://www.openutilitytools.com/tools/iso-week-date-converter/): Convert between a calendar date and its ISO-8601 week-date form (YYYY-Www-D).
@@ -50,6 +53,7 @@ Hub: https://www.openutilitytools.com/categories/time/
 - [Relative Time Formatter](https://www.openutilitytools.com/tools/relative-time-formatter/): Turn a timestamp or date into human-friendly relative phrasing like '3 hours ago' or 'in 2 days' across locales.
 - [SMPTE Timecode / Frames Converter](https://www.openutilitytools.com/tools/time-timecode-frames-converter/): Converts between SMPTE timecode (HH:MM:SS:FF) and total frame counts at a chosen frame rate.
 - [strftime Format Playground](https://www.openutilitytools.com/tools/strftime-playground/): Apply a C/Python strftime format string to a chosen datetime and see the rendered output live.
+- [Subtitle Timing Repair](https://www.openutilitytools.com/tools/subtitle-sync/): Correct a fixed subtitle delay or gradual drift in an SRT file.
 - [Time Duration Arithmetic](https://www.openutilitytools.com/tools/time-time-duration-arithmetic/): Adds and subtracts a list of HH:MM:SS durations and shows the running and total result.
 - [Time Epoch Rollover Checker](https://www.openutilitytools.com/tools/unix-rollover-checker/): Show key time-storage overflow dates (Year 2038, 2-digit Y2K, 32-bit, 64-bit limits).
 - [Time Unit Converter](https://www.openutilitytools.com/tools/time-unit-converter/): Convert a value between nanoseconds, microseconds, milliseconds, seconds, minutes, hours, and days.

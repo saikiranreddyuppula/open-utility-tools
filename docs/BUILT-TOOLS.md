@@ -1,22 +1,22 @@
 # Built Tools
 
-Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **982 tools** across 12 categories — 11 use Rust/WASM. All run 100% client-side.
+Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **1037 tools** across 12 categories — 11 use Rust/WASM. All run 100% client-side.
 
 | Category | Count |
 |---|---|
 | Image | 43 |
-| PDF | 4 |
-| Data | 98 |
+| PDF | 5 |
+| Data | 111 |
 | Converters | 107 |
-| Text | 108 |
-| Crypto & Hash | 68 |
-| Encoding | 54 |
-| Generators | 70 |
-| Web & Dev | 188 |
-| Time & Date | 56 |
-| Math & Units | 114 |
+| Text | 112 |
+| Crypto & Hash | 71 |
+| Encoding | 55 |
+| Generators | 73 |
+| Web & Dev | 198 |
+| Time & Date | 60 |
+| Math & Units | 130 |
 | Color | 72 |
-| **Total** | **982** |
+| **Total** | **1037** |
 
 
 ## Image (43)
@@ -52,7 +52,6 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Noise & Grain SVG Generator** — `/tools/image-noise-texture-svg` — Generate a tileable fractal-noise/grain texture as an inline SVG or PNG.
 - **Pixel Ruler & Color Probe** — `/tools/image-pixel-ruler` — Measure pixel distances and read pixel colors by clicking on a loaded image.
 - **Pixelate / Mosaic** — `/tools/image-pixelate` — Pixelate an image (or simulate censoring) with an adjustable block size.
-- **Placeholder Image Generator** — `/tools/placeholder-image` — Generate a sized SVG/data-URI placeholder with custom colors and label.
 - **Resize to Target File Size** — `/tools/image-resize-to-filesize` — Iteratively re-encode an image to land under a target KB limit (e.g. for upload limits).
 - **RGB Channel Splitter** — `/tools/image-rgb-channel-split` — Split an image into separate red, green, blue, and alpha channel images.
 - **Rotate & Flip Image** — `/tools/image-rotate-flip` — Rotate an image 90/180/270 degrees or by a free angle and flip horizontally/vertically.
@@ -60,22 +59,25 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Sepia & Vintage Filter** — `/tools/image-sepia-vintage` — Apply sepia, vintage, warm, and cool color tints to a photo.
 - **Sprite Sheet Splitter** — `/tools/image-sprite-splitter` — Slice a sprite sheet into a grid of individual images by rows/cols or cell size.
 - **SVG Cleaner / Optimizer** — `/tools/image-svg-optimizer-cleaner` — Strips comments, metadata, and editor cruft from SVG markup and minifies whitespace.
+- **SVG Placeholder Generator** — `/tools/placeholder-image` — Generate a sized SVG/data-URI placeholder with custom colors and label.
 - **SVG to Data URI** — `/tools/svg-to-data-uri` — Convert raw SVG markup into an optimized data-URI for CSS/HTML.
 - **SVG to PNG / JPEG** — `/tools/image-svg-to-png` — Rasterize an SVG (pasted or uploaded) to PNG/JPEG at a chosen scale via canvas.
 - **Text Watermark** — `/tools/image-watermark-text` — Overlay a repeating or single text watermark with opacity, angle, and tiling.
 - **Vignette Effect** — `/tools/image-vignette` — Add an adjustable dark or light vignette around the edges of a photo.
 
-## PDF (4)
+## PDF (5)
 
+- **Image to PDF** — `/tools/image-to-pdf` — Combine JPG, PNG & other images into a single PDF — one image per page, entirely in your browser.
 - **Merge PDF** 🦀 — `/tools/merge-pdf` — Combine multiple PDFs into one, reorder by drag — entirely in your browser.
 - **PDF Info & Metadata** 🦀 — `/tools/pdf-metadata` — Inspect a PDF’s page count, version, and document metadata.
 - **Rotate PDF** 🦀 — `/tools/rotate-pdf` — Rotate all or selected pages of a PDF by 90, 180 or 270 degrees.
 - **Split / Extract PDF Pages** 🦀 — `/tools/split-pdf` — Extract or delete a selection of pages from a PDF (e.g. 1,3,5-8).
 
-## Data (98)
+## Data (111)
 
 - **ASCII Box Table from CSV** — `/tools/ascii-table-from-csv` — Render CSV as a bordered ASCII or Unicode box-drawing table for READMEs, code comments, and terminals.
 - **CSV Add Row Numbers** — `/tools/csv-add-row-numbers` — Prepend or append a sequential ID / row-number column to a CSV with a configurable start, step, padding, and prefix/suffix.
+- **CSV Change Report** — `/tools/table-reconcile` — Find inserted, removed and edited records by ID even when rows move.
 - **CSV Column Math** — `/tools/csv-column-math` — Add a computed column to a CSV using an arithmetic expression over existing numeric columns, evaluated safely without eval.
 - **CSV Column Selector** — `/tools/csv-column-selector` — Keep, drop, or reorder CSV columns by header name or index.
 - **CSV Column Statistics** — `/tools/csv-column-stats` — Compute per-column statistics (type, count, nulls, distinct, min/max, mean, median, std-dev) for every column in a CSV.
@@ -85,6 +87,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **CSV Fill Blank Cells** — `/tools/csv-fill-blanks` — Fill empty cells in a CSV by forward-fill, back-fill, a constant value, or per-column mean/median.
 - **CSV Group-By Aggregator** — `/tools/data-csv-group-by-aggregate` — Group CSV rows by a column and compute count, sum, avg, min, and max on another.
 - **CSV Header Renamer** — `/tools/csv-rename-headers` — Rename, reorder, and apply naming-convention transforms to CSV column headers.
+- **CSV Lookup Join** — `/tools/csv-lookup-join` — Append columns from a lookup table by matching a named key.
 - **CSV Merge Columns** — `/tools/csv-merge-columns` — Concatenate two or more CSV columns into a single column using a chosen separator and template.
 - **CSV Pivot Table Builder** — `/tools/csv-pivot-table` — Build a spreadsheet-style pivot table from CSV by choosing row, column, and value fields with an aggregation.
 - **CSV Row Filter** — `/tools/csv-filter-rows` — Keep or drop CSV rows that match conditions on chosen columns (equals, contains, regex, numeric ranges).
@@ -97,9 +100,12 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **CSV to NDJSON** — `/tools/csv-to-ndjson` — Convert CSV with a header row into newline-delimited JSON (one JSON object per line).
 - **CSV to SQL INSERT** — `/tools/csv-to-sql` — Generate SQL INSERT statements from CSV with a configurable table name and quoting.
 - **CSV Transpose** — `/tools/csv-transpose` — Swap rows and columns of a CSV so the first column becomes the header row and vice versa.
+- **CSV Unpivot** — `/tools/csv-unpivot` — Turn measurement columns into rows and preserve identifier columns.
 - **CSV Viewer** — `/tools/csv-viewer` — Paste CSV and view it as a sortable, searchable table.
 - **Delimited Column Reorder** — `/tools/data-tsv-column-reorder` — Reorders, drops, or duplicates columns in CSV/TSV data by index or header name.
+- **Dependency Build Order** — `/tools/topological-batches` — Group dependent jobs into parallel stages and flag blocked work.
 - **Fixed-Width to CSV** — `/tools/fixed-width-to-csv` — Parse fixed-width / column-aligned text into CSV by defining field widths or cut positions.
+- **Histogram Quantile Estimate** — `/tools/histogram-quantile` — Estimate a quantile from cumulative monitoring buckets when raw samples are unavailable.
 - **HTML Table to CSV** — `/tools/html-table-to-csv` — Extract one or all <table> elements from pasted HTML into CSV.
 - **HTML Table to JSON** — `/tools/html-table-to-json` — Convert an HTML <table> into a JSON array of objects keyed by the header row.
 - **JSON Array Chunker** — `/tools/data-json-array-chunk` — Split a large JSON array into fixed-size chunks of smaller arrays.
@@ -157,6 +163,8 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **JSON Validator** — `/tools/json-validator` — Validate JSON and pinpoint the exact line, column, and reason for any syntax error.
 - **JSONC / JSON5 to JSON** — `/tools/jsonc-to-json` — Strip comments and trailing commas from JSONC or JSON5 to produce strict, valid JSON.
 - **JSONL Record Deduplicator** — `/tools/data-jsonl-deduplicate` — Remove duplicate JSON objects from JSON Lines input, optionally keyed by selected fields.
+- **LCOV Missing Lines** — `/tools/lcov-uncovered` — Locate untested lines and see line coverage per source file.
+- **Log Pattern Counter** — `/tools/log-template-counter` — Group repeated log messages with changing timestamps, IDs and numbers.
 - **Markdown Front Matter Extractor** — `/tools/data-yaml-frontmatter-extractor` — Splits Markdown into its YAML/TOML front matter and body, and parses the front matter to JSON.
 - **Markdown Table Formatter** — `/tools/markdown-table-formatter` — Reformat a messy Markdown table into clean column-aligned pipes with chosen alignment.
 - **Markdown Table to JSON** — `/tools/markdown-table-to-json` — Convert a Markdown table into a JSON array of objects keyed by the header row.
@@ -164,12 +172,18 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **NDJSON to CSV** — `/tools/ndjson-to-csv` — Convert newline-delimited JSON objects into a CSV table with a unified header.
 - **NDJSON to JSON Array** — `/tools/ndjson-to-json-array` — Convert NDJSON / JSON Lines to a single JSON array and back.
 - **Nested JSON to Flat CSV** — `/tools/data-json-to-csv-flat-nested` — Flatten an array of nested JSON objects into CSV using dot-path column headers.
+- **npm Duplicate Versions** — `/tools/npm-version-skew` — Find dependencies installed at multiple versions in a package-lock file.
+- **Request Latency Percentiles** — `/tools/request-percentiles` — Measure tail latency and the share of requests within a target.
+- **SPDX License Inventory** — `/tools/spdx-license-inventory` — Group SPDX packages by declared license and flag missing declarations.
 - **SQL CREATE TABLE from CSV** — `/tools/sql-create-table-from-csv` — Generate a CREATE TABLE statement (with inferred column types) from a CSV header and sample rows.
 - **SQL CREATE TABLE from JSON** — `/tools/sql-create-table-from-json` — Generate a CREATE TABLE statement by inferring columns and types from a JSON array of objects.
 - **SQL Formatter** — `/tools/sql-formatter` — Format and indent SQL queries with keyword casing.
 - **SQL INSERT from JSON** — `/tools/sql-insert-from-json` — Generate INSERT statements from a JSON array of objects with type-aware value quoting.
 - **SQL SELECT Builder** — `/tools/sql-select-builder` — Visually build a SELECT query with columns, WHERE conditions, ORDER BY, and LIMIT, then copy the SQL.
 - **SQL UPDATE Builder** — `/tools/sql-update-builder` — Build a safe parameterized UPDATE statement from column=value pairs and WHERE conditions.
+- **Time Series Gap Finder** — `/tools/sample-gaps` — Find holes, duplicates and off-grid times in a timestamp series.
+- **Trace Waterfall** — `/tools/trace-waterfall` — Visualize overlapping operations and measure active versus idle time.
+- **Translation Key Checker** — `/tools/translation-parity` — Compare nested language files for missing keys and mismatched placeholders.
 - **TSV to Markdown Table** — `/tools/data-tsv-to-markdown-table` — Convert tab-separated values into a GitHub-flavored Markdown table.
 - **YAML Anchor & Alias Expander** — `/tools/data-yaml-anchor-expander` — Resolve YAML anchors and aliases by inlining their referenced values.
 
@@ -283,7 +297,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **YAML to JSON** — `/tools/yaml-to-json` — Convert common YAML configuration into JSON.
 - **YAML to TOML** — `/tools/yaml-to-toml` — Convert YAML configuration directly into TOML, mapping nested maps and lists into tables and arrays of tables in one step.
 
-## Text (108)
+## Text (112)
 
 - **Acronym Extractor** — `/tools/acronym-expander-finder` — Find acronyms in text and pair them with the expansions defined nearby.
 - **Acronym Maker** — `/tools/acronym-maker` — Build an acronym or initialism from a phrase using configurable rules.
@@ -318,6 +332,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Flesch Reading Ease Score** — `/tools/flesch-reading-ease` — Compute the Flesch Reading Ease score and grade level for any text.
 - **Fuzzy Duplicate Line Remover** — `/tools/fuzzy-dedupe-lines` — Remove near-duplicate lines that differ only by case, whitespace, or punctuation.
 - **Greek Transliteration** — `/tools/transliterate-greek` — Convert Greek script to Latin (and back) using ISO 843, ELOT 743, or classical romanization schemes.
+- **Grocery List Combiner** — `/tools/grocery-combiner` — Combine groceries across recipes and total matching units.
 - **Gunning Fog Index** — `/tools/gunning-fog-index` — Estimate the years of formal education needed to understand text on first reading.
 - **Hashtag Generator** — `/tools/hashtag-generator` — Turn phrases into clean hashtags with chosen casing, removing punctuation and merging or splitting words.
 - **Identifier Humanizer** — `/tools/text-snake-to-title-humanizer` — Turns snake_case, kebab-case, or camelCase identifiers into human-readable Title Case labels.
@@ -336,6 +351,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Longest and Shortest Line Finder** — `/tools/text-find-longest-shortest-line` — Finds the longest and shortest lines in a block of text with their lengths and line numbers.
 - **Lorem Ipsum Generator** — `/tools/lorem-ipsum` — Generate placeholder lorem ipsum text by paragraphs, sentences, or words.
 - **Markdown List Renumberer** — `/tools/markdown-list-renumber` — Fix and renumber ordered Markdown lists, convert between bullet and numbered, and normalize markers.
+- **Markdown Reference Audit** — `/tools/markdown-reference-audit` — Find missing, duplicate and unused reference definitions in Markdown.
 - **Mention, Hashtag & URL Extractor** — `/tools/at-mention-extractor` — Extract @mentions, #hashtags, $cashtags, and URLs from social text into clean deduplicated lists.
 - **Morse Code Translator** — `/tools/morse-code` — Translate text to International Morse code and back.
 - **Multi-Key Column Sort** — `/tools/text-text-column-sort` — Sort delimited rows by one or more columns with per-key type and direction.
@@ -352,8 +368,10 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Profanity Censor (Offline)** — `/tools/profanity-placeholder` — Mask flagged words in text with symbols using a user-editable word list.
 - **Random Line Picker** — `/tools/random-line-picker` — Pick one or more random lines from a list, great for raffles, choosing a winner, or sampling, with optional no-repeat draws.
 - **Random Name & Username Generator** — `/tools/random-name-generator` — Generate random human names, fantasy names, or username handles from embedded syllable and word lists.
+- **Ranked Choice Tally** — `/tools/ranked-choice-count` — Count informal ranked ballots with round-by-round eliminations.
 - **Reading & Speaking Time Estimator** — `/tools/reading-time-estimator` — Estimate how long text takes to read silently and to speak aloud.
 - **Regex Tester** — `/tools/regex-tester` — Test JavaScript regular expressions live with match highlighting and groups.
+- **Release Notes from Commits** — `/tools/release-note-grouper` — Organize commit subjects into Markdown release notes by change type.
 - **Remove Accents** — `/tools/remove-accents` — Strip diacritics and accents from text, converting characters like e-acute, n-tilde, and u-umlaut to plain ASCII equivalents.
 - **Remove Duplicate Lines** — `/tools/remove-duplicates` — Strip duplicate lines, keeping first occurrence, with optional case-insensitivity.
 - **Remove Line Breaks** — `/tools/remove-line-breaks` — Strip or normalize line breaks, joining wrapped lines into one with spaces, collapsing multiple blank lines, or converting paragraphs to single lines.
@@ -394,7 +412,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Wrap Text Into Columns** — `/tools/text-to-columns` — Reflow a single stream of lines into multiple side-by-side newspaper-style columns.
 - **Zero-Width & Invisible Character Stripper** — `/tools/zero-width-char-stripper` — Detect and remove invisible zero-width and formatting characters from pasted text.
 
-## Crypto & Hash (68)
+## Crypto & Hash (71)
 
 - **/etc/passwd & shadow Parser** — `/tools/crypto-passwd-shadow-parser` — Parse and explain Unix passwd and shadow file lines field by field.
 - **ABA Routing Number Validator** — `/tools/aba-routing-validator` — Validate a US bank ABA/routing transit number using its mod-10 checksum.
@@ -446,12 +464,15 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Password Generator** — `/tools/password-generator` — Generate strong random passwords or diceware passphrases, locally.
 - **Password Strength Checker** — `/tools/password-strength-checker` — Score a password using composition rules and common-pattern detection with actionable feedback.
 - **PBKDF2 Key Derivation** — `/tools/pbkdf2-key-derivation` — Derive a key from a passphrase and salt using PBKDF2 with configurable iterations and hash.
+- **Post-Quantum Signature Verifier** — `/tools/pqc-signature-check` — Verify a detached ML-DSA or SLH-DSA signature locally with a public key.
+- **Post-Quantum Standards Lab** — `/tools/pqc-standards-lab` — Compare key and payload sizes and run NIST public examples for three post-quantum standards.
 - **Random Bytes Generator** — `/tools/random-bytes-generator` — Generate cryptographically secure random bytes as hex, Base64, Base64URL, or a C-style byte array of a chosen length.
 - **Random Token Generator (Formats)** — `/tools/random-token-formats` — Generate cryptographically random tokens in many developer formats (hex, base64url, Base32, API-key style) with prefixes and grouping.
 - **ROT47 Encoder** — `/tools/rot47-encoder` — Encode or decode text with ROT47, the printable-ASCII rotation cipher (its own inverse).
 - **RSA / ECC Key Strength Comparator** — `/tools/crypto-rsa-key-size-strength` — Compare RSA, ECC, and symmetric key sizes by equivalent bits of security.
 - **RSA Key Pair Generator** — `/tools/rsa-keypair-generator` — Generate an RSA public/private key pair in PEM format with selectable key size (2048/3072/4096) and hash.
 - **RSA Sign & Verify** — `/tools/rsa-sign-verify` — Sign messages with an RSA private key and verify signatures with a public key (RSASSA-PKCS1 / PSS).
+- **Secret Scanner & Redactor** — `/tools/secret-scanner-redactor` — Scan pasted code, logs, configs, diffs or .env files for leaked API keys, tokens, passwords and private keys, then copy a redacted version that is safe to share.
 - **SHA Multi-Hash (Text)** — `/tools/sha-multi-hash-text` — Compute SHA-1, SHA-256, SHA-384, and SHA-512 digests of pasted text simultaneously.
 - **SHA-3 / Keccak Hash** — `/tools/crypto-sha3-keccak-hash` — Computes SHA3-224/256/384/512 and Keccak-256 hashes of text using a pure JS implementation.
 - **Shamir Secret Sharing** — `/tools/shamir-secret-sharing` — Split a secret into N shares requiring K to reconstruct, using finite-field polynomial interpolation.
@@ -465,7 +486,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **X.509 Certificate Decoder** — `/tools/certificate-decoder-x509` — Decode PEM certificate structure and extract subject, issuer, validity, SAN hints, and fingerprints when visible.
 - **XOR Cipher** — `/tools/xor-cipher` — Encrypt or decrypt text with a repeating-key XOR, output as hex or Base64 and back.
 
-## Encoding (54)
+## Encoding (55)
 
 - **ASCII / Code Point Converter** — `/tools/encoding-ascii-code-point` — Convert text to ASCII/Unicode code point numbers and convert numeric lists back to text.
 - **ASCII ↔ EBCDIC Converter** — `/tools/encoding-ebcdic-converter` — Convert text between ASCII/Latin-1 and IBM EBCDIC code pages, byte for byte.
@@ -497,6 +518,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **JavaScript String Escaper / Unescaper** — `/tools/encoding-js-string-escape` — Escape arbitrary text into a safe JS string literal and unescape it back.
 - **JSON Pointer Escaper (RFC 6901)** — `/tools/encoding-json-pointer-escape` — Encode and decode JSON Pointer reference tokens with the ~0/~1 escape rules.
 - **JWT Decoder & Inspector** — `/tools/encoding-jwt-inspector` — Decode a JSON Web Token into its readable header and payload claims, with human-friendly timestamps for exp/iat/nbf.
+- **Magic Decoder (Auto-Detect Encoding)** — `/tools/magic-decoder` — Paste an unknown blob and automatically find the chain of decodings (Base64, hex, gzip, URL, ROT13, UTF-16 and more) that turns it into readable text or a recognisable file.
 - **Numeric HTML Character References** — `/tools/encoding-numeric-char-references` — Convert text into numeric HTML character references (decimal or hex) and decode them back to plain text.
 - **Octal Encode / Decode** — `/tools/encoding-octal-text` — Encode UTF-8 text to space-separated octal byte values or decode octal numbers back into readable text.
 - **Percent-Encoding Reference Table** — `/tools/encoding-percent-encoding-table` — Searchable table of percent-encoded (%XX) values for ASCII and common reserved characters.
@@ -518,11 +540,11 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **UTF-8 Byte Inspector** — `/tools/encoding-utf8-byte-inspector` — Break text into its UTF-8 byte sequence with per-character hex, binary, and code points.
 - **UUencode / UUdecode** — `/tools/encoding-uuencode` — Encode and decode data in the classic Unix uuencode format.
 - **Uuencode / Xxencode Converter** — `/tools/encoding-uuencode-xxencode` — Encodes and decodes data using classic Unix uuencode and xxencode formats.
-- **XOR Cipher** — `/tools/encoding-xor-cipher` — Encrypt or decrypt text with a repeating-key XOR cipher, outputting or reading hex or Base64.
+- **XOR Cipher (Text)** — `/tools/encoding-xor-cipher` — Encrypt or decrypt text with a repeating-key XOR cipher, outputting or reading hex or Base64.
 - **XXencode / XXdecode** — `/tools/encoding-xxencode` — Encode and decode using the XXencode alphabet (a safer uuencode variant).
 - **Z85 Encode / Decode** — `/tools/encoding-z85-encode` — Encode/decode using ZeroMQ Z85, a printable Base85 variant safe for source code.
 
-## Generators (70)
+## Generators (73)
 
 - **.env.example Generator** — `/tools/env-example-generator` — Turn a list of env var names/values into a redacted .env.example with comments and grouping.
 - **.gitignore Generator** — `/tools/gitignore-generator` — Assemble a .gitignore from common language and tool templates.
@@ -530,10 +552,11 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **API Key Generator** — `/tools/api-key-generator` — Generate prefixed, secret-style API keys in common SaaS formats.
 - **Barcode Generator** — `/tools/generate-barcode` — Generate Code 39 and EAN-13 barcodes from input text/digits, rendered to a downloadable SVG/PNG with adjustable bar width and height.
 - **BIC / SWIFT Code Test Generator** — `/tools/bic-swift-test-generator` — Generate structurally valid test BIC/SWIFT codes (8 or 11 chars) with bank, country, location, branch parts.
+- **Calendar Event File** — `/tools/calendar-invite` — Create a downloadable calendar event with a location and duration.
 - **Credit Card Number Generator** — `/tools/generate-credit-card` — Generate Luhn-valid fake test card numbers by brand (Visa, Mastercard, Amex, Discover) with optional expiry and CVV, for payment-form testing only.
-- **Cron Expression Builder** — `/tools/generate-cron-expression` — Build a cron expression from human-friendly schedule controls (minute, hour, day, month, weekday) and see a plain-English description of when it runs.
+- **Cron Schedule Builder** — `/tools/generate-cron-expression` — Build a cron expression from human-friendly schedule controls (minute, hour, day, month, weekday) and see a plain-English description of when it runs.
 - **Crontab Recipe Generator** — `/tools/crontab-recipe-generator` — Generate a full crontab file with multiple jobs, schedule presets, env lines, and human comments.
-- **CSS Gradient Generator** — `/tools/generate-css-gradient` — Build linear or radial CSS gradients with multiple color stops, angle, and type, producing copy-ready background CSS with a live preview.
+- **CSS Gradient Builder** — `/tools/generate-css-gradient` — Build linear or radial CSS gradients with multiple color stops, angle, and type, producing copy-ready background CSS with a live preview.
 - **CUID2 Generator** — `/tools/cuid2-generator` — Generate collision-resistant, URL-safe CUID2 identifiers with adjustable length.
 - **EAN/UPC Check Digit & Number Generator** — `/tools/ean-upc-barcode-data-generator` — Generate valid EAN-13, EAN-8, UPC-A, and ISBN-13 numbers with correct check digits, or fix a partial code.
 - **Email Alias Generator** — `/tools/email-alias-generator` — Generate plus-addressing and dot-trick Gmail aliases plus catch-all variants from one base email.
@@ -575,18 +598,20 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Random IP Address Generator** — `/tools/fake-ipv4-ipv6-generator` — Generate random IPv4 and IPv6 addresses, optionally restricted to private or public ranges.
 - **Random Number Generator** — `/tools/generate-random-number` — Generate cryptographically random integers or decimals within a min/max range, with options for quantity, uniqueness, and number of decimal places.
 - **Random String Generator** — `/tools/generate-random-string` — Generate random strings/tokens with toggleable character sets (lowercase, uppercase, digits, symbols), custom length, and quantity for API keys, secrets, and test data.
-- **Random String Generator** — `/tools/random-string` — Generate random strings from a chosen alphabet (hex, alphanumeric, custom).
+- **Random String Generator (Alphabet)** — `/tools/random-string` — Generate random strings from a chosen alphabet (hex, alphanumeric, custom).
 - **Random Token Generator** — `/tools/bearer-token-generator` — Generate cryptographically random tokens encoded as hex, Base64, Base64URL, or Base62.
 - **REST Mock Routes Generator** — `/tools/generators-json-server-routes` — Generates a JSON config of CRUD REST routes from a list of resource names.
+- **Round Robin Fixtures** — `/tools/round-robin-fixtures` — Pair every team once and rotate rest rounds for odd groups.
 - **Secure Passphrase Generator** — `/tools/generate-passphrase` — Generate memorable Diceware-style passphrases from a built-in wordlist with configurable word count, separator, capitalization, and an appended number.
 - **Slug Generator** — `/tools/generate-slug` — Turn each line of text into clean URL slugs with options for separator, lowercasing, accent stripping, and max length, processing many titles at once.
 - **Snowflake ID Generator** — `/tools/snowflake-id-generator` — Generate Twitter-style 64-bit Snowflake IDs with configurable epoch, worker, and sequence bits.
 - **SSH Config Block Builder** — `/tools/generators-ssh-config-builder` — Build a well-formed ~/.ssh/config Host block from form fields.
 - **SSN-Format Test Number Generator** — `/tools/ssn-format-test-generator` — Generate format-valid but non-issuable US SSN test numbers (e.g. 900-xx-xxxx, 666 area) for QA.
 - **SVG Pattern Generator** — `/tools/generate-svg-pattern` — Generate tileable SVG background patterns (dots, grid, stripes, checkerboard) with adjustable colors, size, and spacing, output as ready-to-use SVG markup.
+- **Table Seating Planner** — `/tools/seating-groups` — Seat groups together while balancing occupied tables.
 - **Test Card Number Set Generator** — `/tools/generators-fake-credit-card-luhn-set` — Generates batches of Luhn-valid fake card numbers per brand for testing (clearly non-real).
 - **ULID Generator** — `/tools/generate-ulid` — Generate ULIDs (Universally Unique Lexicographically Sortable Identifiers): 26-char Crockford base32 IDs with a millisecond timestamp prefix and random suffix, sortable by creation time.
-- **ULID Generator** — `/tools/ulid-generator` — Generate lexicographically-sortable ULIDs in bulk, locally.
+- **ULID Generator (Bulk)** — `/tools/ulid-generator` — Generate lexicographically-sortable ULIDs in bulk, locally.
 - **Username Generator** — `/tools/random-username-generator` — Generate handle-style usernames by combining adjectives, nouns, and optional numbers.
 - **UUID Generator** — `/tools/uuid-generator` — Generate RFC 4122 v4 (random) and v7 (time-ordered) UUIDs in bulk.
 - **UUID Namespace Builder** — `/tools/uuid-namespace-builder` — Build and manage RFC 4122 namespace UUIDs and derive v5/v3 names beneath a custom namespace, offline.
@@ -595,7 +620,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **vCard (.vcf) Generator** — `/tools/vcard-generator` — Generate vCard 3.0/4.0 contact text from name, org, phones, emails, address, and URL fields.
 - **WiFi QR Payload String Builder** — `/tools/wifi-qr-payload-generator` — Build the WIFI: payload string for WiFi QR codes from SSID, password, encryption, and hidden flag.
 
-## Web & Dev (188)
+## Web & Dev (198)
 
 - **.env to JSON** — `/tools/web-dotenv-to-json` — Parse a .env / dotenv file into a JSON object and convert JSON back into .env format, handling quotes, comments, and export prefixes.
 - **Accept-Language / Accept Parser** — `/tools/web-accept-language-parser` — Parse and sort Accept-Language or Accept headers by quality value (q-factor).
@@ -608,19 +633,21 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Basic Auth Generator** — `/tools/basic-auth-generator` — Build an HTTP Basic Authorization header from a username and password.
 - **BEM Class Name Generator** — `/tools/web-bem-class-generator` — Generate Block__Element--Modifier CSS class names from block, element and modifier inputs with HTML/CSS preview.
 - **BIMI Record Checker** — `/tools/bimi-record-checker` — Inspect BIMI TXT records for version, logo URL, authority URL, and deployment checklist.
+- **Bundle Size Budget** — `/tools/bundle-budget` — Compare shipped asset sizes to a shared budget and find growth by file.
 - **Cache-Control Builder** — `/tools/web-cache-control-builder` — Compose and explain a Cache-Control header from caching directive checkboxes and durations.
 - **Cache-Control Header Explainer** — `/tools/web-http-cache-header-explainer` — Break down a Cache-Control header and explain each directive and its effect.
 - **Chmod Calculator** — `/tools/chmod-calculator` — Toggle Unix permission bits and get the octal + symbolic chmod value.
 - **CIDR / IP Range Calculator** — `/tools/web-cidr-calculator` — Expand an IPv4/IPv6 CIDR block into network, broadcast, mask, and host range.
 - **CloudEvents Validator** — `/tools/cloudevents-validator` — Validate a CloudEvents JSON event for required attributes and common content-type issues.
 - **Common Regex Patterns Library** — `/tools/web-regex-pattern-library` — Searchable reference of ready-to-copy regex patterns for emails, URLs, IPs, dates, and other common validations.
+- **Container Image Reference** — `/tools/container-image-reference` — Separate Docker image names into registry, repository, tag and digest.
 - **Content-Disposition Builder** — `/tools/web-content-disposition-builder` — Build and parse Content-Disposition headers with RFC 5987 filename encoding.
 - **Content-Security-Policy Builder** — `/tools/web-csp-builder` — Build a CSP header from per-directive source lists with keyword and nonce/hash helpers.
 - **Content-Security-Policy Linter** — `/tools/web-content-security-policy-linter` — Parses a CSP header string and flags unsafe or redundant directives.
 - **Content-Type & Charset Reference** — `/tools/web-content-type-charset-reference` — Searchable reference of common Content-Type media types, charsets, and parameters.
 - **Cookie Parser** — `/tools/cookie-parser` — Parse a Cookie or Set-Cookie header into a readable table of attributes.
 - **CORS Headers Builder** — `/tools/web-cors-headers-builder` — Generate the Access-Control-* response headers for a desired cross-origin policy.
-- **Cron Expression Explainer** — `/tools/web-cron-explainer` — Translate a cron expression into plain English and list the next several run times, supporting ranges, steps, and lists across all five fields.
+- **Cron Expression Explainer (Advanced)** — `/tools/web-cron-explainer` — Translate a cron expression into plain English and list the next several run times, supporting ranges, steps, and lists across all five fields.
 - **CSP Header Analyzer** — `/tools/web-content-security-policy-analyzer` — Parse a Content-Security-Policy header and flag weak or unsafe directives.
 - **CSS aspect-ratio Generator** — `/tools/web-aspect-ratio-css` — Turn a width:height ratio into aspect-ratio CSS plus a padding-top fallback.
 - **CSS Border Radius Generator** — `/tools/web-border-radius-generator` — Visually build a border-radius value (including elliptical and per-corner) and copy the CSS.
@@ -665,6 +692,9 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Email Obfuscator** — `/tools/email-obfuscator` — Obfuscate an email address (entities / JS) to deter scrapers.
 - **ETag & Conditional Request Builder** — `/tools/web-etag-conditional-builder` — Generate ETag values and matching If-None-Match / If-Modified-Since request headers.
 - **Favicon Link Tags Generator** — `/tools/web-favicon-link-generator` — Generate the full set of favicon and app-icon link tags for all platforms.
+- **Feature Rollout Sample** — `/tools/feature-rollout` — Preview stable percentage cohorts for a gradual feature release.
+- **File Glob Preview** — `/tools/glob-preview` — Preview which project paths match a file pattern.
+- **Git Change Summary** — `/tools/git-churn` — Summarize lines added and removed by directory, with binary file counts.
 - **GraphQL Introspection Viewer** — `/tools/graphql-introspection-viewer` — Summarize GraphQL introspection JSON types, queries, mutations, interfaces, and scalars.
 - **GraphQL Operation Complexity Estimator** — `/tools/graphql-operation-complexity-estimator` — Estimate GraphQL query depth, field count, aliases, fragments, and repeated selections.
 - **GraphQL Variables Validator** — `/tools/graphql-variables-validator` — Compare GraphQL variable definitions with a variables JSON payload.
@@ -689,15 +719,15 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **IP-in-CIDR Checker** — `/tools/web-ip-cidr-membership` — Check whether IP addresses fall within one or more CIDR ranges.
 - **IPv4 Subnet Calculator** — `/tools/ip-subnet-calculator` — Compute network, broadcast, mask, host range and count from CIDR.
 - **IPv6 Expand & Compress** — `/tools/web-ipv6-expander` — Expand IPv6 addresses to full form or compress to canonical RFC 5952 shorthand.
-- **JSON Flatten / Unflatten** — `/tools/web-json-flatten` — Flatten a deeply nested JSON object into single-level dot-notation keys, or rebuild nested structure from flattened keys.
-- **JSON Path Extractor** — `/tools/web-json-path-extractor` — Query a JSON document with a dot/bracket path expression (e.g. data.items[0].name) and extract matching values, with wildcard support for arrays.
+- **JSON Flatten / Unflatten (Web)** — `/tools/web-json-flatten` — Flatten a deeply nested JSON object into single-level dot-notation keys, or rebuild nested structure from flattened keys.
+- **JSON Path Extractor (Advanced)** — `/tools/web-json-path-extractor` — Query a JSON document with a dot/bracket path expression (e.g. data.items[0].name) and extract matching values, with wildcard support for arrays.
 - **JSON Schema Compatibility Diff** — `/tools/json-schema-compatibility-diff` — Compare JSON Schemas for required fields, property changes, and enum narrowing.
 - **JSON to HTML Form Generator** — `/tools/web-json-to-html-form` — Turn a JSON object into a matching HTML form with labeled inputs inferred from each field's value type.
 - **JSON to Java Class** — `/tools/web-json-to-java` — Convert a JSON payload into POJO Java class definitions with typed fields and getters/setters, inferring nested classes and collection generics.
 - **JSON to JSON Schema** — `/tools/web-json-to-jsonschema` — Generate a draft JSON Schema from an example JSON document, inferring types, required keys, array item shapes, and nested object definitions.
 - **JSON to Pretty / Tree** — `/tools/web-json-tree-viewer` — Visualize JSON as a collapsible, indented tree with type annotations and node counts, making large nested payloads easy to navigate.
 - **JSON to Query Params** — `/tools/web-json-to-query-string` — Turn a flat or nested JSON object into a properly encoded URL query string, with bracket notation for nested keys and arrays.
-- **JSON to TOML** — `/tools/web-json-to-toml` — Convert JSON configuration into TOML format and back, handling tables, arrays of tables, nested keys, strings, and numeric/boolean scalars.
+- **JSON to TOML (Web)** — `/tools/web-json-to-toml` — Convert JSON configuration into TOML format and back, handling tables, arrays of tables, nested keys, strings, and numeric/boolean scalars.
 - **JSON-LD Structured Data Generator** — `/tools/web-jsonld-schema-generator` — Generate schema.org JSON-LD for Article, Product, FAQ, Breadcrumb and more.
 - **JWT Decoder** — `/tools/jwt-decoder` — Decode and inspect JSON Web Token header & payload (no verification).
 - **JWT Expiry Inspector** — `/tools/web-jwt-expiry-inspector` — Decode a JWT and report human-readable issued/expiry times and remaining validity.
@@ -721,6 +751,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **OpenAPI Security Scheme Inspector** — `/tools/openapi-security-scheme-inspector` — Summarize API keys, HTTP auth, OAuth flows, OpenID Connect URLs, and operation security.
 - **OpenAPI Validator & Linter** — `/tools/openapi-validator-linter` — Validate common OpenAPI structure and flag missing info, paths, responses, and schemas.
 - **Permissions-Policy Builder** — `/tools/web-permissions-policy-builder` — Build a Permissions-Policy (Feature-Policy) header from per-feature allowlists.
+- **Pod Capacity Planner** — `/tools/pod-bin-capacity` — Estimate identical pods per node and identify the limiting resource.
 - **Postman Collection Viewer** — `/tools/postman-collection-viewer` — Summarize a Postman collection without importing it into Postman.
 - **Protobuf JSON Converter** — `/tools/protobuf-json-converter` — Normalize protobuf JSON field names and scalar wrappers for debugging.
 - **PX ↔ REM Converter** — `/tools/px-rem-converter` — Convert between px, rem and em given a configurable root font size.
@@ -760,11 +791,13 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Set-Cookie Header Builder** — `/tools/web-set-cookie-builder` — Build a syntactically correct Set-Cookie header from name, value, and attribute toggles.
 - **Set-Cookie String Builder** — `/tools/web-cookie-string-builder` — Build a Set-Cookie header from name, value and attributes with validation.
 - **Shell Argument Escaper** — `/tools/web-shell-arg-escaper` — Safely quote and escape strings for bash, sh, PowerShell, or cmd.exe.
+- **SLO Error Budget** — `/tools/slo-error-budget` — Calculate remaining failed requests and budget burn for a request SLO.
 - **Slugify Variants Comparator** — `/tools/web-slugify-variants` — Generate multiple slug styles (kebab, snake, dot, path, GitHub-anchor) from one input at once for comparison.
 - **SOAP Envelope Builder** — `/tools/soap-envelope-builder` — Build SOAP 1.1 or 1.2 envelopes from namespace, operation, and body XML.
 - **SOAP Fault Parser** — `/tools/soap-fault-parser` — Parse SOAP 1.1/1.2 faults into code, reason, actor/node, role, and detail.
 - **SOAP Request Debugger** — `/tools/soap-request-debugger` — Inspect SOAP HTTP headers, envelope version, operation, and body payload.
 - **SOAPAction Header Builder** — `/tools/soap-action-header-builder` — Build SOAPAction and Content-Type headers for SOAP 1.1 or 1.2 requests.
+- **Source Map Lookup** — `/tools/source-map-lookup` — Resolve a generated line and column to an original source position.
 - **SPF Flattening Analyzer** — `/tools/spf-flattening-analyzer` — Count SPF mechanisms and estimate DNS lookup pressure before flattening.
 - **SPF Record Builder** — `/tools/spf-record-builder` — Build SPF TXT records from mechanisms, includes, IPv4, IPv6, and all-policy.
 - **Text Data URI Builder** — `/tools/web-data-uri-builder-text` — Build a data: URI from pasted text with MIME type, charset, and base64 options.
@@ -779,14 +812,16 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **User-Agent Parser** — `/tools/user-agent-parser` — Parse a User-Agent string into browser, engine, OS and device.
 - **User-Agent String Builder** — `/tools/web-user-agent-builder` — Compose a browser User-Agent string from platform, engine, and version selectors.
 - **Webhook Retry Schedule Calculator** — `/tools/webhook-retry-schedule-calculator` — Model webhook retry attempts using delay, multiplier, jitter, and max delay.
+- **Worker Pool Sizing** — `/tools/worker-capacity` — Estimate steady-state concurrency and the time needed to drain a backlog.
 - **WSDL Operation Explorer** — `/tools/wsdl-operation-explorer` — Parse WSDL XML and list services, ports, bindings, operations, and messages.
 - **WSDL to Sample SOAP** — `/tools/wsdl-to-sample-soap` — Generate a starter SOAP envelope for a selected operation name.
 - **WWW-Authenticate Parser** — `/tools/web-www-authenticate-parser` — Parse WWW-Authenticate / Authorization challenge headers into scheme and parameters.
 - **XML Formatter** — `/tools/web-xml-formatter` — Pretty-print and indent minified XML, or minify verbose XML by stripping whitespace between tags, with self-closing tag handling.
-- **XML to JSON** — `/tools/web-xml-to-json` — Convert an XML document into a structured JSON object, mapping elements, attributes, and text content with a predictable convention.
+- **XML Sitemap Builder** — `/tools/sitemap-xml` — Create a deduplicated sitemap from same-origin page URLs.
+- **XML to JSON (DOM)** — `/tools/web-xml-to-json` — Convert an XML document into a structured JSON object, mapping elements, attributes, and text content with a predictable convention.
 - **Z-Index Scale Generator** — `/tools/web-z-index-scale-generator` — Generate a documented z-index scale with named layers as CSS variables or a Sass/JS map to avoid stacking chaos.
 
-## Time & Date (56)
+## Time & Date (60)
 
 - **12 / 24 Hour Time Converter** — `/tools/time-12-24-converter` — Convert clock times between 12-hour AM/PM and 24-hour formats, single or in bulk.
 - **Add Business Days** — `/tools/add-business-days` — Add or subtract a number of business days to a date, skipping weekends and custom holidays.
@@ -809,11 +844,14 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Day Percentage Elapsed** — `/tools/day-percentage-elapsed` — Show how much of a day, week, month, year, hour, or minute has elapsed for a given moment.
 - **Days Between in Many Units** — `/tools/days-between-units` — Measure the span between two datetimes simultaneously in years, months, weeks, days, hours, minutes, and seconds.
 - **Days Until Date** — `/tools/days-until` — Count the exact days, weeks, hours, and minutes between today and a target future or past date.
+- **Deadline Backplanner** — `/tools/deadline-backplanner` — Schedule consecutive tasks backwards from a fixed deadline.
 - **Duration Humanizer** — `/tools/duration-humanizer` — Turn a raw number of seconds or milliseconds into a human phrase like '2 days, 3 hours, 5 minutes'.
 - **Duration String Parser** — `/tools/duration-parser` — Parse human duration text like '1h30m', '2 days 4 hours', or '90s' into total seconds and milliseconds.
 - **Epoch Precision Converter** — `/tools/epoch-precision-converter` — Convert a Unix timestamp between seconds, milliseconds, microseconds, and nanoseconds with auto-detection.
+- **Event Run Sheet** — `/tools/event-run-sheet` — Build a timed running order with gaps between activities.
 - **Fixed UTC Offset Converter** — `/tools/fixed-offset-timezone-math` — Convert a datetime across fixed UTC offsets (e.g. +05:30 to -08:00) without DST guessing.
 - **Fixed-Offset Meeting Planner** — `/tools/time-zone-meeting-planner` — See one meeting time across multiple fixed UTC offsets to find an overlap.
+- **Free Time Finder** — `/tools/calendar-free-slots` — Find uninterrupted time between appointments in a daily window.
 - **ISO 8601 Duration Parser** — `/tools/iso-duration-parser` — Parse ISO 8601 duration strings like P1Y2M10DT2H30M into total seconds and a human-readable breakdown.
 - **ISO 8601 Parser** — `/tools/iso-8601-parser` — Break down an ISO 8601 date-time string into its components (year, month, day, hour, offset, week) and validate it.
 - **ISO Week Date Converter** — `/tools/iso-week-date-converter` — Convert between a calendar date and its ISO-8601 week-date form (YYYY-Www-D).
@@ -830,6 +868,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Relative Time Formatter** — `/tools/relative-time-formatter` — Turn a timestamp or date into human-friendly relative phrasing like '3 hours ago' or 'in 2 days' across locales.
 - **SMPTE Timecode / Frames Converter** — `/tools/time-timecode-frames-converter` — Converts between SMPTE timecode (HH:MM:SS:FF) and total frame counts at a chosen frame rate.
 - **strftime Format Playground** — `/tools/strftime-playground` — Apply a C/Python strftime format string to a chosen datetime and see the rendered output live.
+- **Subtitle Timing Repair** — `/tools/subtitle-sync` — Correct a fixed subtitle delay or gradual drift in an SRT file.
 - **Time Duration Arithmetic** — `/tools/time-time-duration-arithmetic` — Adds and subtracts a list of HH:MM:SS durations and shows the running and total result.
 - **Time Epoch Rollover Checker** — `/tools/unix-rollover-checker` — Show key time-storage overflow dates (Year 2038, 2-digit Y2K, 32-bit, 64-bit limits).
 - **Time Unit Converter** — `/tools/time-unit-converter` — Convert a value between nanoseconds, microseconds, milliseconds, seconds, minutes, hours, and days.
@@ -845,9 +884,10 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Weeks & Months Until Date** — `/tools/weeks-until-date` — Count full weeks, months, and weekends remaining until a future date.
 - **Working Hours Calculator** — `/tools/working-hours-calculator` — Compute net working hours between two datetimes, excluding nights, weekends, and lunch.
 
-## Math & Units (114)
+## Math & Units (130)
 
 - **Angle Converter** — `/tools/angle-converter` — Convert angles between degrees, radians, gradians, turns, and arcminutes/arcseconds.
+- **Appliance Energy Cost** — `/tools/appliance-energy-cost` — Rank appliances by monthly energy use and estimate total running cost.
 - **Arbitrary Base Converter (2-36)** — `/tools/arbitrary-base-converter` — Convert an integer between any two radixes from base 2 to base 36 with full digit-set support.
 - **Arithmetic & Geometric Sequence Calculator** — `/tools/arithmetic-geometric-sequence` — Find the nth term and sum of arithmetic or geometric sequences.
 - **Aspect Ratio Calculator** — `/tools/aspect-ratio-calculator` — Find a missing width or height for a target aspect ratio and reduce any resolution to its simplest ratio.
@@ -857,9 +897,12 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Bit Rotate & Shift Visualizer** — `/tools/bit-rotate-shift` — Apply logical/arithmetic shifts and circular rotations to a fixed-width integer and watch each bit move.
 - **Bitwise Calculator** — `/tools/bitwise-calculator` — Perform AND, OR, XOR, NOT and shifts on two integers, shown in all bases.
 - **BMI Calculator** — `/tools/bmi-calculator` — Calculate Body Mass Index from height and weight in metric or imperial units with a category label.
+- **Board Cut List** — `/tools/cut-list-optimizer` — Group required cuts onto stock lengths and estimate leftover material.
+- **Bread Dough Formula** — `/tools/bread-formula` — Work backwards from loaf weight to flour, water, salt and yeast.
 - **Break-Even Point Calculator** — `/tools/break-even-calculator` — Find the units and revenue needed to cover fixed and variable costs.
 - **CAGR Calculator** — `/tools/cagr-calculator` — Compute the compound annual growth rate between two values over time.
 - **Circle Calculator** — `/tools/circle-calculator` — Compute area, circumference, diameter, arc, and sector from any one input.
+- **Coffee Brew Planner** — `/tools/coffee-brew-ratio` — Plan grounds and water for a batch, allowing for water retained by the grounds.
 - **Collatz Conjecture Stepper** — `/tools/collatz-calculator` — Generate the full Collatz (3n+1) sequence for any start value and report its statistics.
 - **Complex Number Calculator** — `/tools/complex-number-calculator` — Add, multiply, divide, and convert complex numbers between rectangular and polar form.
 - **Compound Interest Calculator** — `/tools/compound-interest-calculator` — Project savings growth with compound interest, optional regular contributions, and a yearly breakdown.
@@ -878,19 +921,23 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **DMS ↔ Decimal Degrees Converter** — `/tools/math-dms-decimal-degrees` — Convert geographic coordinates between degrees-minutes-seconds and decimal degrees.
 - **Ellipse Calculator** — `/tools/ellipse-calculator` — Compute area, perimeter, eccentricity, and foci of an ellipse.
 - **Engineering Notation Converter** — `/tools/engineering-notation-converter` — Convert numbers to engineering notation (powers of 1000) with SI metric prefixes.
+- **EV Charging Estimate** — `/tools/ev-charge-plan` — Estimate time, wall energy and cost between two battery levels.
 - **Exponent & Power Calculator** — `/tools/exponent-power-calculator` — Raise numbers to powers, find roots, and evaluate scientific exponent expressions.
 - **Factorial Calculator** — `/tools/factorial-calculator` — Compute exact n!, double factorial, and subfactorial for large integers.
 - **Factorial, Permutation & Combination** — `/tools/factorial-binomial-calculator` — Compute factorials, nPr permutations, and nCr combinations exactly for large n.
 - **Fibonacci & Lucas Number Generator** — `/tools/fibonacci-calculator` — Compute the nth Fibonacci/Lucas number and list the sequence exactly.
+- **Final Exam Target** — `/tools/final-exam-target` — Find the exam score needed to reach a course grade.
 - **Fixed-Point (Qm.n) Converter** — `/tools/fixed-point-converter` — Convert real numbers to and from signed/unsigned Qm.n fixed-point integer representations.
 - **Fraction & Decimal Converter** — `/tools/fraction-decimal-converter` — Convert fractions to decimals and decimals to simplified fractions, detecting repeating decimals.
 - **Fraction Arithmetic Calculator** — `/tools/fraction-arithmetic` — Add, subtract, multiply, and divide fractions and mixed numbers with exact simplified results.
 - **Fraction Simplifier** — `/tools/fraction-simplifier` — Reduce any fraction to lowest terms and show the mixed-number and decimal forms.
 - **Fractional Base Converter** — `/tools/math-base-converter-fractional` — Converts numbers with fractional parts between arbitrary bases 2 through 36.
 - **Fuel Economy Converter** — `/tools/fuel-economy-converter` — Convert fuel efficiency between MPG (US/UK), km/L, and liters per 100 km.
+- **Gallery Wall Spacing** — `/tools/wall-gallery-spacing` — Position a row of mixed-width picture frames with equal gaps.
 - **GCD & LCM Calculator** — `/tools/gcd-lcm` — Find the greatest common divisor and least common multiple of numbers.
 - **GPA Calculator** — `/tools/math-gpa-calculator` — Compute weighted grade point average from courses, credits, and grades.
 - **Great-Circle Distance Calculator** — `/tools/math-great-circle-distance` — Computes the distance and initial bearing between two latitude/longitude points.
+- **Group Expense Settlement** — `/tools/trip-settlement` — Settle equal shares across people who paid different amounts.
 - **IEEE-754 Float Inspector** — `/tools/ieee754-float-inspector` — Decompose a decimal number into IEEE-754 single and double precision sign, exponent, and mantissa bits.
 - **Integer Factorization Explorer** — `/tools/integer-factorization` — Fully factor an integer into primes and explore all derived multiplicative properties.
 - **Linear System Solver (Ax = b)** — `/tools/math-linear-system-solver` — Solves a system of linear equations using Gaussian elimination and reports the solution.
@@ -929,16 +976,22 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Pythagorean Theorem Calculator** — `/tools/pythagorean-theorem` — Find the missing side of a right triangle from any two known sides.
 - **Quadratic Equation Solver** — `/tools/quadratic-equation-solver` — Solve quadratic equations for real or complex roots from coefficients a, b, and c.
 - **Quotient & Remainder Calculator** — `/tools/quotient-remainder-calculator` — Perform integer (Euclidean) division showing quotient and remainder.
+- **Rainwater Tank Planner** — `/tools/water-tank-balance` — Model daily roof runoff, tank overflow and unmet garden demand.
+- **Raised Bed Soil Mix** — `/tools/garden-bed-fill` — Divide a bed fill between soil and compost and round up to whole bags.
 - **Random Distribution Generator** — `/tools/random-distribution-generator` — Generate random samples from uniform, normal, exponential, or Poisson distributions.
-- **Random Number Generator** — `/tools/random-number-generator` — Generate cryptographically secure random integers within a custom range, with optional uniqueness.
+- **Random Number Generator (Secure)** — `/tools/random-number-generator` — Generate cryptographically secure random integers within a custom range, with optional uniqueness.
 - **Ratio & Proportion Solver** — `/tools/ratio-proportion-solver` — Simplify ratios and solve for the missing fourth term in a proportion via cross-multiplication.
+- **Recipe Scaler** — `/tools/recipe-scaler` — Resize an entire ingredient list for a different number of servings.
 - **Rectangle & Square Calculator** — `/tools/rectangle-square-calculator` — Compute area, perimeter, and diagonal of rectangles and squares.
 - **Regular Polygon Calculator** — `/tools/regular-polygon-calculator` — Compute area, perimeter, and angles of any regular n-sided polygon.
+- **Rent by Room Size** — `/tools/roommate-rent` — Split rent by private room size and equal access to common space.
 - **Repeating Decimal to Fraction** — `/tools/repeating-decimal-to-fraction` — Turn a repeating decimal like 0.1(6) into its exact fraction using the 9s-denominator method.
 - **Reverse Percentage Calculator** — `/tools/math-tip-free-percent-of-total` — Finds the original amount given a percentage and result, and related reverse-percent problems.
+- **Road Trip Cost** — `/tools/road-trip-cost` — Estimate fuel stops, tolls and shared travel cost for a route.
 - **ROI Calculator** — `/tools/roi-calculator` — Compute return on investment, net profit, and annualized ROI.
 - **Roman Numeral Converter** — `/tools/roman-numerals` — Convert between Roman numerals and integers (1–3999).
 - **Roman Numeral Variants Converter** — `/tools/roman-numeral-variants` — Convert to and from standard, additive (IIII), and vinculum (overline ×1000) Roman numerals.
+- **Room Paint Estimator** — `/tools/paint-shopping-list` — Estimate cans of paint after subtracting doors and windows.
 - **Rounding & Significant Figures** — `/tools/rounding-calculator` — Round numbers by decimals, significant figures, or a chosen rule.
 - **Savings Goal Calculator** — `/tools/savings-goal-calculator` — Find the monthly deposit needed to reach a savings target by a date.
 - **Scientific Calculator** — `/tools/expression-calculator` — Evaluate math expressions with functions, constants and operators.
@@ -950,6 +1003,8 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Sphere, Cone & Pyramid Volume** — `/tools/sphere-cone-pyramid-volume` — Compute volume and surface area of spheres, cones, and pyramids.
 - **Standard Deviation & Variance** — `/tools/standard-deviation-variance` — Compute population and sample standard deviation and variance with steps.
 - **Statistics Calculator** — `/tools/statistics` — Compute mean, median, range, variance and standard deviation of a data set.
+- **Subscription Renewal Calendar** — `/tools/subscription-calendar` — See upcoming charges and total spending for the next twelve months.
+- **Tile Layout Planner** — `/tools/tile-layout` — Plan rows, columns, edge cuts and boxes for a straight tile grid.
 - **Time Duration Converter** — `/tools/duration-converter` — Convert durations between milliseconds, seconds, minutes, hours, days, and weeks.
 - **Tip & Bill Splitter** — `/tools/tip-split-calculator` — Calculate tip amount, grand total, and per-person share when splitting a bill among people.
 - **Trapezoid & Parallelogram Calculator** — `/tools/trapezoid-parallelogram-calculator` — Compute area and perimeter of trapezoids and parallelograms.
@@ -970,6 +1025,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Analogous Color Scheme Generator** — `/tools/analogous-color-scheme` — Create harmonious neighboring-hue palettes around a base color.
 - **ANSI 256-Color to RGB** — `/tools/color-ansi-256-to-rgb` — Map xterm 256-color palette indices to RGB hex and back to the nearest index.
 - **Average & Dominant Color from List** — `/tools/color-image-free-dominant-from-hexlist` — Computes the arithmetic mean color and most frequent color from a list of hex colors.
+- **Box Shadow Generator** — `/tools/box-shadow-generator` — Visually design CSS box-shadows by adjusting offset, blur, spread, color, and inset, then copy the ready-to-use box-shadow rule.
 - **Color Blend Mode Calculator** — `/tools/color-blend-modes-calculator` — Compute the result of blending two colors with Photoshop-style blend modes.
 - **Color Blindness Simulator** — `/tools/color-blindness` — Preview how a color appears under common color-vision deficiencies.
 - **Color Converter** — `/tools/color-converter` — Convert colors between HEX, RGB, HSL, HSV, CMYK and OKLCH, with a live preview.
@@ -989,7 +1045,6 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **98
 - **Complementary Color Finder** — `/tools/complementary-color-finder` — Find the exact complementary (opposite-hue) color for any input color.
 - **Contrast Checker** — `/tools/contrast-checker` — Check WCAG contrast ratio between two colors and AA/AAA pass/fail.
 - **Contrast Ratio Grid** — `/tools/contrast-ratio-grid` — Build an N x N WCAG contrast matrix for a set of palette colors.
-- **CSS Box Shadow Generator** — `/tools/box-shadow-generator` — Visually design CSS box-shadows by adjusting offset, blur, spread, color, and inset, then copy the ready-to-use box-shadow rule.
 - **CSS Color Function Builder** — `/tools/css-color-function-builder` — Interactively build modern CSS color() , rgb(), hsl(), lab(), lch(), oklch() strings.
 - **CSS color-mix() Builder** — `/tools/color-mix-css-builder` — Build and preview the CSS color-mix() function and compute its resolved color.
 - **CSS Gradient Generator** — `/tools/gradient-generator` — Build linear, radial and conic CSS gradients with a live preview.

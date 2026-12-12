@@ -2,7 +2,7 @@
 
 > Transform, analyze & clean text
 
-108 tools. Each runs entirely in the browser.
+112 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/text/
 
@@ -41,6 +41,7 @@ Hub: https://www.openutilitytools.com/categories/text/
 - [Flesch Reading Ease Score](https://www.openutilitytools.com/tools/flesch-reading-ease/): Compute the Flesch Reading Ease score and grade level for any text.
 - [Fuzzy Duplicate Line Remover](https://www.openutilitytools.com/tools/fuzzy-dedupe-lines/): Remove near-duplicate lines that differ only by case, whitespace, or punctuation.
 - [Greek Transliteration](https://www.openutilitytools.com/tools/transliterate-greek/): Convert Greek script to Latin (and back) using ISO 843, ELOT 743, or classical romanization schemes.
+- [Grocery List Combiner](https://www.openutilitytools.com/tools/grocery-combiner/): Combine groceries across recipes and total matching units.
 - [Gunning Fog Index](https://www.openutilitytools.com/tools/gunning-fog-index/): Estimate the years of formal education needed to understand text on first reading.
 - [Hashtag Generator](https://www.openutilitytools.com/tools/hashtag-generator/): Turn phrases into clean hashtags with chosen casing, removing punctuation and merging or splitting words.
 - [Identifier Humanizer](https://www.openutilitytools.com/tools/text-snake-to-title-humanizer/): Turns snake_case, kebab-case, or camelCase identifiers into human-readable Title Case labels.
@@ -59,6 +60,7 @@ Hub: https://www.openutilitytools.com/categories/text/
 - [Longest and Shortest Line Finder](https://www.openutilitytools.com/tools/text-find-longest-shortest-line/): Finds the longest and shortest lines in a block of text with their lengths and line numbers.
 - [Lorem Ipsum Generator](https://www.openutilitytools.com/tools/lorem-ipsum/): Generate placeholder lorem ipsum text by paragraphs, sentences, or words.
 - [Markdown List Renumberer](https://www.openutilitytools.com/tools/markdown-list-renumber/): Fix and renumber ordered Markdown lists, convert between bullet and numbered, and normalize markers.
+- [Markdown Reference Audit](https://www.openutilitytools.com/tools/markdown-reference-audit/): Find missing, duplicate and unused reference definitions in Markdown.
 - [Mention, Hashtag & URL Extractor](https://www.openutilitytools.com/tools/at-mention-extractor/): Extract @mentions, #hashtags, $cashtags, and URLs from social text into clean deduplicated lists.
 - [Morse Code Translator](https://www.openutilitytools.com/tools/morse-code/): Translate text to International Morse code and back.
 - [Multi-Key Column Sort](https://www.openutilitytools.com/tools/text-text-column-sort/): Sort delimited rows by one or more columns with per-key type and direction.
@@ -75,8 +77,10 @@ Hub: https://www.openutilitytools.com/categories/text/
 - [Profanity Censor (Offline)](https://www.openutilitytools.com/tools/profanity-placeholder/): Mask flagged words in text with symbols using a user-editable word list.
 - [Random Line Picker](https://www.openutilitytools.com/tools/random-line-picker/): Pick one or more random lines from a list, great for raffles, choosing a winner, or sampling, with optional no-repeat draws.
 - [Random Name & Username Generator](https://www.openutilitytools.com/tools/random-name-generator/): Generate random human names, fantasy names, or username handles from embedded syllable and word lists.
+- [Ranked Choice Tally](https://www.openutilitytools.com/tools/ranked-choice-count/): Count informal ranked ballots with round-by-round eliminations.
 - [Reading & Speaking Time Estimator](https://www.openutilitytools.com/tools/reading-time-estimator/): Estimate how long text takes to read silently and to speak aloud.
 - [Regex Tester](https://www.openutilitytools.com/tools/regex-tester/): Test JavaScript regular expressions live with match highlighting and groups.
+- [Release Notes from Commits](https://www.openutilitytools.com/tools/release-note-grouper/): Organize commit subjects into Markdown release notes by change type.
 - [Remove Accents](https://www.openutilitytools.com/tools/remove-accents/): Strip diacritics and accents from text, converting characters like e-acute, n-tilde, and u-umlaut to plain ASCII equivalents.
 - [Remove Duplicate Lines](https://www.openutilitytools.com/tools/remove-duplicates/): Strip duplicate lines, keeping first occurrence, with optional case-insensitivity.
 - [Remove Line Breaks](https://www.openutilitytools.com/tools/remove-line-breaks/): Strip or normalize line breaks, joining wrapped lines into one with spaces, collapsing multiple blank lines, or converting paragraphs to single lines.

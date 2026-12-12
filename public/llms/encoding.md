@@ -2,7 +2,7 @@
 
 > Base64, hex, URL, compression & more
 
-54 tools. Each runs entirely in the browser.
+55 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/encoding/
 
@@ -38,6 +38,7 @@ Hub: https://www.openutilitytools.com/categories/encoding/
 - [JavaScript String Escaper / Unescaper](https://www.openutilitytools.com/tools/encoding-js-string-escape/): Escape arbitrary text into a safe JS string literal and unescape it back.
 - [JSON Pointer Escaper (RFC 6901)](https://www.openutilitytools.com/tools/encoding-json-pointer-escape/): Encode and decode JSON Pointer reference tokens with the ~0/~1 escape rules.
 - [JWT Decoder & Inspector](https://www.openutilitytools.com/tools/encoding-jwt-inspector/): Decode a JSON Web Token into its readable header and payload claims, with human-friendly timestamps for exp/iat/nbf.
+- [Magic Decoder (Auto-Detect Encoding)](https://www.openutilitytools.com/tools/magic-decoder/): Paste an unknown blob and automatically find the chain of decodings (Base64, hex, gzip, URL, ROT13, UTF-16 and more) that turns it into readable text or a recognisable file.
 - [Numeric HTML Character References](https://www.openutilitytools.com/tools/encoding-numeric-char-references/): Convert text into numeric HTML character references (decimal or hex) and decode them back to plain text.
 - [Octal Encode / Decode](https://www.openutilitytools.com/tools/encoding-octal-text/): Encode UTF-8 text to space-separated octal byte values or decode octal numbers back into readable text.
 - [Percent-Encoding Reference Table](https://www.openutilitytools.com/tools/encoding-percent-encoding-table/): Searchable table of percent-encoded (%XX) values for ASCII and common reserved characters.

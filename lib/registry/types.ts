@@ -140,6 +140,8 @@ export interface ToolMetaStatic {
   loadWasm?: boolean;
   /** If true, hidden from listings but still routable (e.g. deferred). */
   hidden?: boolean;
+  /** No published npm entry. */
+  websiteOnly?: boolean;
 }
 
 /** Lazy runtime bindings — each is its own code-split chunk. */

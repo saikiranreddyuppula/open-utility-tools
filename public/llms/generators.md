@@ -2,7 +2,7 @@
 
 > UUIDs, passwords, QR, fake data
 
-70 tools. Each runs entirely in the browser.
+73 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/generators/
 
@@ -14,6 +14,7 @@ Hub: https://www.openutilitytools.com/categories/generators/
 - [API Key Generator](https://www.openutilitytools.com/tools/api-key-generator/): Generate prefixed, secret-style API keys in common SaaS formats.
 - [Barcode Generator](https://www.openutilitytools.com/tools/generate-barcode/): Generate Code 39 and EAN-13 barcodes from input text/digits, rendered to a downloadable SVG/PNG with adjustable bar width and height.
 - [BIC / SWIFT Code Test Generator](https://www.openutilitytools.com/tools/bic-swift-test-generator/): Generate structurally valid test BIC/SWIFT codes (8 or 11 chars) with bank, country, location, branch parts.
+- [Calendar Event File](https://www.openutilitytools.com/tools/calendar-invite/): Create a downloadable calendar event with a location and duration.
 - [Credit Card Number Generator](https://www.openutilitytools.com/tools/generate-credit-card/): Generate Luhn-valid fake test card numbers by brand (Visa, Mastercard, Amex, Discover) with optional expiry and CVV, for payment-form testing only.
 - [Cron Schedule Builder](https://www.openutilitytools.com/tools/generate-cron-expression/): Build a cron expression from human-friendly schedule controls (minute, hour, day, month, weekday) and see a plain-English description of when it runs.
 - [Crontab Recipe Generator](https://www.openutilitytools.com/tools/crontab-recipe-generator/): Generate a full crontab file with multiple jobs, schedule presets, env lines, and human comments.
@@ -62,12 +63,14 @@ Hub: https://www.openutilitytools.com/categories/generators/
 - [Random String Generator (Alphabet)](https://www.openutilitytools.com/tools/random-string/): Generate random strings from a chosen alphabet (hex, alphanumeric, custom).
 - [Random Token Generator](https://www.openutilitytools.com/tools/bearer-token-generator/): Generate cryptographically random tokens encoded as hex, Base64, Base64URL, or Base62.
 - [REST Mock Routes Generator](https://www.openutilitytools.com/tools/generators-json-server-routes/): Generates a JSON config of CRUD REST routes from a list of resource names.
+- [Round Robin Fixtures](https://www.openutilitytools.com/tools/round-robin-fixtures/): Pair every team once and rotate rest rounds for odd groups.
 - [Secure Passphrase Generator](https://www.openutilitytools.com/tools/generate-passphrase/): Generate memorable Diceware-style passphrases from a built-in wordlist with configurable word count, separator, capitalization, and an appended number.
 - [Slug Generator](https://www.openutilitytools.com/tools/generate-slug/): Turn each line of text into clean URL slugs with options for separator, lowercasing, accent stripping, and max length, processing many titles at once.
 - [Snowflake ID Generator](https://www.openutilitytools.com/tools/snowflake-id-generator/): Generate Twitter-style 64-bit Snowflake IDs with configurable epoch, worker, and sequence bits.
 - [SSH Config Block Builder](https://www.openutilitytools.com/tools/generators-ssh-config-builder/): Build a well-formed ~/.ssh/config Host block from form fields.
 - [SSN-Format Test Number Generator](https://www.openutilitytools.com/tools/ssn-format-test-generator/): Generate format-valid but non-issuable US SSN test numbers (e.g. 900-xx-xxxx, 666 area) for QA.
 - [SVG Pattern Generator](https://www.openutilitytools.com/tools/generate-svg-pattern/): Generate tileable SVG background patterns (dots, grid, stripes, checkerboard) with adjustable colors, size, and spacing, output as ready-to-use SVG markup.
+- [Table Seating Planner](https://www.openutilitytools.com/tools/seating-groups/): Seat groups together while balancing occupied tables.
 - [Test Card Number Set Generator](https://www.openutilitytools.com/tools/generators-fake-credit-card-luhn-set/): Generates batches of Luhn-valid fake card numbers per brand for testing (clearly non-real).
 - [ULID Generator](https://www.openutilitytools.com/tools/generate-ulid/): Generate ULIDs (Universally Unique Lexicographically Sortable Identifiers): 26-char Crockford base32 IDs with a millisecond timestamp prefix and random suffix, sortable by creation time.
 - [ULID Generator (Bulk)](https://www.openutilitytools.com/tools/ulid-generator/): Generate lexicographically-sortable ULIDs in bulk, locally.

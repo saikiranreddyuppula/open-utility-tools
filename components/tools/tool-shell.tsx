@@ -53,7 +53,7 @@ export function ToolShell({
           <span className="text-foreground">{tool.name}</span>
         </nav>
         <div className="flex items-center gap-1">
-          <Tooltip>
+          {!tool.websiteOnly && <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant={usageOpen ? 'secondary' : 'ghost'}
@@ -67,7 +67,7 @@ export function ToolShell({
               </Button>
             </TooltipTrigger>
             <TooltipContent>{usageOpen ? 'Hide usage' : 'Developer usage'}</TooltipContent>
-          </Tooltip>
+          </Tooltip>}
           <Button
             variant="ghost"
             size="icon-sm"
@@ -107,7 +107,7 @@ export function ToolShell({
         </div>
       </div>
 
-      {usageOpen && (
+      {!tool.websiteOnly && usageOpen && (
         <div id="developer-usage-panel">
           <DeveloperUsagePanel tool={tool} />
         </div>
