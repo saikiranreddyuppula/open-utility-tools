@@ -2,13 +2,14 @@
 
 > Bases, units, calculators
 
-114 tools. Each runs entirely in the browser.
+130 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/math/
 
 ## Tools
 
 - [Angle Converter](https://www.openutilitytools.com/tools/angle-converter/): Convert angles between degrees, radians, gradians, turns, and arcminutes/arcseconds.
+- [Appliance Energy Cost](https://www.openutilitytools.com/tools/appliance-energy-cost/): Rank appliances by monthly energy use and estimate total running cost.
 - [Arbitrary Base Converter (2-36)](https://www.openutilitytools.com/tools/arbitrary-base-converter/): Convert an integer between any two radixes from base 2 to base 36 with full digit-set support.
 - [Arithmetic & Geometric Sequence Calculator](https://www.openutilitytools.com/tools/arithmetic-geometric-sequence/): Find the nth term and sum of arithmetic or geometric sequences.
 - [Aspect Ratio Calculator](https://www.openutilitytools.com/tools/aspect-ratio-calculator/): Find a missing width or height for a target aspect ratio and reduce any resolution to its simplest ratio.
@@ -18,9 +19,12 @@ Hub: https://www.openutilitytools.com/categories/math/
 - [Bit Rotate & Shift Visualizer](https://www.openutilitytools.com/tools/bit-rotate-shift/): Apply logical/arithmetic shifts and circular rotations to a fixed-width integer and watch each bit move.
 - [Bitwise Calculator](https://www.openutilitytools.com/tools/bitwise-calculator/): Perform AND, OR, XOR, NOT and shifts on two integers, shown in all bases.
 - [BMI Calculator](https://www.openutilitytools.com/tools/bmi-calculator/): Calculate Body Mass Index from height and weight in metric or imperial units with a category label.
+- [Board Cut List](https://www.openutilitytools.com/tools/cut-list-optimizer/): Group required cuts onto stock lengths and estimate leftover material.
+- [Bread Dough Formula](https://www.openutilitytools.com/tools/bread-formula/): Work backwards from loaf weight to flour, water, salt and yeast.
 - [Break-Even Point Calculator](https://www.openutilitytools.com/tools/break-even-calculator/): Find the units and revenue needed to cover fixed and variable costs.
 - [CAGR Calculator](https://www.openutilitytools.com/tools/cagr-calculator/): Compute the compound annual growth rate between two values over time.
 - [Circle Calculator](https://www.openutilitytools.com/tools/circle-calculator/): Compute area, circumference, diameter, arc, and sector from any one input.
+- [Coffee Brew Planner](https://www.openutilitytools.com/tools/coffee-brew-ratio/): Plan grounds and water for a batch, allowing for water retained by the grounds.
 - [Collatz Conjecture Stepper](https://www.openutilitytools.com/tools/collatz-calculator/): Generate the full Collatz (3n+1) sequence for any start value and report its statistics.
 - [Complex Number Calculator](https://www.openutilitytools.com/tools/complex-number-calculator/): Add, multiply, divide, and convert complex numbers between rectangular and polar form.
 - [Compound Interest Calculator](https://www.openutilitytools.com/tools/compound-interest-calculator/): Project savings growth with compound interest, optional regular contributions, and a yearly breakdown.
@@ -39,19 +43,23 @@ Hub: https://www.openutilitytools.com/categories/math/
 - [DMS ↔ Decimal Degrees Converter](https://www.openutilitytools.com/tools/math-dms-decimal-degrees/): Convert geographic coordinates between degrees-minutes-seconds and decimal degrees.
 - [Ellipse Calculator](https://www.openutilitytools.com/tools/ellipse-calculator/): Compute area, perimeter, eccentricity, and foci of an ellipse.
 - [Engineering Notation Converter](https://www.openutilitytools.com/tools/engineering-notation-converter/): Convert numbers to engineering notation (powers of 1000) with SI metric prefixes.
+- [EV Charging Estimate](https://www.openutilitytools.com/tools/ev-charge-plan/): Estimate time, wall energy and cost between two battery levels.
 - [Exponent & Power Calculator](https://www.openutilitytools.com/tools/exponent-power-calculator/): Raise numbers to powers, find roots, and evaluate scientific exponent expressions.
 - [Factorial Calculator](https://www.openutilitytools.com/tools/factorial-calculator/): Compute exact n!, double factorial, and subfactorial for large integers.
 - [Factorial, Permutation & Combination](https://www.openutilitytools.com/tools/factorial-binomial-calculator/): Compute factorials, nPr permutations, and nCr combinations exactly for large n.
 - [Fibonacci & Lucas Number Generator](https://www.openutilitytools.com/tools/fibonacci-calculator/): Compute the nth Fibonacci/Lucas number and list the sequence exactly.
+- [Final Exam Target](https://www.openutilitytools.com/tools/final-exam-target/): Find the exam score needed to reach a course grade.
 - [Fixed-Point (Qm.n) Converter](https://www.openutilitytools.com/tools/fixed-point-converter/): Convert real numbers to and from signed/unsigned Qm.n fixed-point integer representations.
 - [Fraction & Decimal Converter](https://www.openutilitytools.com/tools/fraction-decimal-converter/): Convert fractions to decimals and decimals to simplified fractions, detecting repeating decimals.
 - [Fraction Arithmetic Calculator](https://www.openutilitytools.com/tools/fraction-arithmetic/): Add, subtract, multiply, and divide fractions and mixed numbers with exact simplified results.
 - [Fraction Simplifier](https://www.openutilitytools.com/tools/fraction-simplifier/): Reduce any fraction to lowest terms and show the mixed-number and decimal forms.
 - [Fractional Base Converter](https://www.openutilitytools.com/tools/math-base-converter-fractional/): Converts numbers with fractional parts between arbitrary bases 2 through 36.
 - [Fuel Economy Converter](https://www.openutilitytools.com/tools/fuel-economy-converter/): Convert fuel efficiency between MPG (US/UK), km/L, and liters per 100 km.
+- [Gallery Wall Spacing](https://www.openutilitytools.com/tools/wall-gallery-spacing/): Position a row of mixed-width picture frames with equal gaps.
 - [GCD & LCM Calculator](https://www.openutilitytools.com/tools/gcd-lcm/): Find the greatest common divisor and least common multiple of numbers.
 - [GPA Calculator](https://www.openutilitytools.com/tools/math-gpa-calculator/): Compute weighted grade point average from courses, credits, and grades.
 - [Great-Circle Distance Calculator](https://www.openutilitytools.com/tools/math-great-circle-distance/): Computes the distance and initial bearing between two latitude/longitude points.
+- [Group Expense Settlement](https://www.openutilitytools.com/tools/trip-settlement/): Settle equal shares across people who paid different amounts.
 - [IEEE-754 Float Inspector](https://www.openutilitytools.com/tools/ieee754-float-inspector/): Decompose a decimal number into IEEE-754 single and double precision sign, exponent, and mantissa bits.
 - [Integer Factorization Explorer](https://www.openutilitytools.com/tools/integer-factorization/): Fully factor an integer into primes and explore all derived multiplicative properties.
 - [Linear System Solver (Ax = b)](https://www.openutilitytools.com/tools/math-linear-system-solver/): Solves a system of linear equations using Gaussian elimination and reports the solution.
@@ -90,16 +98,22 @@ Hub: https://www.openutilitytools.com/categories/math/
 - [Pythagorean Theorem Calculator](https://www.openutilitytools.com/tools/pythagorean-theorem/): Find the missing side of a right triangle from any two known sides.
 - [Quadratic Equation Solver](https://www.openutilitytools.com/tools/quadratic-equation-solver/): Solve quadratic equations for real or complex roots from coefficients a, b, and c.
 - [Quotient & Remainder Calculator](https://www.openutilitytools.com/tools/quotient-remainder-calculator/): Perform integer (Euclidean) division showing quotient and remainder.
+- [Rainwater Tank Planner](https://www.openutilitytools.com/tools/water-tank-balance/): Model daily roof runoff, tank overflow and unmet garden demand.
+- [Raised Bed Soil Mix](https://www.openutilitytools.com/tools/garden-bed-fill/): Divide a bed fill between soil and compost and round up to whole bags.
 - [Random Distribution Generator](https://www.openutilitytools.com/tools/random-distribution-generator/): Generate random samples from uniform, normal, exponential, or Poisson distributions.
 - [Random Number Generator (Secure)](https://www.openutilitytools.com/tools/random-number-generator/): Generate cryptographically secure random integers within a custom range, with optional uniqueness.
 - [Ratio & Proportion Solver](https://www.openutilitytools.com/tools/ratio-proportion-solver/): Simplify ratios and solve for the missing fourth term in a proportion via cross-multiplication.
+- [Recipe Scaler](https://www.openutilitytools.com/tools/recipe-scaler/): Resize an entire ingredient list for a different number of servings.
 - [Rectangle & Square Calculator](https://www.openutilitytools.com/tools/rectangle-square-calculator/): Compute area, perimeter, and diagonal of rectangles and squares.
 - [Regular Polygon Calculator](https://www.openutilitytools.com/tools/regular-polygon-calculator/): Compute area, perimeter, and angles of any regular n-sided polygon.
+- [Rent by Room Size](https://www.openutilitytools.com/tools/roommate-rent/): Split rent by private room size and equal access to common space.
 - [Repeating Decimal to Fraction](https://www.openutilitytools.com/tools/repeating-decimal-to-fraction/): Turn a repeating decimal like 0.1(6) into its exact fraction using the 9s-denominator method.
 - [Reverse Percentage Calculator](https://www.openutilitytools.com/tools/math-tip-free-percent-of-total/): Finds the original amount given a percentage and result, and related reverse-percent problems.
+- [Road Trip Cost](https://www.openutilitytools.com/tools/road-trip-cost/): Estimate fuel stops, tolls and shared travel cost for a route.
 - [ROI Calculator](https://www.openutilitytools.com/tools/roi-calculator/): Compute return on investment, net profit, and annualized ROI.
 - [Roman Numeral Converter](https://www.openutilitytools.com/tools/roman-numerals/): Convert between Roman numerals and integers (1–3999).
 - [Roman Numeral Variants Converter](https://www.openutilitytools.com/tools/roman-numeral-variants/): Convert to and from standard, additive (IIII), and vinculum (overline ×1000) Roman numerals.
+- [Room Paint Estimator](https://www.openutilitytools.com/tools/paint-shopping-list/): Estimate cans of paint after subtracting doors and windows.
 - [Rounding & Significant Figures](https://www.openutilitytools.com/tools/rounding-calculator/): Round numbers by decimals, significant figures, or a chosen rule.
 - [Savings Goal Calculator](https://www.openutilitytools.com/tools/savings-goal-calculator/): Find the monthly deposit needed to reach a savings target by a date.
 - [Scientific Calculator](https://www.openutilitytools.com/tools/expression-calculator/): Evaluate math expressions with functions, constants and operators.
@@ -111,6 +125,8 @@ Hub: https://www.openutilitytools.com/categories/math/
 - [Sphere, Cone & Pyramid Volume](https://www.openutilitytools.com/tools/sphere-cone-pyramid-volume/): Compute volume and surface area of spheres, cones, and pyramids.
 - [Standard Deviation & Variance](https://www.openutilitytools.com/tools/standard-deviation-variance/): Compute population and sample standard deviation and variance with steps.
 - [Statistics Calculator](https://www.openutilitytools.com/tools/statistics/): Compute mean, median, range, variance and standard deviation of a data set.
+- [Subscription Renewal Calendar](https://www.openutilitytools.com/tools/subscription-calendar/): See upcoming charges and total spending for the next twelve months.
+- [Tile Layout Planner](https://www.openutilitytools.com/tools/tile-layout/): Plan rows, columns, edge cuts and boxes for a straight tile grid.
 - [Time Duration Converter](https://www.openutilitytools.com/tools/duration-converter/): Convert durations between milliseconds, seconds, minutes, hours, days, and weeks.
 - [Tip & Bill Splitter](https://www.openutilitytools.com/tools/tip-split-calculator/): Calculate tip amount, grand total, and per-person share when splitting a bill among people.
 - [Trapezoid & Parallelogram Calculator](https://www.openutilitytools.com/tools/trapezoid-parallelogram-calculator/): Compute area and perimeter of trapezoids and parallelograms.

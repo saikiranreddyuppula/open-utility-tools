@@ -2,7 +2,7 @@
 
 > Hashes, HMAC, JWT, keys & ciphers
 
-68 tools. Each runs entirely in the browser.
+71 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/crypto/
 
@@ -58,12 +58,15 @@ Hub: https://www.openutilitytools.com/categories/crypto/
 - [Password Generator](https://www.openutilitytools.com/tools/password-generator/): Generate strong random passwords or diceware passphrases, locally.
 - [Password Strength Checker](https://www.openutilitytools.com/tools/password-strength-checker/): Score a password using composition rules and common-pattern detection with actionable feedback.
 - [PBKDF2 Key Derivation](https://www.openutilitytools.com/tools/pbkdf2-key-derivation/): Derive a key from a passphrase and salt using PBKDF2 with configurable iterations and hash.
+- [Post-Quantum Signature Verifier](https://www.openutilitytools.com/tools/pqc-signature-check/): Verify a detached ML-DSA or SLH-DSA signature locally with a public key.
+- [Post-Quantum Standards Lab](https://www.openutilitytools.com/tools/pqc-standards-lab/): Compare key and payload sizes and run NIST public examples for three post-quantum standards.
 - [Random Bytes Generator](https://www.openutilitytools.com/tools/random-bytes-generator/): Generate cryptographically secure random bytes as hex, Base64, Base64URL, or a C-style byte array of a chosen length.
 - [Random Token Generator (Formats)](https://www.openutilitytools.com/tools/random-token-formats/): Generate cryptographically random tokens in many developer formats (hex, base64url, Base32, API-key style) with prefixes and grouping.
 - [ROT47 Encoder](https://www.openutilitytools.com/tools/rot47-encoder/): Encode or decode text with ROT47, the printable-ASCII rotation cipher (its own inverse).
 - [RSA / ECC Key Strength Comparator](https://www.openutilitytools.com/tools/crypto-rsa-key-size-strength/): Compare RSA, ECC, and symmetric key sizes by equivalent bits of security.
 - [RSA Key Pair Generator](https://www.openutilitytools.com/tools/rsa-keypair-generator/): Generate an RSA public/private key pair in PEM format with selectable key size (2048/3072/4096) and hash.
 - [RSA Sign & Verify](https://www.openutilitytools.com/tools/rsa-sign-verify/): Sign messages with an RSA private key and verify signatures with a public key (RSASSA-PKCS1 / PSS).
+- [Secret Scanner & Redactor](https://www.openutilitytools.com/tools/secret-scanner-redactor/): Scan pasted code, logs, configs, diffs or .env files for leaked API keys, tokens, passwords and private keys, then copy a redacted version that is safe to share.
 - [SHA Multi-Hash (Text)](https://www.openutilitytools.com/tools/sha-multi-hash-text/): Compute SHA-1, SHA-256, SHA-384, and SHA-512 digests of pasted text simultaneously.
 - [SHA-3 / Keccak Hash](https://www.openutilitytools.com/tools/crypto-sha3-keccak-hash/): Computes SHA3-224/256/384/512 and Keccak-256 hashes of text using a pure JS implementation.
 - [Shamir Secret Sharing](https://www.openutilitytools.com/tools/shamir-secret-sharing/): Split a secret into N shares requiring K to reconstruct, using finite-field polynomial interpolation.

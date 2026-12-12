@@ -148,7 +148,7 @@ function buildCatalogJson(tools: ToolMetaStatic[]) {
       url: toolUrl(tool.slug),
       tags: tool.tags,
       keywords: tool.keywords,
-      packageImportPath: `${PACKAGE_NAME}/tools/${tool.category}/${tool.slug}`,
+      packageImportPath: tool.websiteOnly ? null : `${PACKAGE_NAME}/tools/${tool.category}/${tool.slug}`,
     })),
   };
 }
