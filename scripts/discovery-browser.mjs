@@ -117,7 +117,30 @@ try {
       await page.locator('main input').first().waitFor({ state: 'attached' });
       await audit(slug);
     }
-    await page.goto(origin + '/developers/');
+    await visit('');
+    await page.getByRole('link', { name: 'Try MCP', exact: true }).click();
+    await page.waitForURL('**/developers/#mcp');
+    const mcp = page.locator('#mcp');
+    await mcp.getByRole('button', { name: 'Copy URL' }).waitFor();
+    assert.match(await mcp.innerText(), /https:\/\/www\.openutilitytools\.com\/mcp/);
+    // This suite also runs against the static export, without the Cloudflare Worker.
+    await page.route('**/mcp', async (route) => {
+      const request = route.request();
+      const { id, method, params } = request.postDataJSON();
+      assert.equal(request.method(), 'POST');
+      assert.equal(method, 'tools/call');
+      assert.equal(params.name, 'search_tools');
+      assert.deepEqual(params.arguments, { query: 'merge pdf' });
+      const text = JSON.stringify([{ name: 'Merge PDF', slug: 'merge-pdf' }]);
+      await route.fulfill({ json: { jsonrpc: '2.0', id, result: { resultType: 'complete', content: [{ type: 'text', text }] } } });
+    }, { times: 1 });
+    await mcp.getByRole('button', { name: 'Run example' }).click();
+    await mcp.getByRole('link', { name: 'Merge PDF' }).click();
+    await page.waitForURL('**/tools/merge-pdf/');
+    await visit('');
+    await page.getByRole('link', { name: 'Install a library', exact: true }).click();
+    await page.waitForURL('**/developers/#install');
+    await page.locator('#install').getByText(/npm install @open-utility-tools/).waitFor();
     await page.getByRole('heading', { name: 'Local agents' }).waitFor();
     await audit('developers');
     const libraries = page.locator('#libraries');
