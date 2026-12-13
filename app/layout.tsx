@@ -9,7 +9,7 @@ import { TOTAL_TOOL_COUNT } from '@/lib/registry';
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, HOME_OG_IMAGE, OG_WIDTH, OG_HEIGHT, X_HANDLE } from '@/lib/seo/site';
 import './globals.css';
 
-const HOME_DESCRIPTION = `A fast, privacy-first collection of ${TOTAL_TOOL_COUNT}+ developer & file utilities. Everything runs client-side — no data ever leaves your browser. Works fully offline.`;
+const HOME_DESCRIPTION = `Open Utility Tools offers ${TOTAL_TOOL_COUNT} free browser utilities. Merge PDFs, resize images, format JSON and convert text locally, without uploading files or signing up.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -8,7 +8,7 @@
  */
 export const SITE_URL = 'https://www.openutilitytools.com';
 export const SITE_NAME = 'Open Utility Tools';
-export const SITE_TAGLINE = 'Open Utility Tools — 100% in your browser';
+export const SITE_TAGLINE = 'Open Utility Tools | Free PDF, Image, Text and Developer Tools';
 
 export const GITHUB_URL = 'https://github.com/saikiranreddyuppula/open-utility-tools';
 export const X_HANDLE = '@saikiranreddy_u';
