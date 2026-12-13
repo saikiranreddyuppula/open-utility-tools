@@ -68,8 +68,8 @@ print(utility.run("leap-year-checker", {"year": 2000})["value"])  # True`,
   {
     name: 'Rust',
     requirements: 'Stable Rust and Cargo',
-    status: 'Source install',
-    note: 'Run from your Cargo project directory.',
+    status: 'GitHub source only',
+    note: 'Publishing to crates.io is paused. Run this command in your Cargo project.',
     install: 'cargo add --git https://github.com/saikiranreddyuppula/open-utility-tools.git --rev 30e669857e1fe2f1e247fe39410161ecf2814eb1 open-utility-tools',
     example: `use open_utility_tools::{json, run, to_roman};
 
@@ -82,9 +82,13 @@ fn main() -> open_utility_tools::Result<()> {
   {
     name: 'Java',
     requirements: 'Java 17+ and Maven',
-    status: 'Local Maven install',
-    note: 'From the repository root, install the JAR locally. Add the dependency below to your application.',
-    install: 'mvn -f packages/java/pom.xml install',
+    status: 'Maven Central 0.3.0',
+    note: 'Add this dependency to the dependencies section of your pom.xml. Node.js 20+ must be on PATH at runtime.',
+    install: `<dependency>
+  <groupId>io.github.saikiranreddyuppula</groupId>
+  <artifactId>open-utility-tools</artifactId>
+  <version>0.3.0</version>
+</dependency>`,
     example: `import io.github.saikiranreddyuppula.utility.Utility;
 import java.util.Map;
 
@@ -118,12 +122,6 @@ func main() {
 }`,
   },
 ];
-
-const mavenDependency = `<dependency>
-  <groupId>io.github.saikiranreddyuppula</groupId>
-  <artifactId>open-utility-tools</artifactId>
-  <version>0.3.0</version>
-</dependency>`;
 
 const sections = [
   { id: 'install', label: 'Install' },
@@ -361,12 +359,14 @@ export default function DevelopersPage() {
                     {name === 'Python' && (
                       <><a className="underline" href="https://pypi.org/project/open-utility-tools/0.3.0/">PyPI package</a>{' · '}</>
                     )}
+                    {name === 'Java' && (
+                      <><a className="underline" href="https://central.sonatype.com/artifact/io.github.saikiranreddyuppula/open-utility-tools/0.3.0">Maven Central</a>{' · '}</>
+                    )}
                     <a className="underline" href={GITHUB_URL + '/tree/main/packages/' + name.toLowerCase()}>
                       {name} source
                     </a>
                   </p>
-                  <CodeBlock code={install} language="sh" />
-                  {name === 'Java' && <CodeBlock code={mavenDependency} language="xml" />}
+                  <CodeBlock code={install} language={name === 'Java' ? 'xml' : 'sh'} />
                   <CodeBlock code={example} language={name} />
                 </TabsContent>
               ))}
@@ -464,7 +464,7 @@ export default function DevelopersPage() {
             <SectionHeader
               icon={<Copy className="size-4" />}
               title="Release workflow"
-              description="All five libraries release through GitHub Actions on main. The npm workflow uses trusted publishing and creates the matching GitHub release."
+              description="New releases of the Node.js-dependent bindings are paused. The npm package uses GitHub Actions and trusted publishing."
             />
             <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
               <div className="rounded-lg border bg-card p-4">
@@ -501,7 +501,7 @@ export default function DevelopersPage() {
               <div className="min-w-0 space-y-3">
                 <CodeBlock code={publishExample} language="sh" />
                 <a className="text-sm underline" href={GITHUB_URL + '/blob/main/docs/libraries.md#github-actions-only'}>
-                  Release instructions for all five libraries
+                  Maintainer release guide
                 </a>
               </div>
             </div>
