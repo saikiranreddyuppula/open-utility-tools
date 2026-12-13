@@ -90,6 +90,11 @@ function a2a({ id, method, params }) {
   if (method === 'GetTask' || method === 'CancelTask') return error(id, -32001, 'Task not found');
   if (method !== 'SendMessage') return error(id, -32601, 'Method not found');
   const message = params?.message;
+  if (message?.taskId) return error(id, -32001, 'Task not found');
+  if (message?.contextId !== undefined &&
+      (typeof message.contextId !== 'string' || !message.contextId.trim())) {
+    return error(id, -32602, 'Provide a nonempty contextId or omit it');
+  }
   if (message?.role !== 'ROLE_USER' || typeof message.messageId !== 'string' || !message.messageId ||
       !Array.isArray(message.parts) || message.parts.length !== 1 ||
       typeof message.parts[0]?.text !== 'string') {
@@ -103,8 +108,8 @@ function a2a({ id, method, params }) {
   }
   const text = matches.map(t => `${t.name} — ${t.description}\n${t.url}`).join('\n\n');
   return result(id, { message: {
-    messageId: crypto.randomUUID(), role: 'ROLE_AGENT',
-    parts: [{ text: text || 'No matches. Try a shorter search term.' }],
+    messageId: crypto.randomUUID(), contextId: message.contextId ?? crypto.randomUUID(), role: 'ROLE_AGENT',
+    parts: [{ mediaType: 'text/plain', text: text || 'No matches. Try a shorter search term.' }],
   } });
 }
 

@@ -12,7 +12,7 @@ const worker = {
     // Discovery is origin-scoped. Serve these directly on both HTTPS hosts,
     // including POST endpoints where a 301 could lose the request body.
     const discovery = rpc || path.startsWith('/.well-known/') ||
-      ['/robots.txt', '/catalog.json', '/openapi.json', '/developers.md'].includes(path);
+      ['/robots.txt', '/catalog.json', '/openapi.json', '/developers.md', '/auth.md'].includes(path);
     if (url.hostname === 'openutilitytools.com' || url.hostname === canonical.hostname) {
       const original = url.href;
       url.protocol = 'https:';

@@ -36,6 +36,24 @@ test('robots preserves excluded pages and sets public use preferences', async ()
   expect(body).toContain('Sitemap: ' + SITE_URL + '/sitemap.xml');
 });
 
+test('both origins describe anonymous access without requiring credentials', async () => {
+  for (const origin of [apex, SITE_URL]) {
+    const response = await get('/auth.md', 'text/markdown', 'GET', origin);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toStartWith('text/markdown');
+    expect(response.headers.get('access-control-allow-origin')).toBe('*');
+    const body = await response.text();
+    expect(body).toMatch(/^# .*auth\.md/);
+    expect(body).toContain('No sign-in or account is required');
+    const api = await (await get('/openapi.json', 'application/json', 'GET', origin)).json();
+    expect(api.security).toEqual([]);
+    for (const path of Object.keys(api.paths)) expect(body).toContain(path);
+    const head = await get('/auth.md', '*/*', 'HEAD', origin);
+    expect(head.status).toBe(200);
+    expect(await head.text()).toBe('');
+  }
+});
+
 test('homepage links and RFC 9727 relations resolve on both origins', async () => {
   for (const host of [SITE_URL, apex]) {
     const links = (await get('/', '*/*', 'GET', host)).headers.get('link');
@@ -133,6 +151,21 @@ test('A2A and keyword search expose the same public results', async () => {
   const search = await get('/.well-known/search?q=merge%20pdf');
   expect(await search.text()).toContain(SITE_URL + '/tools/merge-pdf/');
   expect((await get('/.well-known/search?q=')).status).toBe(400);
+});
+
+test('A2A replies identify related searches without creating a task', async () => {
+  const send = (extra: object = {}) => rpc('/a2a', 'SendMessage', {
+    message: { messageId: crypto.randomUUID(), role: 'ROLE_USER', parts: [{ text: 'json formatter' }], ...extra },
+  });
+  const first = (await send()).result.message;
+  expect(first.contextId).toBeTruthy();
+  expect(first.parts[0].mediaType).toBe('text/plain');
+  const next = (await send({ contextId: first.contextId })).result.message;
+  expect(next.contextId).toBe(first.contextId);
+  expect(next.messageId).not.toBe(first.messageId);
+  expect((await send()).result.message.contextId).not.toBe(first.contextId);
+  expect((await send({ contextId: 42 })).error.code).toBe(-32602);
+  expect((await send({ taskId: 'no-task' })).error.code).toBe(-32001);
 });
 
 test('stateless MCP supports the WebMCP bridge and checks mirrored headers', async () => {
