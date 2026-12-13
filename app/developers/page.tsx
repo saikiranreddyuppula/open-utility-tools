@@ -48,10 +48,10 @@ const result = run('roman-numerals', { value: 42 });
 if (result.ok) console.log(result.value); // XLII
 else console.warn(result.code, result.message);`;
 
-const publishExample = `# Maintainers publish through GitHub trusted publishing
+const publishExample = `# Prepare an npm version PR
 bun run version:packages
-# Merge the reviewed version PR, then release its exact commit
-gh release create "core-v$VERSION" --target "$MERGE_SHA" --generate-notes`;
+# After merge, verify on main without publishing
+gh workflow run publish-core.yml --ref main -f mode=dry-run`;
 
 const libraries = [
   {
@@ -461,11 +461,11 @@ export default function DevelopersPage() {
             <SectionHeader
               icon={<Copy className="size-4" />}
               title="Release workflow"
-              description="Package versions are produced with Changesets and published from GitHub Releases through npm trusted publishing."
+              description="All five libraries release through GitHub Actions on main. The npm workflow uses trusted publishing and creates the matching GitHub release."
             />
             <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
               <div className="rounded-lg border bg-card p-4">
-                <h3 className="text-sm font-semibold">Current release</h3>
+                <h3 className="text-sm font-semibold">Current npm release</h3>
                 <dl className="mt-3 space-y-2 text-sm">
                   <div className="flex items-center justify-between gap-3">
                     <dt className="text-muted-foreground">Version</dt>
@@ -495,7 +495,12 @@ export default function DevelopersPage() {
                   </Button>
                 </div>
               </div>
-              <CodeBlock code={publishExample} language="sh" />
+              <div className="min-w-0 space-y-3">
+                <CodeBlock code={publishExample} language="sh" />
+                <a className="text-sm underline" href={GITHUB_URL + '/blob/main/docs/libraries.md#github-actions-only'}>
+                  Release instructions for all five libraries
+                </a>
+              </div>
             </div>
           </section>
 

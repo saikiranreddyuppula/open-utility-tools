@@ -1,0 +1,51 @@
+name: Publish Go
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Release action
+        default: dry-run
+        required: true
+        options: [dry-run, publish]
+
+permissions:
+  contents: read
+concurrency: publish-go
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'saikiranreddyuppula/open-utility-tools'
+    uses: ./.github/workflows/bindings.yml
+  check:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: python3 .github/release/check.py go "$MODE"
+  publish:
+    if: inputs.mode != 'dry-run'
+    needs: check
+    environment: go-tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Create the Go submodule tag without moving any existing ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/packages/go/v$VERSION" -f sha="$GITHUB_SHA"

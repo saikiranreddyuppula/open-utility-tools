@@ -1,51 +1,69 @@
 name: Publish @open-utility-tools/core
-
-# Publishes packages/core to the public npm registry.
-#
-# Trigger: cut a GitHub Release whose tag is `core-vX.Y.Z` (matching the version
-# in packages/core/package.json), or run manually via "Run workflow".
-#
-# Authentication uses npm Trusted Publishing for this repository/workflow.
-
 on:
-  release:
-    types: [published]
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Release action
+        default: dry-run
+        required: true
+        options: [dry-run, publish]
 
 permissions:
   contents: read
-  id-token: write # required for npm provenance (OIDC)
+concurrency: publish-core
 
 jobs:
-  publish:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'saikiranreddyuppula/open-utility-tools'
+    uses: ./.github/workflows/ci-core.yml
+  check:
+    needs: verify
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/core
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: oven-sh/setup-bun@v2
-      - name: Install workspace deps
-        run: bun install --frozen-lockfile
-        working-directory: .
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: python3 .github/release/check.py core "$MODE"
+  publish:
+    if: inputs.mode != 'dry-run'
+    needs: check
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
-
-      - name: Use npm with trusted publishing support
-        run: npm install -g npm@latest
-
-      - name: Build
-        run: bun run build
-
-      - name: Inspect tarball (assert dist + types present)
+          name: core-package
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Publish tested tarball with npm trusted publishing
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: npm publish --ignore-scripts --access public --provenance "./open-utility-tools-core-$VERSION.tgz"
+  release:
+    needs: [check, publish]
+    environment: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create matching GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
-          npm pack --dry-run
-          test -f dist/index.js
-          test -f dist/index.d.ts
-
-      - name: Publish
-        run: npm publish --access public --provenance
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/core-v$VERSION" -f sha="$GITHUB_SHA"
+          gh release create "core-v$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

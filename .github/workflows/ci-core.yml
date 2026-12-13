@@ -4,12 +4,16 @@ name: core CI
 # touches the package. The isomorphic WASM image tools are exercised in both
 # Node and Bun against the built dist.
 
+permissions:
+  contents: read
+
 on:
+  workflow_call:
   push:
     branches: [main]
-    paths: ['packages/core/**', 'lib/**', 'scripts/verify-npm.mjs', 'public/catalog.json', '.github/workflows/ci-core.yml']
+    paths: ['packages/core/**', 'lib/**', 'scripts/verify-npm.mjs', 'public/catalog.json', '.github/workflows/ci-core.yml', '.github/workflows/publish-core.yml']
   pull_request:
-    paths: ['packages/core/**', 'lib/**', 'scripts/verify-npm.mjs', 'public/catalog.json', '.github/workflows/ci-core.yml']
+    paths: ['packages/core/**', 'lib/**', 'scripts/verify-npm.mjs', 'public/catalog.json', '.github/workflows/ci-core.yml', '.github/workflows/publish-core.yml']
 
 jobs:
   test:
@@ -18,13 +22,14 @@ jobs:
       run:
         working-directory: packages/core
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: bun install --frozen-lockfile
         working-directory: .
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
 
       - name: Verify site imports against public npm
@@ -46,11 +51,22 @@ jobs:
       - name: Cross-runtime E2E — Bun
         run: bun run test:cross:bun
 
+      - name: Pack tested build without rebuilding
+        run: |
+          npm pack --ignore-scripts
+          npm publish --ignore-scripts --dry-run --access public ./*.tgz
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: core-package
+          path: packages/core/*.tgz
+          if-no-files-found: error
+
       - name: TypeDoc API docs
         run: bun run docs
 
       - name: Upload docs site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: core-api-docs
           path: packages/core/docs-api

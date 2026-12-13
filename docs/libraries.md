@@ -141,11 +141,25 @@ npm --prefix bindings test
 
 The [CI workflow](../.github/workflows/bindings.yml) compares four isolated consumers against the locked npm artifact. Rebuild and commit the four identical compressed runtimes together. The generator reuses the published JS, replacing the file-relative WASM loader to embed the image module. The original package and website are not modified by this build.
 
-Release from the reviewed main commit only. Verify registry ownership first. Never move an existing release tag.
+### GitHub Actions only
 
-- Go: tag `packages/go/v0.3.0` and verify `node bindings/parity.mjs --released-go` using a clean module cache.
-- Python: after email and account verification, configure a [pending trusted publisher](https://pypi.org/manage/account/publishing/) for `open-utility-tools`, owner `saikiranreddyuppula`, repository `open-utility-tools`, workflow `publish-python.yml`, environment `pypi`. Run [Publish Python](https://github.com/saikiranreddyuppula/open-utility-tools/actions/workflows/publish-python.yml) on main.
-- Rust: verify the account and authorize Cargo privately with `cargo login`. Run `cargo publish --manifest-path packages/rust/Cargo.toml --locked`.
-- Java: configure a published GPG signing key and Maven server `central` for the verified namespace following [Central's guide](https://central.sonatype.org/publish/publish-portal-maven/). Run `mvn -f packages/java/pom.xml -Pcentral clean deploy`.
+Use [Actions](https://github.com/saikiranreddyuppula/open-utility-tools/actions) > the workflow below > **Run workflow** on `main`. The default `dry-run` builds and tests without publishing or using registry credentials. Review the commit and run results. Dispatch that same workflow again with the indicated release mode only for a new version. No local uploads, manual tags or automatic publication on push or GitHub Release.
 
-Only advertise registry installation after a fresh consumer can install that exact public version.
+Each job checks for a current merged PR commit, reads the version from the reviewed manifests and rejects existing versions or tags before publishing. The bindings track the exact npm dependency in `bindings/package.json`; update the lock, language manifests and generated runtimes together. Keep each [environment](https://github.com/saikiranreddyuppula/open-utility-tools/settings/environments) restricted to the branch `main` with no tag rules. Use environment secrets only, never workflow inputs, shell arguments or issue comments.
+
+| Workflow | Environment | Release mode and authorization |
+| --- | --- | --- |
+| [Publish Python](https://github.com/saikiranreddyuppula/open-utility-tools/actions/workflows/publish-python.yml) | `pypi` | `publish`: PyPI trusted publishing of the tested wheel and sdist. No API token. |
+| [Publish Rust](https://github.com/saikiranreddyuppula/open-utility-tools/actions/workflows/publish-rust.yml) | `crates-io` | `first-release` only for an unregistered crate, then `trusted` via OIDC. Cargo dry run included in verification. |
+| [Publish Java](https://github.com/saikiranreddyuppula/open-utility-tools/actions/workflows/publish-java.yml) | `maven-central` | `publish`: sign and deploy `io.github.saikiranreddyuppula:open-utility-tools`. The dry run verifies unsigned artifacts only. |
+| [Publish Go](https://github.com/saikiranreddyuppula/open-utility-tools/actions/workflows/publish-go.yml) | `go-tags` | `publish`: create only the submodule tag `packages/go/vX.Y.Z` at the tested SHA. |
+| [Publish core](https://github.com/saikiranreddyuppula/open-utility-tools/actions/workflows/publish-core.yml) | `npm` | `publish`: npm trusted publishing with provenance, then create `core-vX.Y.Z` and a GitHub release. |
+
+**One-time setup** for GitHub owner `saikiranreddyuppula`, repository `open-utility-tools`:
+
+- Python: verify the primary email, then use [PyPI pending publishers](https://pypi.org/manage/account/publishing/) with project `open-utility-tools`, workflow `publish-python.yml` and environment `pypi`.
+- Rust: [crates.io requires an initial token](https://crates.io/docs/trusted-publishing). Use a [short-lived token](https://crates.io/settings/tokens/new) restricted to `publish-new` and the crate name `open-utility-tools` as `CARGO_REGISTRY_TOKEN`. After the first successful release revoke the token and remove the secret. Configure the crate's trusted publisher for `publish-rust.yml` and environment `crates-io`. Trusted mode never falls back to the bootstrap token.
+- Java: use the [Central Portal user token](https://central.sonatype.com/account) pair as `MAVEN_USERNAME` and `MAVEN_PASSWORD`, not account login credentials. Set `GPG_PRIVATE_KEY` (ASCII-armored, passphrase-protected signing key) and `GPG_PASSPHRASE` with the corresponding [public key published](https://central.sonatype.org/publish/requirements/gpg/). The Maven GPG plugin's BC signer reads both from the job environment.
+- npm: retain the [trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `publish-core.yml`. If an environment is specified on npm it must be `npm`. Go needs no registry credentials.
+
+**After publishing:** allow registry propagation, then run `node bindings/parity.mjs --released-python`, substituting `--released-rust`, `--released-java` or `--released-go` as appropriate. These install from the registry or module tag in a new consumer project. For npm use `node packages/core/scripts/check-consumer.mjs --published` after building core. If a release job fails, check registry state and tags before retrying. Never move a tag or reissue a published version. Only advertise an install command after a clean consumer passes.

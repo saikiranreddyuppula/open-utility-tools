@@ -13,7 +13,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../packages');
 const image = join(root, 'core/test/fixtures/sample-1200x630.png');
 const goModule = 'github.com/saikiranreddyuppula/open-utility-tools/packages/go';
-const version = '0.3.0';
+const version = JSON.parse(readFileSync(join(here, 'package.json'))).devDependencies['@open-utility-tools/core'];
+const released = process.argv[2]?.replace(/^--released-/, '');
+assert(!released || ['python', 'rust', 'java', 'go'].includes(released), 'Unknown consumer');
 const cwd = mkdtempSync(join(tmpdir(), 'utility-parity-'));
 const exec = (cmd, ...args) => execFileSync(cmd, args, {
   cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], timeout: 240000,
@@ -74,22 +76,27 @@ function check(lang, output) {
 
 try {
   copyFileSync(image, join(cwd, 'sample.png'));
-  if (!process.argv.includes('--released-go')) {
+  if (!released || released === 'python') {
     copy('python.py', 'consumer.py');
     exec('python3', '-m', 'venv', 'env');
     const python = join(cwd, 'env/bin/python');
-    exec(python, '-m', 'pip', 'install', '--no-index', join(root, 'python/dist/open_utility_tools-' + version + '-py3-none-any.whl'));
+    if (released) exec(python, '-I', '-m', 'pip', '--isolated', 'install', '--no-cache-dir',
+      '--index-url', 'https://pypi.org/simple', 'open-utility-tools==' + version);
+    else exec(python, '-m', 'pip', 'install', '--no-index', join(root, 'python/dist/open_utility_tools-' + version + '-py3-none-any.whl'));
     check('Python', exec(python, '-I', 'consumer.py'));
-
+  }
+  if (!released || released === 'rust') {
     mkdirSync(join(cwd, 'src'));
     copy('rust.rs', 'src/main.rs');
-    exec('tar', 'xf', join(root, 'rust/target/package/open-utility-tools-' + version + '.crate'));
-    write('Cargo.toml', '[package]\nname="consumer"\nversion="0.1.0"\nedition="2021"\n[dependencies]\nopen-utility-tools={path="open-utility-tools-' + version + '"}\n');
+    if (!released) exec('tar', 'xf', join(root, 'rust/target/package/open-utility-tools-' + version + '.crate'));
+    write('Cargo.toml', '[package]\nname="consumer"\nversion="0.1.0"\nedition="2021"\n[dependencies]\nopen-utility-tools=' +
+      (released ? '"=' + version + '"' : '{path="open-utility-tools-' + version + '"}') + '\n');
     check('Rust', exec('cargo', 'run', '--quiet'));
-
+  }
+  if (!released || released === 'java') {
     copy('Consumer.java', 'Consumer.java');
     const repo = '-Dmaven.repo.local=' + join(cwd, 'maven');
-    exec('mvn', '-B', '-q', repo, '-f', join(root, 'java/pom.xml'), 'install');
+    if (!released) exec('mvn', '-B', '-q', repo, '-f', join(root, 'java/pom.xml'), 'install');
     write('pom.xml', `<project><modelVersion>4.0.0</modelVersion>
       <groupId>example</groupId><artifactId>consumer</artifactId><version>1</version>
       <dependencies><dependency><groupId>io.github.saikiranreddyuppula</groupId>
@@ -98,11 +105,13 @@ try {
     check('Java', exec('java', '-cp', readFileSync(join(cwd, 'classpath'), 'utf8').trim(), 'Consumer.java'));
   }
 
-  copy('go.go', 'main.go');
-  exec('go', 'mod', 'init', 'example.com/consumer');
-  if (!process.argv.includes('--released-go')) exec('go', 'mod', 'edit', '-replace=' + goModule + '=' + join(root, 'go'));
-  exec('go', 'get', goModule + '@v' + version);
-  check('Go', exec('go', 'run', 'main.go'));
+  if (!released || released === 'go') {
+    copy('go.go', 'main.go');
+    exec('go', 'mod', 'init', 'example.com/consumer');
+    if (!released) exec('go', 'mod', 'edit', '-replace=' + goModule + '=' + join(root, 'go'));
+    exec('go', 'get', goModule + '@v' + version);
+    check('Go', exec('go', 'run', 'main.go'));
+  }
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }
