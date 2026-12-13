@@ -16,37 +16,32 @@ import {
 import { Button } from '@/components/ui/button';
 import { HOME_OG_IMAGE, OG_HEIGHT, OG_WIDTH, SITE_NAME, X_HANDLE } from '@/lib/seo/site';
 
-const PACKAGE_NAME = '@open-utility-tools/core';
-const PACKAGE_VERSION = '0.2.0';
+import { PACKAGE_NAME, PACKAGE_VERSION } from '@/lib/npm-usage';
 const NPM_URL = 'https://www.npmjs.com/package/@open-utility-tools/core';
 const GITHUB_URL = 'https://github.com/saikiranreddyuppula/open-utility-tools';
 const RELEASE_URL = `${GITHUB_URL}/releases/tag/core-v${PACKAGE_VERSION}`;
 
-const installCommand = `npm install ${PACKAGE_NAME}`;
+const installCommand = `npm install ${PACKAGE_NAME}@${PACKAGE_VERSION}`;
 
 const importExample = `import { addBusinessDays } from '@open-utility-tools/core/time/add-business-days';
-import { convert } from '@open-utility-tools/core/image/convert';
-import { tool as jsonFormatterTool } from '@open-utility-tools/core/tools/data/json-formatter';
-import { parseColor } from '@open-utility-tools/core/color';
+import { evaluateExpression } from '@open-utility-tools/core/math';
 
 const due = addBusinessDays('2026-06-01', 10).date;
-const webp = await convert(sourceBytes, {
-  format: 'webp',
-  quality: 82,
-  maxWidth: 1200,
-});
-console.log(jsonFormatterTool.webPath);`;
+console.log(due); // 2026-06-15
+console.log(evaluateExpression('2 * (12 + 8)')); // 40`;
 
 const namespaceExample = `import { text, math, color } from '@open-utility-tools/core';
 
 const slug = text.cases.kebab('Open Utility Tools');
 const total = math.evaluateExpression('2 * (12 + 8)');
-const contrast = color.contrastRatio('#111827', '#ffffff');`;
+const ink = color.parseColor('#111827');
+const paper = color.parseColor('#ffffff');
+if (ink && paper) console.log(color.contrastRatio(ink, paper).toFixed(2)); // 17.74`;
 
 const publishExample = `# Maintainers publish through GitHub trusted publishing
 bun run version:packages
-git push origin main
-gh release create core-v0.2.1 --target main --generate-notes`;
+# Merge the reviewed version PR, then release its exact commit
+gh release create "core-v$VERSION" --target "$MERGE_SHA" --generate-notes`;
 
 const sections = [
   { id: 'install', label: 'Install' },
@@ -59,15 +54,7 @@ const sections = [
 const exportGroups = [
   {
     importPath: PACKAGE_NAME,
-    contents: 'Namespace exports for extracted utility groups plus the full tool catalog.',
-  },
-  {
-    importPath: `${PACKAGE_NAME}/tools`,
-    contents: 'Typed catalog entries for every browser tool, searchable by id, slug, or category/slug path.',
-  },
-  {
-    importPath: `${PACKAGE_NAME}/tools/*/*`,
-    contents: 'Per-tool catalog imports such as tools/data/json-formatter and tools/text/case-converter.',
+    contents: 'Namespace exports for selected utility groups.',
   },
   {
     importPath: `${PACKAGE_NAME}/text`,
@@ -87,7 +74,7 @@ const exportGroups = [
   },
   {
     importPath: `${PACKAGE_NAME}/time`,
-    contents: 'Legacy cron helpers plus namespaced access to extracted time tools.',
+    contents: 'Cron parsing, explanations and upcoming runs.',
   },
   {
     importPath: `${PACKAGE_NAME}/time/*`,
@@ -124,7 +111,7 @@ const runtimeFacts = [
   'Node 20 or newer',
   'Browser, Node, and Bun compatible',
   'Zero runtime npm dependencies',
-  'Typed catalog entries for every browser tool',
+  'Separate JSON catalog for website metadata',
   'Pure utilities first, WASM-backed image tools where needed',
 ] as const;
 
@@ -189,7 +176,7 @@ export default function DevelopersPage() {
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
                 Typed, framework-agnostic utility functions extracted from Open Utility Tools.
-                Use the same core logic in web apps, Workers, CLIs, tests, and automation.
+                The <a href="/catalog.json" className="underline">JSON catalog</a> lists website metadata. Only entries marked <code>callable</code> have a verified direct npm mapping here. For <code>web-only</code> entries, use the page URL.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -310,7 +297,7 @@ export default function DevelopersPage() {
             <SectionHeader
               icon={<Boxes className="size-4" />}
               title="Subpath exports"
-              description="Every exported path includes matching .d.ts files. All browser tools have catalog subpaths; extracted tools also expose direct compute APIs."
+              description="Published ESM paths for selected utilities. This release has no per-tool metadata modules or hosted processing API."
             />
             <div className="overflow-hidden rounded-lg border">
               <div className="grid grid-cols-[minmax(12rem,0.9fr)_minmax(16rem,1.2fr)] border-b bg-muted/40 px-4 py-2 text-xs font-semibold uppercase text-muted-foreground">

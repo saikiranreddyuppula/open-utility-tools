@@ -7,9 +7,9 @@ name: core CI
 on:
   push:
     branches: [main]
-    paths: ['packages/core/**', 'lib/**', '.github/workflows/ci-core.yml']
+    paths: ['packages/core/**', 'lib/**', 'scripts/verify-npm.mjs', 'public/catalog.json', '.github/workflows/ci-core.yml']
   pull_request:
-    paths: ['packages/core/**', 'lib/**', '.github/workflows/ci-core.yml']
+    paths: ['packages/core/**', 'lib/**', 'scripts/verify-npm.mjs', 'public/catalog.json', '.github/workflows/ci-core.yml']
 
 jobs:
   test:
@@ -26,6 +26,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+
+      - name: Verify site imports against public npm
+        run: node scripts/verify-npm.mjs
+        working-directory: .
 
       - name: Build (ESM + types)
         run: bun run build

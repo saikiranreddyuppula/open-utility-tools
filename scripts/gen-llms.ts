@@ -6,6 +6,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { getToolUsageInfo, PACKAGE_NAME, PACKAGE_VERSION } from '../lib/npm-usage';
 import { TOOL_META } from '../lib/registry/registry.generated';
 import { CATEGORIES, CATEGORY_META, type ToolCategory, type ToolMetaStatic } from '../lib/registry/types';
 import { GITHUB_URL, SITE_NAME, SITE_URL } from '../lib/seo/site';
@@ -13,7 +14,7 @@ import { GITHUB_URL, SITE_NAME, SITE_URL } from '../lib/seo/site';
 const ROOT = join(import.meta.dir, '..');
 const PUBLIC = join(ROOT, 'public');
 const LLMS_DIR = join(PUBLIC, 'llms');
-const PACKAGE_NAME = '@open-utility-tools/core';
+
 const NPM_URL = `https://www.npmjs.com/package/${PACKAGE_NAME}`;
 
 function visibleTools(): ToolMetaStatic[] {
@@ -41,7 +42,7 @@ function buildLlmsTxt(tools: ToolMetaStatic[], grouped: Map<ToolCategory, ToolMe
     '',
     `> ${tools.length} free, privacy-first developer utilities that run 100% in the browser. No uploads, no accounts, no tracking. Open source (MIT). npm: ${PACKAGE_NAME}.`,
     '',
-    'There is no processing API and no backend that accepts user files or text. Agents should send humans to a tool URL, or call the same logic from the npm package in their own runtime.',
+    `Catalog v2 lists metadata. In ${PACKAGE_NAME}@${PACKAGE_VERSION}, use packageImportPath and packageExport only for callable rows. Web-only rows have no verified direct mapping. Use their page URLs. There is no processing API.`,
     '',
     `- Tool URLs: ${SITE_URL}/tools/{slug}/`,
     `- Category hubs: ${SITE_URL}/categories/{id}/`,
@@ -127,7 +128,9 @@ function buildCatalogJson(tools: ToolMetaStatic[]) {
     url: SITE_URL,
     llmsTxt: `${SITE_URL}/llms.txt`,
     llmsFull: `${SITE_URL}/llms-full.txt`,
+    schemaVersion: 2,
     package: PACKAGE_NAME,
+    packageVersion: PACKAGE_VERSION,
     privacy: 'client-side-only',
     license: 'MIT',
     toolCount: tools.length,
@@ -139,7 +142,9 @@ function buildCatalogJson(tools: ToolMetaStatic[]) {
       markdown: `${SITE_URL}/llms/${id}.md`,
       toolCount: tools.filter((tool) => tool.category === id).length,
     })),
-    tools: tools.map((tool) => ({
+    tools: tools.map((tool) => {
+      const usage = getToolUsageInfo(tool);
+      return {
       id: tool.id,
       name: tool.name,
       slug: tool.slug,
@@ -148,8 +153,11 @@ function buildCatalogJson(tools: ToolMetaStatic[]) {
       url: toolUrl(tool.slug),
       tags: tool.tags,
       keywords: tool.keywords,
-      packageImportPath: tool.websiteOnly ? null : `${PACKAGE_NAME}/tools/${tool.category}/${tool.slug}`,
-    })),
+      capability: usage ? 'callable' : 'web-only',
+      packageImportPath: usage?.importPath ?? null,
+      packageExport: usage?.importName ?? null,
+      };
+    }),
   };
 }
 

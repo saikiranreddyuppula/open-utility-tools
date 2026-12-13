@@ -9,6 +9,7 @@ import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { getToolUsageInfo } from '@/lib/npm-usage';
 import { DeveloperUsagePanel } from '@/components/tools/developer-usage-panel';
 import { ToolCard } from '@/components/tools/tool-card';
 import {
@@ -27,6 +28,7 @@ export function ToolShell({
   children: React.ReactNode;
   about?: React.ReactNode;
 }) {
+  const usage = getToolUsageInfo(tool);
   const cat = CATEGORY_META[tool.category];
   const [usageOpen, setUsageOpen] = useState(false);
   const { isFavorite, toggle } = useFavorites();
@@ -52,7 +54,7 @@ export function ToolShell({
           <span className="text-foreground">{tool.name}</span>
         </nav>
         <div className="flex items-center gap-1">
-          {!tool.websiteOnly && <Tooltip>
+          {usage && <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant={usageOpen ? 'secondary' : 'ghost'}
@@ -106,9 +108,9 @@ export function ToolShell({
         </div>
       </div>
 
-      {!tool.websiteOnly && usageOpen && (
+      {usage && usageOpen && (
         <div id="developer-usage-panel">
-          <DeveloperUsagePanel tool={tool} />
+          <DeveloperUsagePanel usage={usage} />
         </div>
       )}
 

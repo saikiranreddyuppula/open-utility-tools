@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 
 const base = process.env.SITE_URL || 'http://127.0.0.1:4321';
 const catalog = JSON.parse(readFileSync('out/catalog.json', 'utf8'));
-const tools = catalog.tools.filter((t) => t.packageImportPath === null);
+const tools = catalog.tools.filter(t =>
+  readFileSync('tools/'+t.category+'/'+t.slug+'/tool.config.ts','utf8').includes('gen-practical.ts')
+);
 assert.equal(tools.length, 52);
 for (const t of catalog.tools) assert.ok(existsSync('out/tools/' + t.slug + '/index.html'), t.slug);
 const browser = await chromium.launch();
