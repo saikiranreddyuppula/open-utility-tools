@@ -11,7 +11,7 @@ import type { getToolUsageInfo } from '@/lib/npm-usage';
 const NPM_URL = 'https://www.npmjs.com/package/@open-utility-tools/core';
 
 export function DeveloperUsagePanel({ usage }: { usage: NonNullable<ReturnType<typeof getToolUsageInfo>> }) {
-  const copyValue = `${usage.installCommand}\n\n${usage.snippet}`;
+  const copyValue = `// ${usage.installCommand}\n\n${usage.snippet}`;
 
   return (
     <section className="mb-5 rounded-lg border bg-card">
@@ -23,7 +23,7 @@ export function DeveloperUsagePanel({ usage }: { usage: NonNullable<ReturnType<t
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-semibold">Developer usage</h2>
-              <Badge variant="success" className="gap-1"><CheckCircle2 className="size-3" />Core API</Badge>
+              <Badge variant="outline" className="gap-1"><CheckCircle2 className="size-3" />Core API</Badge>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">{usage.note}</p>
           </div>
@@ -39,7 +39,7 @@ export function DeveloperUsagePanel({ usage }: { usage: NonNullable<ReturnType<t
         </div>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+      <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
         <div className="border-b p-4 lg:border-b-0 lg:border-r">
           <p className="mb-2 text-2xs font-semibold uppercase text-muted-foreground">
             Install
@@ -83,7 +83,7 @@ export function DeveloperUsagePanel({ usage }: { usage: NonNullable<ReturnType<t
 
 function CodeBlock({ code }: { code: string }) {
   return (
-    <pre className="overflow-x-auto rounded-md border bg-muted/40 p-3 text-xs leading-6">
+    <pre tabIndex={0} className="overflow-x-auto rounded-md border bg-muted/40 p-3 text-xs leading-6">
       <code>{code}</code>
     </pre>
   );

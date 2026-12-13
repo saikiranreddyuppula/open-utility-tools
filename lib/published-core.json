@@ -1,0 +1,232 @@
+{
+  "version": "0.3.0",
+  "developers": [
+    "saml-request-decoder",
+    "saml-response-decoder",
+    "saml-redirect-binding-builder",
+    "saml-post-form-generator",
+    "saml-metadata-parser",
+    "saml-metadata-builder-sp",
+    "saml-metadata-builder-idp",
+    "saml-assertion-inspector",
+    "saml-condition-time-validator",
+    "saml-signature-reference-inspector",
+    "saml-attribute-mapper",
+    "oidc-discovery-inspector",
+    "oidc-id-token-validator",
+    "oauth-pkce-generator",
+    "oauth-authorization-url-builder",
+    "oauth-token-response-inspector",
+    "jwks-inspector",
+    "jwk-rotation-diff",
+    "scim-user-payload-builder",
+    "scim-filter-tester",
+    "soap-envelope-builder",
+    "soap-request-debugger",
+    "wsdl-operation-explorer",
+    "wsdl-to-sample-soap",
+    "soap-fault-parser",
+    "soap-action-header-builder",
+    "http-request-replay-sanitizer",
+    "postman-collection-viewer",
+    "openapi-validator-linter",
+    "openapi-breaking-change-diff",
+    "openapi-schema-example-generator",
+    "openapi-security-scheme-inspector",
+    "asyncapi-validator-preview",
+    "cloudevents-validator",
+    "webhook-signature-verifier",
+    "webhook-retry-schedule-calculator",
+    "graphql-introspection-viewer",
+    "graphql-operation-complexity-estimator",
+    "graphql-variables-validator",
+    "grpc-proto-viewer",
+    "grpcurl-command-builder",
+    "protobuf-binary-decoder",
+    "protobuf-json-converter",
+    "mqtt-topic-matcher",
+    "kafka-message-header-viewer",
+    "avro-schema-validator",
+    "avro-schema-evolution-checker",
+    "json-schema-compatibility-diff",
+    "http-multipart-form-data-builder",
+    "server-sent-events-event-parser",
+    "dns-record-dig-ui",
+    "dns-propagation-comparison",
+    "dns-zone-file-validator",
+    "dnssec-chain-visualizer",
+    "spf-record-builder",
+    "spf-flattening-analyzer",
+    "dkim-record-decoder",
+    "dmarc-record-builder",
+    "dmarc-report-xml-parser",
+    "bimi-record-checker",
+    "mta-sts-policy-checker",
+    "tls-rpt-record-builder",
+    "certificate-decoder-x509",
+    "certificate-chain-builder",
+    "csr-generator-validator",
+    "ocsp-response-decoder",
+    "tls-cipher-suite-explainer",
+    "hsts-preload-checker",
+    "security-headers-auditor",
+    "subresource-integrity-generator"
+  ],
+  "operations": [
+    {
+      "schemaVersion": 1,
+      "capability": "agent",
+      "runtime": "local-esm",
+      "slug": "roman-numerals",
+      "description": "Convert an integer to a canonical Roman numeral.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3999
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      },
+      "example": {
+        "input": {
+          "value": 42
+        },
+        "output": "XLII"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "capability": "agent",
+      "runtime": "local-esm",
+      "slug": "case-converter",
+      "description": "Convert a label or identifier to kebab-case.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      },
+      "example": {
+        "input": {
+          "text": "Open Utility Tools"
+        },
+        "output": "open-utility-tools"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "capability": "agent",
+      "runtime": "local-esm",
+      "slug": "json-formatter",
+      "description": "Minify JSON text using JS parsing. Duplicate keys collapse and numeric precision follows JS Number.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 65536
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      },
+      "example": {
+        "input": {
+          "text": "{ \"a\": 1 }"
+        },
+        "output": "{\"a\":1}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "capability": "agent",
+      "runtime": "local-esm",
+      "slug": "leap-year-checker",
+      "description": "Check whether a Gregorian year is a leap year.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "year"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "boolean"
+      },
+      "example": {
+        "input": {
+          "year": 2000
+        },
+        "output": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "capability": "agent",
+      "runtime": "local-esm",
+      "slug": "add-business-days",
+      "description": "Shift a local calendar date (YYYY-MM-DD, years 1000-8999) by weekdays. Excludes weekends only.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "start",
+          "count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "start": {
+            "type": "string",
+            "maxLength": 10,
+            "pattern": "^[1-8][0-9]{3}-[0-9]{2}-[0-9]{2}$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -1000,
+            "maximum": 1000
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      },
+      "example": {
+        "input": {
+          "start": "2026-06-05",
+          "count": 1
+        },
+        "output": "2026-06-08"
+      }
+    }
+  ]
+}

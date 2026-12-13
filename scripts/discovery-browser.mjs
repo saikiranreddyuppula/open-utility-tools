@@ -26,7 +26,7 @@ try {
         false,
         slug,
       );
-      if (width !== 1366 || process.env.SKIP_AXE) return;
+      if (process.env.SKIP_AXE) return;
       await page.addScriptTag({ path: axe });
       const violations = await page.evaluate(async () => {
         const report = await window.axe.run({
@@ -116,6 +116,20 @@ try {
       await visit(slug);
       await page.locator('main input').first().waitFor({ state: 'attached' });
       await audit(slug);
+    }
+    await page.goto(origin + '/developers/');
+    await page.getByRole('heading', { name: 'Local agents' }).waitFor();
+    await audit('developers');
+    for (const slug of ['roman-numerals', 'asyncapi-validator-preview', 'add-business-days']) {
+      await visit(slug);
+      const toggle = page.getByRole('button', { name: 'Show developer usage' });
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      const panel = page.locator('#developer-usage-panel');
+      await panel.getByText(/npm install @open-utility-tools/).first().waitFor();
+      await audit(slug + ' usage');
+      await page.keyboard.press('Enter');
+      await panel.waitFor({ state: 'detached' });
     }
     assert.deepEqual(errors, []);
     console.log(width, 'passed');

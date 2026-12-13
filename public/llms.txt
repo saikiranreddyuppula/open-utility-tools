@@ -1,8 +1,8 @@
 # Open Utility Tools
 
-> 1037 free, privacy-first developer utilities that run 100% in the browser. No uploads, no accounts, no tracking. Open source (MIT). npm: @open-utility-tools/core.
+> 1037 free, privacy-first developer utilities that run 100% in the browser. No file uploads or sign-up required. Open source (MIT). npm: @open-utility-tools/core.
 
-Catalog v2 lists metadata. In @open-utility-tools/core@0.2.0, use packageImportPath and packageExport only for callable rows. Web-only rows have no verified direct mapping. Use their page URLs. There is no processing API.
+Catalog v3: install @open-utility-tools/core@0.3.0. Only agent entries accept run(slug, input). See agentOperations for schemas and examples. Direct entries use separate functions. Metadata and web-only rows have no mapped execution. Even web-only workflows can have metadataImportPath; use their page URLs. No hosted execution API.
 
 - Tool URLs: https://www.openutilitytools.com/tools/{slug}/
 - Category hubs: https://www.openutilitytools.com/categories/{id}/
@@ -14,6 +14,7 @@ Catalog v2 lists metadata. In @open-utility-tools/core@0.2.0, use packageImportP
 - [JSON catalog](https://www.openutilitytools.com/catalog.json): machine-readable list of all tools
 - [Developer docs](https://www.openutilitytools.com/developers/): install and import @open-utility-tools/core
 - [npm package](https://www.npmjs.com/package/@open-utility-tools/core): typed ESM utilities extracted from this site
+- [Local agent guide](https://github.com/saikiranreddyuppula/open-utility-tools/blob/main/docs/agents.md): discover, describe, run and handle errors
 - [Source](https://github.com/saikiranreddyuppula/open-utility-tools): MIT-licensed Next.js static export
 
 ## Categories

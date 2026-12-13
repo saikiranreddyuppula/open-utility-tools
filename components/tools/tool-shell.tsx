@@ -62,7 +62,7 @@ export function ToolShell({
                 onClick={() => setUsageOpen((open) => !open)}
                 aria-label={usageOpen ? 'Hide developer usage' : 'Show developer usage'}
                 aria-expanded={usageOpen}
-                aria-controls="developer-usage-panel"
+                aria-controls={usageOpen ? 'developer-usage-panel' : undefined}
               >
                 <Code2 className="size-4" />
               </Button>

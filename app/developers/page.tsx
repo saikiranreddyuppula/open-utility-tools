@@ -38,6 +38,14 @@ const ink = color.parseColor('#111827');
 const paper = color.parseColor('#ffffff');
 if (ink && paper) console.log(color.contrastRatio(ink, paper).toFixed(2)); // 17.74`;
 
+const agentExample = `import { discover, describe, run } from '@open-utility-tools/core/agent';
+
+console.log(discover('roman').map(t => t.slug)); // ['roman-numerals']
+console.log(describe('roman-numerals')?.capability); // agent
+const result = run('roman-numerals', { value: 42 });
+if (result.ok) console.log(result.value); // XLII
+else console.warn(result.code, result.message);`;
+
 const publishExample = `# Maintainers publish through GitHub trusted publishing
 bun run version:packages
 # Merge the reviewed version PR, then release its exact commit
@@ -45,6 +53,7 @@ gh release create "core-v$VERSION" --target "$MERGE_SHA" --generate-notes`;
 
 const sections = [
   { id: 'install', label: 'Install' },
+  { id: 'agents', label: 'Local agents' },
   { id: 'imports', label: 'Imports' },
   { id: 'runtime', label: 'Runtime' },
   { id: 'exports', label: 'Exports' },
@@ -52,6 +61,10 @@ const sections = [
 ] as const;
 
 const exportGroups = [
+  { importPath: PACKAGE_NAME + '/agent', contents: 'Local discovery, schemas and five bounded operations.' },
+  { importPath: PACKAGE_NAME + '/tools', contents: 'Static catalog and lookup by slug, ID or category and slug.' },
+  { importPath: PACKAGE_NAME + '/tools/data/json-formatter', contents: 'Example metadata module. The tool export is a record, not a function.' },
+  { importPath: PACKAGE_NAME + '/developer-tools', contents: 'Separate async runner for 70 developer workflows with string fields.' },
   {
     importPath: PACKAGE_NAME,
     contents: 'Namespace exports for selected utility groups.',
@@ -176,7 +189,7 @@ export default function DevelopersPage() {
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
                 Typed, framework-agnostic utility functions extracted from Open Utility Tools.
-                The <a href="/catalog.json" className="underline">JSON catalog</a> lists website metadata. Only entries marked <code>callable</code> have a verified direct npm mapping here. For <code>web-only</code> entries, use the page URL.
+                The <a href="/catalog.json" className="underline">JSON catalog</a> lists website metadata. Use the capability field to select an execution method or open the website.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -235,7 +248,7 @@ export default function DevelopersPage() {
           </div>
         </aside>
 
-        <main className="min-w-0 space-y-10">
+        <div className="min-w-0 space-y-10">
           <section id="install" className="scroll-mt-20">
             <SectionHeader
               icon={<Terminal className="size-4" />}
@@ -251,6 +264,21 @@ export default function DevelopersPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section id="agents" className="scroll-mt-20">
+            <SectionHeader
+              icon={<Terminal className="size-4" />}
+              title="Local agents"
+              description="Only agent entries support run. Discovery returns input and output schemas, examples and limits. All five operations run locally without a service key."
+            />
+            <CodeBlock code={agentExample} language="ts" />
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              Direct entries use their own function signatures. Metadata entries describe a page without
+              a mapped compute function. Web-only workflows require the browser, even when a metadata module exists.
+              For errors, check the slug, capability and input schema in the{' '}
+              <a className="underline" href={GITHUB_URL + '/blob/main/docs/agents.md'}>agent guide</a>.
+            </p>
           </section>
 
           <section id="imports" className="scroll-mt-20">
@@ -297,10 +325,10 @@ export default function DevelopersPage() {
             <SectionHeader
               icon={<Boxes className="size-4" />}
               title="Subpath exports"
-              description="Published ESM paths for selected utilities. This release has no per-tool metadata modules or hosted processing API."
+              description="Published ESM paths for selected utilities. Catalog modules are metadata, not a hosted processing API."
             />
             <div className="overflow-hidden rounded-lg border">
-              <div className="grid grid-cols-[minmax(12rem,0.9fr)_minmax(16rem,1.2fr)] border-b bg-muted/40 px-4 py-2 text-xs font-semibold uppercase text-muted-foreground">
+              <div className="hidden sm:grid grid-cols-[minmax(12rem,0.9fr)_minmax(16rem,1.2fr)] border-b bg-muted/40 px-4 py-2 text-xs font-semibold uppercase text-muted-foreground">
                 <span>Import path</span>
                 <span>Contents</span>
               </div>
@@ -324,7 +352,7 @@ export default function DevelopersPage() {
               title="Release workflow"
               description="Package versions are produced with Changesets and published from GitHub Releases through npm trusted publishing."
             />
-            <div className="grid gap-4 md:grid-cols-[1fr_1.1fr]">
+            <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
               <div className="rounded-lg border bg-card p-4">
                 <h3 className="text-sm font-semibold">Current release</h3>
                 <dl className="mt-3 space-y-2 text-sm">
@@ -365,7 +393,7 @@ export default function DevelopersPage() {
               <div>
                 <h2 className="text-lg font-semibold">Looking for the tools UI?</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  The package ships extracted utility logic plus typed entries for every browser tool.
+                  Browse the full website, including tools without a package equivalent.
                 </p>
               </div>
               <Button variant="outline" asChild>
@@ -376,7 +404,7 @@ export default function DevelopersPage() {
               </Button>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </>
   );
@@ -393,10 +421,10 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-4">
-      <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-primary">
         <span className="flex size-7 items-center justify-center rounded-md bg-primary/10">{icon}</span>
         {title}
-      </div>
+      </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
     </div>
   );
@@ -417,7 +445,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
       <div className="border-b bg-muted/40 px-3 py-2 font-mono text-2xs uppercase text-muted-foreground">
         {language}
       </div>
-      <pre className="overflow-x-auto p-4 text-xs leading-6">
+      <pre tabIndex={0} className="overflow-x-auto p-4 text-xs leading-6">
         <code>{code}</code>
       </pre>
     </div>

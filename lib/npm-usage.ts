@@ -1,6 +1,8 @@
 import type { ToolMetaStatic } from '@/lib/registry';
 
-export const PACKAGE_VERSION = '0.2.0';
+import published from './published-core.json';
+
+export const PACKAGE_VERSION = published.version;
 export const PACKAGE_NAME = '@open-utility-tools/core';
 
 const TIME_PRIMARY_EXPORTS: Record<string, string> = {
@@ -72,6 +74,24 @@ const TIME_PRIMARY_EXPORTS: Record<string, string> = {
 /** Published callable mappings only. The local catalog can be ahead of npm. */
 export function getToolUsageInfo(tool: ToolMetaStatic) {
   if (tool.websiteOnly) return null;
+  const installCommand = `npm install ${PACKAGE_NAME}@${PACKAGE_VERSION}`;
+  const op = published.operations.find(item => item.slug === tool.slug);
+  if (op) {
+    const importPath = PACKAGE_NAME + '/agent';
+    return {
+      installCommand, importPath, importName: 'run', capability: 'agent', runtime: op.runtime,
+      snippet: `import { run } from '${importPath}';\n\nconst result = run('${tool.slug}', ${JSON.stringify(op.example.input)});\nif (result.ok) console.log(result.value); // ${JSON.stringify(op.example.output)}`,
+      note: op.description,
+    };
+  }
+  if (published.developers.includes(tool.slug)) {
+    const importPath = PACKAGE_NAME + '/developer-tools';
+    return {
+      installCommand, importPath, importName: 'runDeveloperTool', capability: 'direct', runtime: 'async-esm',
+      snippet: `import { getDeveloperToolDefinition, runDeveloperTool } from '${importPath}';\n\nconst spec = getDeveloperToolDefinition('${tool.slug}');\nconsole.log(spec?.fields, typeof runDeveloperTool);`,
+      note: 'Async runner. Inspect the string fields for this tool before supplying values. See the developer guide for an example.',
+    };
+  }
   const importName = tool.category === 'time' ? TIME_PRIMARY_EXPORTS[tool.slug]
     : tool.slug === 'image-converter' ? 'convert' : undefined;
   if (!importName) return null;
@@ -79,7 +99,7 @@ export function getToolUsageInfo(tool: ToolMetaStatic) {
     ? `${PACKAGE_NAME}/time/${tool.slug}` : `${PACKAGE_NAME}/image/convert`;
   return {
     importName, importPath,
-    installCommand: `npm install ${PACKAGE_NAME}@${PACKAGE_VERSION}`,
+    installCommand, capability: 'direct', runtime: tool.category === 'image' ? 'wasm' : 'local-esm',
     snippet: `import { ${importName} } from '${importPath}';\n\nconsole.log(typeof ${importName}); // function`,
     note: `Published in v${PACKAGE_VERSION}. See the module's TypeScript declaration for arguments and return values.`,
   };
