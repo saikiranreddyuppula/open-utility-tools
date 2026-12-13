@@ -11,3 +11,4 @@ export * as generators from './generators';
 export * as crypto from './crypto';
 export * as tools from './tools';
 export * as developerTools from './developer-tools';
+export * as agent from './agent';
