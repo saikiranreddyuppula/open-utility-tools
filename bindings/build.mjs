@@ -54,6 +54,8 @@ const result = await build({
   loader: { '.wasm': 'binary' },
 });
 const bundle = gzipSync(result.outputFiles[0].contents, { level: 9 });
+// RFC 1952 OS field: avoid platform-specific gzip headers on macOS vs Linux.
+bundle[9] = 255;
 for (const language of ['go', 'rust', 'python/open_utility_tools', 'java/src/main/resources']) {
   const dir = join(base, '../packages', language);
   mkdirSync(dir, { recursive: true });
