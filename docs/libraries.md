@@ -4,7 +4,7 @@ Use [JavaScript](agents.md) directly, or call the same pinned npm 0.3.0 implemen
 
 ## Installation
 
-The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) contains complete sources and bundled runtimes. Use the source instructions below for Python, Rust and Java until their public registry releases are confirmed. For Go, use the scoped module tag once released or a local `replace`.
+The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) contains complete sources and bundled runtimes. Use the source instructions below for Python, Rust and Java until their public registry releases are confirmed. The Go submodule is released as `packages/go/v0.3.0`. For a local checkout, use `replace` as shown below.
 
 | Language | Requirements | Install from the checked-out repository |
 | --- | --- | --- |
@@ -19,6 +19,16 @@ The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) cont
   <artifactId>open-utility-tools</artifactId>
   <version>0.3.0</version>
 </dependency>
+```
+
+### Install without cloning
+
+From a virtual environment for Python, an existing Cargo project for Rust, or a Go module for Go:
+
+```sh
+python3 -m pip install "open-utility-tools @ git+https://github.com/saikiranreddyuppula/open-utility-tools.git@30e669857e1fe2f1e247fe39410161ecf2814eb1#subdirectory=packages/python"
+cargo add --git https://github.com/saikiranreddyuppula/open-utility-tools.git --rev 30e669857e1fe2f1e247fe39410161ecf2814eb1 open-utility-tools
+go get github.com/saikiranreddyuppula/open-utility-tools/packages/go@v0.3.0
 ```
 
 ## Run a calculation

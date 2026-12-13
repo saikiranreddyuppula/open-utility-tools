@@ -13,6 +13,8 @@ import {
   Terminal,
 } from 'lucide-react';
 
+import { CopyButton } from '@/components/tools/copy-button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { HOME_OG_IMAGE, OG_HEIGHT, OG_WIDTH, SITE_NAME, X_HANDLE } from '@/lib/seo/site';
 
@@ -51,8 +53,81 @@ bun run version:packages
 # Merge the reviewed version PR, then release its exact commit
 gh release create "core-v$VERSION" --target "$MERGE_SHA" --generate-notes`;
 
+const libraries = [
+  {
+    name: 'Python',
+    requirements: 'Python 3.9+',
+    status: 'Source install',
+    note: 'Run in a Python virtual environment with Git installed.',
+    install: 'python3 -m pip install "open-utility-tools @ git+https://github.com/saikiranreddyuppula/open-utility-tools.git@30e669857e1fe2f1e247fe39410161ecf2814eb1#subdirectory=packages/python"',
+    example: `import open_utility_tools as utility
+
+print(utility.to_roman(42))  # XLII
+print(utility.run("leap-year-checker", {"year": 2000})["value"])  # True`,
+  },
+  {
+    name: 'Rust',
+    requirements: 'Stable Rust and Cargo',
+    status: 'Source install',
+    note: 'Run from your Cargo project directory.',
+    install: 'cargo add --git https://github.com/saikiranreddyuppula/open-utility-tools.git --rev 30e669857e1fe2f1e247fe39410161ecf2814eb1 open-utility-tools',
+    example: `use open_utility_tools::{json, run, to_roman};
+
+fn main() -> open_utility_tools::Result<()> {
+    println!("{}", to_roman(42)?); // XLII
+    println!("{}", run("leap-year-checker", json!({"year": 2000}))?["value"]); // true
+    Ok(())
+}`,
+  },
+  {
+    name: 'Java',
+    requirements: 'Java 17+ and Maven',
+    status: 'Local Maven install',
+    note: 'From the repository root, install the JAR locally. Add the dependency below to your application.',
+    install: 'mvn -f packages/java/pom.xml install',
+    example: `import io.github.saikiranreddyuppula.utility.Utility;
+import java.util.Map;
+
+class Example {
+    public static void main(String[] args) {
+        System.out.println(Utility.toRoman(42)); // XLII
+        System.out.println(Utility.run("leap-year-checker", Map.of("year", 2000)).get("value")); // true
+    }
+}`,
+  },
+  {
+    name: 'Go',
+    requirements: 'Go 1.21+',
+    status: 'Tagged module',
+    note: 'From your Go module directory.',
+    install: 'go get github.com/saikiranreddyuppula/open-utility-tools/packages/go@v0.3.0',
+    example: `package main
+
+import (
+    "fmt"
+    utility "github.com/saikiranreddyuppula/open-utility-tools/packages/go"
+)
+
+func main() {
+    value, err := utility.ToRoman(42)
+    if err != nil { panic(err) }
+    fmt.Println(value) // XLII
+    result, err := utility.Run("leap-year-checker", utility.Object{"year": 2000})
+    if err != nil || !result.OK { panic("operation failed") }
+    fmt.Println(result.Value) // true
+}`,
+  },
+];
+
+const mavenDependency = `<dependency>
+  <groupId>io.github.saikiranreddyuppula</groupId>
+  <artifactId>open-utility-tools</artifactId>
+  <version>0.3.0</version>
+</dependency>`;
+
 const sections = [
   { id: 'install', label: 'Install' },
+  { id: 'libraries', label: 'Language libraries' },
   { id: 'agents', label: 'Local agents' },
   { id: 'imports', label: 'Imports' },
   { id: 'runtime', label: 'Runtime' },
@@ -131,7 +206,7 @@ const runtimeFacts = [
 export const metadata: Metadata = {
   title: 'Developer Docs',
   description:
-    'Install and use the @open-utility-tools/core npm package with typed ESM imports, subpath exports, and browser, Node, and Bun support.',
+    'Install Open Utility Tools for JavaScript, Python, Rust, Java and Go. Find runtime requirements, supported local operations and working examples.',
   alternates: { canonical: '/developers/' },
   robots: {
     index: true,
@@ -188,7 +263,7 @@ export default function DevelopersPage() {
                 Developer docs
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-                Typed, framework-agnostic utility functions extracted from Open Utility Tools.
+                Use JavaScript directly or explore the <a className="underline" href="#libraries">Python, Rust, Java and Go libraries</a>.
                 The <a href="/catalog.json" className="underline">JSON catalog</a> lists website metadata. Use the capability field to select an execution method or open the website.
               </p>
             </div>
@@ -252,7 +327,7 @@ export default function DevelopersPage() {
           <section id="install" className="scroll-mt-20">
             <SectionHeader
               icon={<Terminal className="size-4" />}
-              title="Install"
+              title="JavaScript and TypeScript"
               description="The package is public on npm and ships ESM plus generated TypeScript declarations."
             />
             <CodeBlock code={installCommand} language="sh" />
@@ -264,6 +339,42 @@ export default function DevelopersPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section id="libraries" className="scroll-mt-20">
+            <SectionHeader
+              icon={<Boxes className="size-4" />}
+              title="Language libraries"
+              description="All four bindings require Node.js 20+ on PATH. They bundle core 0.3.0 and its image WASM. Each call starts a local process, with no npm setup or hosted service."
+            />
+            <Tabs defaultValue="Python" className="min-w-0 gap-4">
+              <TabsList aria-label="Programming language" className="grid h-10 w-full grid-cols-4 sm:max-w-sm">
+                {libraries.map(({ name }) => (
+                  <TabsTrigger className="h-9" key={name} value={name}>{name}</TabsTrigger>
+                ))}
+              </TabsList>
+              {libraries.map(({ name, status, requirements, note, install, example }) => (
+                <TabsContent key={name} value={name} className="min-w-0 space-y-3">
+                  <h3 className="text-sm font-semibold">{requirements} · {status}</h3>
+                  <p className="text-sm leading-6 text-muted-foreground">
+                    {note}{' '}
+                    <a className="underline" href={GITHUB_URL + '/tree/main/packages/' + name.toLowerCase()}>
+                      {name} source
+                    </a>
+                  </p>
+                  <CodeBlock code={install} language="sh" />
+                  {name === 'Java' && <CodeBlock code={mavenDependency} language="xml" />}
+                  <CodeBlock code={example} language={name} />
+                </TabsContent>
+              ))}
+            </Tabs>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              Five agent operations, selected direct functions and 22 developer workflows are supported.
+              Check the binding index before dispatching. Catalog records alone do not imply execution.{' '}
+              <a className="underline" href={GITHUB_URL + '/blob/main/docs/libraries.md'}>
+                Installation and compatibility guide
+              </a>
+            </p>
           </section>
 
           <section id="agents" className="scroll-mt-20">
@@ -442,10 +553,11 @@ function RuntimeCard({ title, body }: { title: string; body: string }) {
 function CodeBlock({ code, language }: { code: string; language: string }) {
   return (
     <div className="overflow-hidden rounded-lg border bg-card">
-      <div className="border-b bg-muted/40 px-3 py-2 font-mono text-2xs uppercase text-muted-foreground">
+      <div className="flex items-center justify-between border-b bg-muted/40 px-3 py-1 font-mono text-2xs uppercase text-muted-foreground">
         {language}
+        <CopyButton size="icon-sm" label={`Copy ${language} example`} value={code} />
       </div>
-      <pre tabIndex={0} className="overflow-x-auto p-4 text-xs leading-6">
+      <pre tabIndex={0} className="overflow-x-auto whitespace-pre-wrap break-words p-4 text-xs leading-6">
         <code>{code}</code>
       </pre>
     </div>
