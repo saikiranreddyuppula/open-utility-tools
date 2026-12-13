@@ -57,9 +57,9 @@ const libraries = [
   {
     name: 'Python',
     requirements: 'Python 3.9+',
-    status: 'Source install',
-    note: 'Run in a Python virtual environment with Git installed.',
-    install: 'python3 -m pip install "open-utility-tools @ git+https://github.com/saikiranreddyuppula/open-utility-tools.git@30e669857e1fe2f1e247fe39410161ecf2814eb1#subdirectory=packages/python"',
+    status: 'PyPI 0.3.0',
+    note: 'Run in a Python virtual environment.',
+    install: 'python3 -m pip install open-utility-tools==0.3.0',
     example: `import open_utility_tools as utility
 
 print(utility.to_roman(42))  # XLII
@@ -358,6 +358,9 @@ export default function DevelopersPage() {
                   <h3 className="text-sm font-semibold">{requirements} · {status}</h3>
                   <p className="text-sm leading-6 text-muted-foreground">
                     {note}{' '}
+                    {name === 'Python' && (
+                      <><a className="underline" href="https://pypi.org/project/open-utility-tools/0.3.0/">PyPI package</a>{' · '}</>
+                    )}
                     <a className="underline" href={GITHUB_URL + '/tree/main/packages/' + name.toLowerCase()}>
                       {name} source
                     </a>
