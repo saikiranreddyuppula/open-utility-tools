@@ -57,6 +57,8 @@ const eslintConfig = [
       'lib/registry/registry.generated.ts',
       'packages/core/src/tools/**',
       'packages/core/dist/**',
+      'packages/java/target/**',
+      'packages/rust/target/**',
       'packages/core/docs-api/**',
       'public/sw.js',
     ],

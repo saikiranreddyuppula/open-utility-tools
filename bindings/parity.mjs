@@ -12,7 +12,7 @@ import { probe, convert } from '@open-utility-tools/core/image';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../packages');
 const image = join(root, 'core/test/fixtures/sample-1200x630.png');
-const module = 'github.com/saikiranreddyuppula/open-utility-tools/packages/go';
+const goModule = 'github.com/saikiranreddyuppula/open-utility-tools/packages/go';
 const version = '0.3.0';
 const cwd = mkdtempSync(join(tmpdir(), 'utility-parity-'));
 const exec = (cmd, ...args) => execFileSync(cmd, args, {
@@ -100,8 +100,8 @@ try {
 
   copy('go.go', 'main.go');
   exec('go', 'mod', 'init', 'example.com/consumer');
-  if (!process.argv.includes('--released-go')) exec('go', 'mod', 'edit', '-replace=' + module + '=' + join(root, 'go'));
-  exec('go', 'get', module + '@v' + version);
+  if (!process.argv.includes('--released-go')) exec('go', 'mod', 'edit', '-replace=' + goModule + '=' + join(root, 'go'));
+  exec('go', 'get', goModule + '@v' + version);
   check('Go', exec('go', 'run', 'main.go'));
 } finally {
   rmSync(cwd, { recursive: true, force: true });
