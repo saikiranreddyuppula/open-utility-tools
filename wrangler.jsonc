@@ -1,7 +1,7 @@
 {
   // Open Utility Tools — static export deployed on Cloudflare Workers static assets.
-  // The worker (worker.js) runs first only to 301-redirect the apex host to www;
-  // everything else is served straight from the prebuilt ./out directory.
+  // The Worker runs before static assets for redirects, agent discovery,
+  // Markdown negotiation and read-only catalog search.
   "name": "open-utility-tools",
   "main": "worker.js",
   "compatibility_date": "2026-05-01",

@@ -7,6 +7,7 @@
  * or canonical/sitemap/og:url send conflicting signals to crawlers.
  */
 export const SITE_URL = 'https://www.openutilitytools.com';
+export const CONTENT_SIGNAL = 'ai-train=no, search=yes, ai-input=yes';
 export const SITE_NAME = 'Open Utility Tools';
 export const SITE_TAGLINE = 'Open Utility Tools | Free PDF, Image, Text and Developer Tools';
 

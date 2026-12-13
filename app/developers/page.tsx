@@ -393,6 +393,12 @@ export default function DevelopersPage() {
               For errors, check the slug, capability and input schema in the{' '}
               <a className="underline" href={GITHUB_URL + '/blob/main/docs/agents.md'}>agent guide</a>.
             </p>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              Agents can search the public catalog over MCP or A2A without an account.
+              Send only search terms or tool slugs. Keep files and tool inputs on your device.
+              See the <a className="underline" href="/developers.md">discovery guide</a> and{' '}
+              <a className="underline" href="/openapi.json">OpenAPI description</a>.
+            </p>
           </section>
 
           <section id="imports" className="scroll-mt-20">

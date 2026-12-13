@@ -12,6 +12,9 @@ Catalog v3: install @open-utility-tools/core@0.3.0. Only agent entries accept ru
 
 - [Full catalog](https://www.openutilitytools.com/llms-full.txt): every tool name, slug, and description, grouped by category
 - [JSON catalog](https://www.openutilitytools.com/catalog.json): machine-readable list of all tools
+- [Search tools](https://www.openutilitytools.com/.well-known/search?q=merge%20pdf) with public keywords in the q parameter.
+- [Agent interfaces](https://www.openutilitytools.com/developers.md) and [API catalog](https://www.openutilitytools.com/.well-known/api-catalog) for anonymous discovery via MCP and A2A.
+- [Agent skills](https://www.openutilitytools.com/.well-known/agent-skills/index.json) for finding and using local utilities.
 - [Developer docs](https://www.openutilitytools.com/developers/): install and import @open-utility-tools/core
 - [npm package](https://www.npmjs.com/package/@open-utility-tools/core): typed ESM utilities extracted from this site
 - [Local agent guide](https://github.com/saikiranreddyuppula/open-utility-tools/blob/main/docs/agents.md): discover, describe, run and handle errors
