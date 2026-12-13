@@ -51,7 +51,7 @@ text.cases.kebab('Hello World'); // "hello-world"
 | `…/math` | safe expression eval, gcd/lcm/primes/stats, roman numerals, unit conversion |
 | `…/color` | hex/rgb/hsl/hsv/cmyk/oklch conversion, luminance, WCAG contrast |
 | `…/data` | CSV ↔ JSON, JSON → TypeScript, YAML ↔ JSON |
-| `…/time` | legacy cron helpers plus namespaced access to extracted time tools |
+| `…/time` | cron parsing, explanations and upcoming runs |
 | `…/web` | HTTP status code + MIME type reference tables |
 | `…/generators` | lorem ipsum, fake records, .gitignore templates, UUID/ULID/nanoid, passwords |
 | `…/crypto` | JWT signing, HOTP, base32 decode, base64url (WebCrypto) |
