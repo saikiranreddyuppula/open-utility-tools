@@ -1,6 +1,7 @@
 import type { ToolMetaStatic } from '@/lib/registry';
 
-const PACKAGE_NAME = '@open-utility-tools/core';
+export const PACKAGE_VERSION = '0.2.0';
+export const PACKAGE_NAME = '@open-utility-tools/core';
 
 const TIME_PRIMARY_EXPORTS: Record<string, string> = {
   'add-business-days': 'addBusinessDays',
@@ -68,58 +69,18 @@ const TIME_PRIMARY_EXPORTS: Record<string, string> = {
   'working-hours-calculator': 'calculateWorkingHours',
 };
 
-export interface ToolUsageInfo {
-  status: 'exact' | 'catalog';
-  installCommand: string;
-  importPath?: string;
-  importName?: string;
-  snippet: string;
-  note: string;
-}
-
-export function getToolUsageInfo(tool: ToolMetaStatic): ToolUsageInfo {
-  const installCommand = `npm install ${PACKAGE_NAME}`;
-  const exact = exactUsage(tool);
-  if (exact) {
-    return {
-      status: 'exact',
-      installCommand,
-      ...exact,
-      note: 'This tool has a typed npm API. Import the function directly or inspect the module in your editor for the full export list.',
-    };
-  }
-
-  const importPath = `${PACKAGE_NAME}/tools/${tool.category}/${tool.slug}`;
+/** Published callable mappings only. The local catalog can be ahead of npm. */
+export function getToolUsageInfo(tool: ToolMetaStatic) {
+  if (tool.websiteOnly) return null;
+  const importName = tool.category === 'time' ? TIME_PRIMARY_EXPORTS[tool.slug]
+    : tool.slug === 'image-converter' ? 'convert' : undefined;
+  if (!importName) return null;
+  const importPath = tool.category === 'time'
+    ? `${PACKAGE_NAME}/time/${tool.slug}` : `${PACKAGE_NAME}/image/convert`;
   return {
-    status: 'catalog',
-    installCommand,
-    importPath,
-    importName: 'tool',
-    snippet: `import { tool } from '${importPath}';\n\nconsole.log(tool.name);\nconsole.log(tool.webPath);\nconsole.log(tool.packageImportPath);`,
-    note: 'This tool has a typed npm package entry. Direct compute APIs continue to ship as they are extracted category-by-category.',
+    importName, importPath,
+    installCommand: `npm install ${PACKAGE_NAME}@${PACKAGE_VERSION}`,
+    snippet: `import { ${importName} } from '${importPath}';\n\nconsole.log(typeof ${importName}); // function`,
+    note: `Published in v${PACKAGE_VERSION}. See the module's TypeScript declaration for arguments and return values.`,
   };
-}
-
-function exactUsage(tool: ToolMetaStatic): Omit<ToolUsageInfo, 'installCommand' | 'status' | 'note'> | null {
-  if (tool.category === 'time') {
-    const importName = TIME_PRIMARY_EXPORTS[tool.slug];
-    if (!importName) return null;
-    const importPath = `${PACKAGE_NAME}/time/${tool.slug}`;
-    return {
-      importPath,
-      importName,
-      snippet: `import { ${importName} } from '${importPath}';\n\nconst result = ${importName}(/* typed inputs */);\nconsole.log(result);`,
-    };
-  }
-
-  if (tool.slug === 'image-converter') {
-    const importPath = `${PACKAGE_NAME}/image/convert`;
-    return {
-      importPath,
-      importName: 'convert',
-      snippet: `import { convert } from '${importPath}';\n\nconst output = await convert(sourceBytes, {\n  format: 'webp',\n  quality: 82,\n  maxWidth: 1200,\n});\nconsole.log(output);`,
-    };
-  }
-
-  return null;
 }

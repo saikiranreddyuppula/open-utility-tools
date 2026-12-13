@@ -6,13 +6,11 @@ import { ArrowUpRight, CheckCircle2, Package, Terminal } from 'lucide-react';
 import { CopyButton } from '@/components/tools/copy-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { getToolUsageInfo } from '@/lib/npm-usage';
-import type { ToolMetaStatic } from '@/lib/registry';
+import type { getToolUsageInfo } from '@/lib/npm-usage';
 
 const NPM_URL = 'https://www.npmjs.com/package/@open-utility-tools/core';
 
-export function DeveloperUsagePanel({ tool }: { tool: ToolMetaStatic }) {
-  const usage = getToolUsageInfo(tool);
+export function DeveloperUsagePanel({ usage }: { usage: NonNullable<ReturnType<typeof getToolUsageInfo>> }) {
   const copyValue = `${usage.installCommand}\n\n${usage.snippet}`;
 
   return (
@@ -25,7 +23,7 @@ export function DeveloperUsagePanel({ tool }: { tool: ToolMetaStatic }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-semibold">Developer usage</h2>
-              <UsageBadge status={usage.status} />
+              <Badge variant="success" className="gap-1"><CheckCircle2 className="size-3" />Core API</Badge>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">{usage.note}</p>
           </div>
@@ -80,23 +78,6 @@ export function DeveloperUsagePanel({ tool }: { tool: ToolMetaStatic }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function UsageBadge({ status }: { status: 'exact' | 'catalog' }) {
-  if (status === 'exact') {
-    return (
-      <Badge variant="success" className="gap-1">
-        <CheckCircle2 className="size-3" />
-        Core API
-      </Badge>
-    );
-  }
-  return (
-    <Badge variant="outline" className="gap-1">
-      <Package className="size-3" />
-      Package entry
-    </Badge>
   );
 }
 
