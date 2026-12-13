@@ -1,24 +1,19 @@
-# Utility Tools
+# Open Utility Tools
 
-A privacy-first, **100% client-side** collection of **990+** developer & file utilities — a fast,
-self-hostable alternative to it-tools.tech / CyberChef / iLoveIMG / SmallPDF.
+[Use the website](https://www.openutilitytools.com/) | [Developer and agent guide](docs/agents.md) | [npm](https://www.npmjs.com/package/@open-utility-tools/core) | [Package reference](packages/core/README.md) | [Changes](packages/core/CHANGELOG.md)
 
-> **No user data ever leaves your browser.** There is no backend that processes your files
-> or text. Every transform runs locally — heavy work in Rust compiled to WebAssembly inside
-> Web Workers, light work in TypeScript. The whole app is a static export and works fully
-> offline after first load (installable PWA).
+A searchable collection of 1,000+ browser utilities and a smaller, typed ESM package. The website uses a static Next.js export with local TypeScript and WebAssembly processing. The package exposes selected compute functions independently of the UI.
 
-## Highlights
+## Use from code
 
-- 🔒 **Zero uploads** — all computation is client-side; the static build literally has no
-  server to send data to.
-- ⚡ **Rust → WASM** for performance-critical tools (hashing, image/PDF processing,
-  compression…), run off the UI thread in a worker pool.
-- 🧩 **Drop-in tool registry** — each tool is one self-contained folder; a build-time codegen
-  step discovers it. No central switch to edit.
-- ⌨️ **Power-tool UX** — dense dashboard, ⌘K fuzzy command palette, keyboard-first, dark/light.
-- 📦 **Static export** (`output: 'export'`) — host the `out/` folder on any static host or
-  open it locally. **PWA** caches everything (incl. `.wasm`) for true offline use.
+For a known operation, install `@open-utility-tools/core` with npm and import its subpath:
+
+```js
+import { addBusinessDays } from '@open-utility-tools/core/time/add-business-days';
+console.log(addBusinessDays('2026-06-01', 10).date); // 2026-06-15
+```
+
+The [agent guide](docs/agents.md) covers the 0.3.0 discovery contract, supported runtimes, error codes and release verification. Check the installed version: main may be ahead of npm. Use [catalog.json](https://www.openutilitytools.com/catalog.json) to look up website URLs and published capability mappings, not as a remote execution endpoint.
 
 ## Tech stack
 

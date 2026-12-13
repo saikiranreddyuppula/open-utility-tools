@@ -1,68 +1,70 @@
 # @open-utility-tools/core
 
-Published version 0.2.0 provides selected ESM utilities. The [website catalog](https://www.openutilitytools.com/catalog.json) contains metadata and verified callable mappings. The repository also contains generated catalog modules and a developer workbench runner that are absent from this release.
+Run utilities locally in JavaScript or TypeScript. No React, service key, hosted API or runtime npm dependencies. Use a specific import for the smallest bundle, or discover a bounded set of operations for an AI agent.
 
-## Per-tool subpaths
+[Developer guide](https://github.com/saikiranreddyuppula/open-utility-tools/blob/main/docs/agents.md) | [Website](https://www.openutilitytools.com/) | [Source](https://github.com/saikiranreddyuppula/open-utility-tools/tree/main/packages/core) | [Release notes](https://github.com/saikiranreddyuppula/open-utility-tools/blob/main/packages/core/CHANGELOG.md)
 
-Extracted compute APIs are importable on their own subpaths — pull in exactly one:
-
-```ts
-import { calculateAge }     from '@open-utility-tools/core/time/age-calculator';
-import { addBusinessDays }  from '@open-utility-tools/core/time/add-business-days';
-import { parseCron }        from '@open-utility-tools/core/time/cron-parser';
-import { convert }          from '@open-utility-tools/core/image/convert';
-```
-
-## Install
+## Get a result
 
 ```sh
-npm install @open-utility-tools/core@0.2.0
+npm install @open-utility-tools/core@0.3.0
 ```
 
-Requires **Node ≥ 20** (the `crypto` and `generators` entries use the global WebCrypto API).
+Use Node 20+ with a `.mjs` file, Bun or a modern browser bundler. ESM only. Types ship in the package.
 
-## Usage
+```js
+import { addBusinessDays } from '@open-utility-tools/core/time/add-business-days';
+console.log(addBusinessDays('2026-06-01', 10).date); // 2026-06-15
+```
 
-Import a domain via its subpath (recommended — keeps bundles small):
+## Give an agent a tool
+
+```js
+import { discover, describe, run } from '@open-utility-tools/core/agent';
+
+const [tool] = discover('roman');
+console.log(tool.slug); // roman-numerals
+console.log(describe(tool.slug).inputSchema.required); // ['value']
+console.log(run(tool.slug, { value: 42 })); // { ok: true, value: 'XLII' }
+```
+
+`discover()` returns only supported operations, including JSON input and output schemas, local runtime, schema version and executable examples. `run` is synchronous. Pass a JSON object with exactly the required fields. The output schema describes the success value.
+
+| Slug | Input | Success value |
+| --- | --- | --- |
+| roman-numerals | `{ value: 42 }`, integer 1-3999 | `"XLII"` |
+| case-converter | `{ text: "Order ID" }`, max 4096 characters | `"order-id"` |
+| json-formatter | `{ text: '[1, 2]' }`, max 65536 characters | `"[1,2]"` |
+| leap-year-checker | `{ year: 2000 }`, integer 1-9999 | `true` |
+| add-business-days | `{ start: "2026-06-05", count: 1 }`, years 1000-8999, integer +/-1000 | `"2026-06-08"` |
+
+Dates use local calendar days, skipping Saturday and Sunday, not holidays. JSON minification uses JavaScript parsing and serialization: duplicate keys collapse and large numbers can lose precision. Character limits count Unicode code points.
 
 ```ts
-import { cases, diffLines } from '@open-utility-tools/core/text';
-import { convertUnit, evaluateExpression } from '@open-utility-tools/core/math';
-import { parseColor, contrastRatio } from '@open-utility-tools/core/color';
-import { csvToJson, jsonToYaml } from '@open-utility-tools/core/data';
-import { parseCron, nextRuns } from '@open-utility-tools/core/time';
-import { HTTP_STATUSES, MIME_TYPES } from '@open-utility-tools/core/web';
-import { uuidV7, generatePassword } from '@open-utility-tools/core/generators';
-import { signJwt, hotp } from '@open-utility-tools/core/crypto';
+import { run, type AgentResult } from '@open-utility-tools/core/agent';
+const result: AgentResult = run('roman-numerals', { value: 0 });
+if (!result.ok) console.log(result.code); // INVALID_INPUT
 ```
 
-Or grab everything as namespaces from the root entry:
+## Choose an import
 
-```ts
-import { text, math, color } from '@open-utility-tools/core';
-text.cases.kebab('Hello World'); // "hello-world"
-```
-
-## Subpath exports
-
-| Import | Contents |
+| Subpath after `@open-utility-tools/core` | Use |
 | --- | --- |
-| `…/text` | case conversion, line diff, line ops, markdown→html, morse |
-| `…/math` | safe expression eval, gcd/lcm/primes/stats, roman numerals, unit conversion |
-| `…/color` | hex/rgb/hsl/hsv/cmyk/oklch conversion, luminance, WCAG contrast |
-| `…/data` | CSV ↔ JSON, JSON → TypeScript, YAML ↔ JSON |
-| `…/time` | cron parsing, explanations and upcoming runs |
-| `…/web` | HTTP status code + MIME type reference tables |
-| `…/generators` | lorem ipsum, fake records, .gitignore templates, UUID/ULID/nanoid, passwords |
-| `…/crypto` | JWT signing, HOTP, base32 decode, base64url (WebCrypto) |
-| `…/image` | WASM-backed raster `convert` + `probe` (browser/Node/Bun) |
-| `…/time/*` | date/time tools, each on its own subpath (age, durations, cron, ISO-8601, timezones, …) |
+| `/agent` | Discover and run the five operations above. Check `describe(slug)?.capability` first. |
+| `/tools` | Read `TOOL_CATALOG` or `getToolBySlug`. Entries are data, not functions. |
+| `/tools/data/json-formatter` | Example metadata module: `import { tool }` for name, slug, tags and web path. |
+| `/developer-tools` | Separate async `runDeveloperTool(slug, values)` workflow with string fields. See the guide. |
+| `/text`, `/math`, `/data`, `/color`, `/web` | Case transforms, arithmetic, formats, contrast, HTTP and MIME references. |
+| `/time`, `/time/add-business-days` | Cron helpers and individual calendar functions. |
+| `/image/convert`, `/image/probe` | Raster conversion and metadata using the shipped WASM assets. |
+| `/generators`, `/crypto` | Selected helpers require global WebCrypto. |
 
-## Notes
+`describe` returns `undefined` for an unknown slug. `direct` indicates a separate compute module; `metadata` means use the website for that workflow. Neither is accepted by `run`. The 1,037 catalog records in 0.3.0 are not 1,037 executable agent tools.
 
-- **Randomness.** `generators/lorem`, `fake`, and `gitignore` use `Math.random` (not cryptographically secure). `generators/ids`, `generators/password`, and everything in `crypto` use `globalThis.crypto` and are suitable for secrets.
-- **ESM only.** The package ships ES modules with type declarations.
+## Troubleshooting
 
-## License
+- `ERR_PACKAGE_PATH_NOT_EXPORTED`: check `npm ls @open-utility-tools/core`. The agent and catalog paths require 0.3.0. Use exact subpaths without `.js` or `/dist`.
+- `UNKNOWN_TOOL`: check the installed version and slug. `UNSUPPORTED_TOOL`: use the indicated direct API or website. `INVALID_INPUT`: inspect `inputSchema` and the example. Do not retry unchanged.
+- Local operations do not send data to a server. Your agent host may still log or transmit inputs. Use synthetic examples and avoid passing sensitive content to model providers.
 
-[MIT](./LICENSE) © Sai Kiran Reddy Uppula
+MIT licensed.

@@ -1,7 +1,7 @@
 {
   "name": "@open-utility-tools/core",
-  "version": "0.2.0",
-  "description": "Framework-agnostic core logic and a typed catalog for every Open Utility Tools browser tool. Zero runtime dependencies.",
+  "version": "0.3.0",
+  "description": "Local TypeScript utilities for Node, Bun and browsers. Discover and run selected tools with JSON schemas for AI agents, or import individual functions.",
   "license": "MIT",
   "author": "Sai Kiran Reddy Uppula",
   "type": "module",
@@ -17,6 +17,11 @@
   "homepage": "https://github.com/saikiranreddyuppula/open-utility-tools/tree/main/packages/core#readme",
   "bugs": "https://github.com/saikiranreddyuppula/open-utility-tools/issues",
   "keywords": [
+    "ai-agents",
+    "tool-catalog",
+    "json-schema",
+    "typescript",
+    "offline",
     "utility",
     "text",
     "csv",
@@ -38,6 +43,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
     },
     "./color": {
       "types": "./dist/color.d.ts",
@@ -91,9 +100,21 @@
       "types": "./dist/time/age-calculator.d.ts",
       "import": "./dist/time/age-calculator.js"
     },
+    "./time/age-on-other-planets": {
+      "types": "./dist/time/age-on-other-planets.d.ts",
+      "import": "./dist/time/age-on-other-planets.js"
+    },
+    "./time/birthday-milestone-finder": {
+      "types": "./dist/time/birthday-milestone-finder.d.ts",
+      "import": "./dist/time/birthday-milestone-finder.js"
+    },
     "./time/business-days-calculator": {
       "types": "./dist/time/business-days-calculator.d.ts",
       "import": "./dist/time/business-days-calculator.js"
+    },
+    "./time/chinese-zodiac-sign": {
+      "types": "./dist/time/chinese-zodiac-sign.d.ts",
+      "import": "./dist/time/chinese-zodiac-sign.js"
     },
     "./time/countdown-timer-builder": {
       "types": "./dist/time/countdown-timer-builder.d.ts",
@@ -154,6 +175,10 @@
     "./time/days-until": {
       "types": "./dist/time/days-until.d.ts",
       "import": "./dist/time/days-until.js"
+    },
+    "./time/decimal-time-converter": {
+      "types": "./dist/time/decimal-time-converter.d.ts",
+      "import": "./dist/time/decimal-time-converter.js"
     },
     "./time/duration-humanizer": {
       "types": "./dist/time/duration-humanizer.d.ts",
@@ -219,9 +244,17 @@
       "types": "./dist/time/relative-time-formatter.d.ts",
       "import": "./dist/time/relative-time-formatter.js"
     },
+    "./time/stardate-converter": {
+      "types": "./dist/time/stardate-converter.d.ts",
+      "import": "./dist/time/stardate-converter.js"
+    },
     "./time/strftime-playground": {
       "types": "./dist/time/strftime-playground.d.ts",
       "import": "./dist/time/strftime-playground.js"
+    },
+    "./time/swatch-internet-time": {
+      "types": "./dist/time/swatch-internet-time.d.ts",
+      "import": "./dist/time/swatch-internet-time.js"
     },
     "./time/time-12-24-converter": {
       "types": "./dist/time/time-12-24-converter.d.ts",
@@ -302,6 +335,10 @@
     "./time/weeks-until-date": {
       "types": "./dist/time/weeks-until-date.d.ts",
       "import": "./dist/time/weeks-until-date.js"
+    },
+    "./time/western-zodiac-sign": {
+      "types": "./dist/time/western-zodiac-sign.d.ts",
+      "import": "./dist/time/western-zodiac-sign.js"
     },
     "./time/working-hours-calculator": {
       "types": "./dist/time/working-hours-calculator.d.ts",
