@@ -145,23 +145,23 @@ export default function HueRotateCalculatorTool() {
     <div className="space-y-4">
       <Panel>
         <OptionsBar>
-          <Field label="Color (HEX or RGB)" className="min-w-[220px]">
+          <Field htmlFor="hue-color" label="Color (HEX or RGB)" className="min-w-[220px]">
             <div className="flex items-center gap-2">
               <input type="color" value={color.startsWith('#') && color.length === 7 ? color : '#3b82f6'} onChange={(e) => setColor(e.target.value)} className="h-9 w-12 cursor-pointer rounded-md border p-1" aria-label="Color picker" />
-              <Input value={color} onChange={(e) => setColor(e.target.value)} className="font-mono" placeholder="#3b82f6" />
+              <Input id="hue-color" aria-invalid={'error' in result} aria-describedby={'error' in result ? 'hue-error' : undefined} value={color} onChange={(e) => setColor(e.target.value)} className="font-mono" placeholder="#3b82f6" />
             </div>
           </Field>
-          <Field label={`Rotation: ${angle > 0 ? '+' : ''}${angle}°`} className="min-w-[240px] flex-1">
+          <Field htmlFor="hue-angle" label={`Rotation: ${angle > 0 ? '+' : ''}${angle}°`} className="min-w-[240px] flex-1">
             <div className="flex items-center gap-2">
-              <Slider value={[angle]} min={-360} max={360} step={1} onValueChange={(v) => setAngle(v[0] ?? 0)} />
-              <Input value={String(angle)} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n)) setAngle(Math.max(-360, Math.min(360, Math.round(n)))); }} inputMode="numeric" className="h-8 w-20 font-mono text-xs" />
+              <Slider aria-label="Hue rotation" value={[angle]} min={-360} max={360} step={1} onValueChange={(v) => setAngle(v[0] ?? 0)} />
+              <Input id="hue-angle" value={String(angle)} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n)) setAngle(Math.max(-360, Math.min(360, Math.round(n)))); }} inputMode="numeric" className="h-8 w-20 font-mono text-xs" />
             </div>
           </Field>
         </OptionsBar>
       </Panel>
 
       {'error' in result ? (
-        <ErrorBanner error={result.error} />
+        <ErrorBanner id="hue-error" error={result.error} />
       ) : (
         <Panel>
           <PanelHeader title="Base · HSL rotation · CSS hue-rotate()">

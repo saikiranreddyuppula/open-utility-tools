@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { createRequire } from 'node:module';
+const browser = await chromium.launch();
+const origin = process.env.SITE_URL || 'http://127.0.0.1:4321';
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const failures = new Map();
+try {
+  for (const width of [375, 1366]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 850 },
+      serviceWorkers: 'block',
+    });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const visit = async (slug) => {
+      const response = await page.goto(origin + (slug ? '/tools/' + slug + '/' : '/'));
+      assert.equal(response.status(), 200);
+      await page.locator('main').waitFor();
+      await page.waitForFunction(() => !document.querySelector('main .animate-spin'));
+    };
+    const audit = async (slug) => {
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+        slug,
+      );
+      if (width !== 1366 || process.env.SKIP_AXE) return;
+      await page.addScriptTag({ path: axe });
+      const violations = await page.evaluate(async () => {
+        const report = await window.axe.run({
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+        });
+        return report.violations.map((v) => [v.id, v.nodes.length, v.nodes[0].target.join(' ')]);
+      });
+      console.log(slug || 'home', violations);
+      for (const [rule, n] of violations) failures.set(rule, (failures.get(rule) || 0) + n);
+    };
+    const change = async (loc, value) => {
+      await loc.fill(value);
+      assert.equal(await loc.evaluate((el) => el === document.activeElement), true);
+    };
+    const tab = async (loc) => {
+      await page.keyboard.press('Tab');
+      assert.equal(
+        await loc.evaluate((el) => el === document.activeElement && el.matches(':focus-visible')),
+        true,
+      );
+    };
+    await visit('');
+    const search = page.getByRole('textbox', { name: 'Search tools', exact: true }).last();
+    await search.fill('horner calculator');
+    const horner = page.locator('main a[href^="/tools/"]').first();
+    await horner.waitFor();
+    assert.equal(await horner.getAttribute('href'), '/tools/polynomial-evaluator/');
+    await tab(horner);
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/tools/polynomial-evaluator/');
+    const coeff = page.getByLabel(/^Coefficients/i);
+    await change(coeff, '1,,2');
+    await page.getByRole('alert').filter({ hasText: 'Missing coefficient' }).waitFor();
+    await change(coeff, '2,0,-1');
+    const x = page.getByLabel('x', { exact: true });
+    await tab(x);
+    await change(x, '3');
+    await page.getByText('17', { exact: true }).waitFor();
+    await audit('polynomial-evaluator');
+    await visit('');
+    await search.fill('pdf to text');
+    await page.getByText(/No tools match/).waitFor();
+    await search.fill('');
+    await page.getByText('Browse by category', { exact: true }).waitFor();
+    await audit('');
+    await visit('roman-numerals');
+    const integer = page.getByLabel('Integer', { exact: true }),
+      roman = page.getByLabel('Roman', { exact: true });
+    await change(integer, '1994');
+    assert.equal(await roman.inputValue(), 'MCMXCIV');
+    await change(roman, 'IIII');
+    assert.equal(await integer.inputValue(), '');
+    await page.getByText('Not a canonical Roman numeral.').waitFor();
+    await change(integer, '4000');
+    assert.equal(await roman.inputValue(), '');
+    await change(roman, 'IX');
+    assert.equal(await integer.inputValue(), '9');
+    await audit('roman-numerals');
+    await visit('number-lines');
+    const start = page.getByLabel('Start', { exact: true });
+    await change(start, '2');
+    await tab(page.getByLabel('Step', { exact: true }));
+    await change(page.getByLabel('Text', { exact: true }), 'a\n\nb');
+    const skip = page.getByRole('switch', { name: 'Skip blank lines' });
+    await skip.focus();
+    await page.keyboard.press('Space');
+    const output = page.getByLabel('Numbered', { exact: true });
+    await page.waitForFunction(
+      () => document.querySelector('textarea[readonly]')?.value === '2. a\n\n3. b',
+    );
+    await change(start, '');
+    await page.getByText('Start and step must be whole numbers.').waitFor();
+    assert.equal(await output.inputValue(), '');
+    await change(start, '1');
+    await audit('number-lines');
+    await visit('asyncapi-validator-preview');
+    const input = page.getByLabel('Input', { exact: true });
+    await change(input, '{"asyncapi":');
+    await page.locator('#developer-error').waitFor();
+    await tab(page.getByRole('button', { name: 'Reset', exact: true }));
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() =>
+      document.querySelector('textarea[readonly]')?.value.includes('publishUser'),
+    );
+    await audit('asyncapi-validator-preview');
+    for (const slug of ['hue-rotate-calculator', 'image-threshold-bw', 'crypto-sha3-keccak-hash']) {
+      await visit(slug);
+      await page.locator('main input').first().waitFor({ state: 'attached' });
+      await audit(slug);
+    }
+    assert.deepEqual(errors, []);
+    console.log(width, 'passed');
+    await page.close();
+  }
+  console.log('axe rule counts', Object.fromEntries(failures));
+  assert.equal(failures.size, 0);
+} finally {
+  await browser.close();
+}

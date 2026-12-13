@@ -58,12 +58,11 @@ export default function PolynomialEvaluator() {
 
   const result = useMemo(() => {
     const raw = coeffStr.split(',').map((s) => s.trim());
-    const nonEmpty = raw.filter((s) => s !== '');
-    if (nonEmpty.length === 0) {
-      return { error: 'Enter at least one coefficient (highest degree first).' };
+    if (raw.some((s) => !s)) {
+      return { error: 'Missing coefficient. Enter 0 for a missing power.' };
     }
     const coeffs: number[] = [];
-    for (const s of nonEmpty) {
+    for (const s of raw) {
       const v = Number(s);
       if (!Number.isFinite(v)) {
         return { error: `Invalid coefficient: "${s}".` };
@@ -76,7 +75,7 @@ export default function PolynomialEvaluator() {
 
     const x = Number(xStr.trim());
     if (xStr.trim() === '' || !Number.isFinite(x)) {
-      return { error: 'Enter a valid value for x.' };
+      return { field: 'x', error: 'Enter a valid value for x.' };
     }
 
     const deriv = derivative(coeffs);
@@ -93,30 +92,45 @@ export default function PolynomialEvaluator() {
     };
   }, [coeffStr, xStr]);
 
+  const badX = 'field' in result;
+  const badCoeffs = 'error' in result && !badX;
+  const controls = (
+    <Panel>
+      <OptionsBar>
+        <Field
+          htmlFor="coeffs"
+          className="min-w-0"
+          label="Coefficients (highest degree first, comma-separated)"
+        >
+          <Input
+            id="coeffs"
+            aria-invalid={badCoeffs}
+            aria-describedby={badCoeffs ? 'poly-error' : undefined}
+            value={coeffStr}
+            onChange={(e) => setCoeffStr(e.target.value)}
+            className="w-full max-w-72 font-mono"
+            placeholder="1, -3, 2"
+          />
+        </Field>
+        <Field htmlFor="poly-x" label="x">
+          <Input
+            id="poly-x"
+            aria-invalid={badX}
+            aria-describedby={badX ? 'poly-error' : undefined}
+            value={xStr}
+            onChange={(e) => setXStr(e.target.value)}
+            inputMode="decimal"
+            className="w-28 font-mono"
+          />
+        </Field>
+      </OptionsBar>
+    </Panel>
+  );
   if ('error' in result) {
     return (
       <div className="space-y-4">
-        <Panel>
-          <OptionsBar>
-            <Field label="Coefficients (highest degree first, comma-separated)">
-              <Input
-                value={coeffStr}
-                onChange={(e) => setCoeffStr(e.target.value)}
-                className="w-72 font-mono"
-                placeholder="1, -3, 2"
-              />
-            </Field>
-            <Field label="x">
-              <Input
-                value={xStr}
-                onChange={(e) => setXStr(e.target.value)}
-                inputMode="decimal"
-                className="w-28 font-mono"
-              />
-            </Field>
-          </OptionsBar>
-        </Panel>
-        <ErrorBanner error={result.error} />
+        {controls}
+        <ErrorBanner id="poly-error" error={result.error} />
       </div>
     );
   }
@@ -137,27 +151,10 @@ export default function PolynomialEvaluator() {
 
   return (
     <div className="space-y-4">
-      <Panel>
-        <OptionsBar>
-          <Field label="Coefficients (highest degree first, comma-separated)">
-            <Input
-              value={coeffStr}
-              onChange={(e) => setCoeffStr(e.target.value)}
-              className="w-72 font-mono"
-              placeholder="1, -3, 2"
-            />
-          </Field>
-          <Field label="x">
-            <Input
-              value={xStr}
-              onChange={(e) => setXStr(e.target.value)}
-              inputMode="decimal"
-              className="w-28 font-mono"
-            />
-          </Field>
-        </OptionsBar>
-      </Panel>
-
+      {controls}
+      <span role="status" className="sr-only">
+        Value {fmt(result.px)}, derivative {fmt(result.dpx)}
+      </span>
       <Panel>
         <PanelHeader title="Evaluation & derivative">
           <CopyButton value={() => copy} />
@@ -171,7 +168,7 @@ export default function PolynomialEvaluator() {
               <span className="shrink-0 text-sm text-muted-foreground">{row.label}</span>
               <span className="flex min-w-0 items-start gap-2 font-mono text-sm">
                 <span className="break-all text-right">{row.value}</span>
-                <CopyButton value={row.value} size="icon-sm" />
+                <CopyButton label={`Copy ${row.label}`} value={row.value} size="icon-sm" />
               </span>
             </div>
           ))}

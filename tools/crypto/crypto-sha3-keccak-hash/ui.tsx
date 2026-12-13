@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { TextToolLayout } from '@/components/tools/text-tool';
 import { Field } from '@/components/tools/panel';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import {
@@ -227,17 +226,15 @@ export default function Sha3KeccakHashTool() {
       downloadName="sha3.txt"
       options={
         <>
-          <Field label="Input encoding">
-            <Tabs value={inputEnc} onValueChange={(v) => setInputEnc(v as InputEnc)}>
-              <TabsList>
-                <TabsTrigger value="utf8">UTF-8</TabsTrigger>
-                <TabsTrigger value="hex">Hex</TabsTrigger>
-              </TabsList>
-            </Tabs>
+          <Field htmlFor="encoding" label="Input encoding">
+            <select id="encoding" className="h-9 rounded-md border bg-background px-2 text-sm" value={inputEnc} onChange={e => setInputEnc(e.target.value as InputEnc)}>
+              <option value="utf8">UTF-8</option>
+              <option value="hex">Hex</option>
+            </select>
           </Field>
-          <Field label="Variant">
+          <Field htmlFor="variant" label="Variant">
             <Select value={variant} onValueChange={(v) => setVariant(v as Variant)}>
-              <SelectTrigger className="w-44">
+              <SelectTrigger id="variant" aria-label="Variant" className="w-44">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

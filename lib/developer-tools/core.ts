@@ -284,7 +284,12 @@ const defs: readonly RawDefinition[] = [
     { id: 'schemaName', label: 'Component schema name', type: 'text', defaultValue: '' },
   ] },
   { slug: 'openapi-security-scheme-inspector', name: 'OpenAPI Security Scheme Inspector', description: 'Summarize API keys, HTTP auth, OAuth flows, OpenID Connect URLs, and operation security.', tags: ['openapi', 'security', 'oauth', 'api'], icon: 'Lock', fields: textField(SAMPLE_OPENAPI, 'Paste OpenAPI JSON or simple YAML') },
-  { slug: 'asyncapi-validator-preview', name: 'AsyncAPI Validator Preview', description: 'Validate common AsyncAPI structure and summarize channels, operations, messages, and servers.', tags: ['asyncapi', 'events', 'api', 'yaml'], icon: 'Radio', fields: textField('{"asyncapi":"3.0.0","info":{"title":"Events","version":"1.0.0"},"channels":{"user.created":{"address":"user.created","messages":{"UserCreated":{"payload":{"type":"object"}}}}}', 'Paste AsyncAPI JSON or simple YAML') },
+  { slug: 'asyncapi-validator-preview', name: 'AsyncAPI Validator Preview', description: 'Validate common AsyncAPI structure and summarize channels, operations, messages, and servers.', tags: ['asyncapi', 'events', 'api', 'yaml'], icon: 'Radio', fields: textField(JSON.stringify({
+    asyncapi: '3.0.0',
+    info: { title: 'Events', version: '1.0.0' },
+    channels: { users: { address: 'user.created', messages: { UserCreated: { payload: { type: 'object' } } } } },
+    operations: { publishUser: { action: 'send', channel: { $ref: '#/channels/users' } } },
+  }, null, 2), 'Paste AsyncAPI JSON or simple YAML') },
   { slug: 'cloudevents-validator', name: 'CloudEvents Validator', description: 'Validate a CloudEvents JSON event for required attributes and common content-type issues.', tags: ['cloudevents', 'events', 'json', 'api'], icon: 'Webhook', fields: textField('{"specversion":"1.0","id":"evt-1","source":"/users","type":"com.example.user.created","time":"2026-06-03T12:00:00Z","datacontenttype":"application/json","data":{"id":123}}', 'Paste CloudEvents JSON') },
   { slug: 'webhook-signature-verifier', name: 'Webhook Signature Verifier', description: 'Verify HMAC webhook signatures used by GitHub, Slack, Stripe-style integrations.', category: 'crypto', tags: ['webhook', 'hmac', 'signature', 'security'], icon: 'Webhook', fields: [
     { id: 'algorithm', label: 'Algorithm', type: 'select', defaultValue: 'SHA-256', options: [{ label: 'SHA-256', value: 'SHA-256' }, { label: 'SHA-1', value: 'SHA-1' }, { label: 'SHA-384', value: 'SHA-384' }, { label: 'SHA-512', value: 'SHA-512' }] },
@@ -1226,9 +1231,57 @@ function openapiSecurity(definition: DeveloperToolDefinition, input: string): De
 }
 
 function asyncApiPreview(definition: DeveloperToolDefinition, input: string): DeveloperToolResult {
-  const doc = asRecord(parseJsonish(input), 'AsyncAPI document');
+  const raw = input.trim();
+  if (!raw) throw new Error('Paste an AsyncAPI document.');
+  const doc = asRecord(/^[{[]/.test(raw) ? JSON.parse(raw) : yamlToJson(raw), 'AsyncAPI document');
+  if (typeof doc.asyncapi !== 'string' || !/^[23]\.\d+\.\d+$/.test(doc.asyncapi)) {
+    throw new Error('Expected an AsyncAPI 2.x or 3.x version such as 3.0.0.');
+  }
+  const info = asRecord(doc.info, 'info');
+  if (!info.title || !info.version) throw new Error('Include info.title and info.version.');
   const channels = asRecord(doc.channels ?? {}, 'channels');
-  return result(definition, JSON.stringify({ asyncapi: doc.asyncapi ?? null, title: asRecord(doc.info ?? {}, 'info').title ?? null, channels: Object.keys(channels), servers: Object.keys(asRecord(doc.servers ?? {}, 'servers')) }, null, 2), { outputLanguage: 'json', warnings: !doc.asyncapi ? ['Missing asyncapi version.'] : [] });
+  const components = asRecord(doc.components ?? {}, 'components');
+  const messages = Object.keys(asRecord(components.messages ?? {}, 'components.messages'))
+    .map(name => 'components.messages.' + name);
+  const operations: Record<string, unknown>[] = [];
+  const v3 = doc.asyncapi.startsWith('3.');
+  for (const [id, value] of Object.entries(channels)) {
+    const channel = asRecord(value, 'Channel ' + id);
+    if (v3) {
+      for (const name of Object.keys(asRecord(channel.messages ?? {}, 'Channel messages'))) {
+        messages.push(id + '.' + name);
+      }
+    } else {
+      for (const action of ['publish', 'subscribe']) {
+        if (!(action in channel)) continue;
+        const op = asRecord(channel[action], action);
+        operations.push({ id: op.operationId ?? id + '.' + action, action, channel: id });
+        if (op.message) {
+          const msg = asRecord(op.message, 'message');
+          messages.push(String(msg.$ref ?? msg.name ?? id + '.' + action + '.message'));
+        }
+      }
+    }
+  }
+  if (v3) {
+    for (const [id, value] of Object.entries(asRecord(doc.operations ?? {}, 'operations'))) {
+      const op = asRecord(value, 'Operation ' + id);
+      if (typeof op.$ref === 'string') { operations.push({ id, reference: op.$ref }); continue; }
+      if (op.action !== 'send' && op.action !== 'receive') throw new Error(id + ' needs a send or receive action.');
+      const channel = asRecord(op.channel, 'Operation channel').$ref;
+      if (typeof channel !== 'string') throw new Error(id + ' needs a channel reference.');
+      if (op.messages !== undefined && !Array.isArray(op.messages)) throw new Error(id + ' messages must be an array.');
+      operations.push({ id, action: op.action, channel, messages: op.messages?.map((m: unknown) => {
+        const ref = asRecord(m, 'Message reference').$ref;
+        if (typeof ref !== 'string') throw new Error(id + ' needs message references.');
+        return ref;
+      }) });
+    }
+  }
+  return result(definition, JSON.stringify({
+    asyncapi: doc.asyncapi, title: info.title, channels: Object.keys(channels), operations,
+    messages, servers: Object.keys(asRecord(doc.servers ?? {}, 'servers')),
+  }, null, 2), { outputLanguage: 'json', stats: [operations.length + ' operations', messages.length + ' messages'] });
 }
 
 function cloudEventsValidator(definition: DeveloperToolDefinition, input: string): DeveloperToolResult {

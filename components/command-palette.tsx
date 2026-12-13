@@ -21,7 +21,7 @@ import {
   type ToolCategory,
   type ToolMetaStatic,
 } from '@/lib/registry';
-import { scoreTool } from '@/lib/search';
+import { searchTools } from '@/lib/search';
 import { useRecents, useFavorites } from '@/lib/hooks/use-tool-history';
 
 export function CommandPalette() {
@@ -66,11 +66,7 @@ export function CommandPalette() {
   // recents + favorites + per-category groups.
   const grouped = useMemo(() => {
     if (query.trim()) {
-      const ranked = TOOLS.map((t) => ({ t, s: scoreTool(t, query) }))
-        .filter((r) => r.s > 0)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, 40)
-        .map((r) => r.t);
+      const ranked = searchTools(TOOLS, query, 40);
       return [{ key: 'results', label: 'Results', tools: ranked }];
     }
     const recentTools = recents

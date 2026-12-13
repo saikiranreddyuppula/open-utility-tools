@@ -98,7 +98,7 @@ export function HomeView() {
         {searching ? (
           /* Search results */
           <section>
-            <h2 className="mb-4 text-sm text-muted-foreground">
+            <h2 aria-live="polite" className="mb-4 break-words text-sm text-muted-foreground">
               {results.length} result{results.length === 1 ? '' : 's'} for “{query}”
             </h2>
             {results.length > 0 ? (
@@ -108,7 +108,7 @@ export function HomeView() {
                 ))}
               </div>
             ) : (
-              <p className="py-12 text-center text-sm text-muted-foreground">
+              <p className="break-words py-12 text-center text-sm text-muted-foreground">
                 No tools match “{query}”. Try a different term.
               </p>
             )}
