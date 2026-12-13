@@ -58,8 +58,8 @@ const libraries = [
     name: 'Python',
     requirements: 'Python 3.9+',
     status: 'Source install',
-    note: 'From the repository root in a virtual environment.',
-    install: 'python3 -m pip install ./packages/python',
+    note: 'Run in a Python virtual environment with Git installed.',
+    install: 'python3 -m pip install "open-utility-tools @ git+https://github.com/saikiranreddyuppula/open-utility-tools.git@30e669857e1fe2f1e247fe39410161ecf2814eb1#subdirectory=packages/python"',
     example: `import open_utility_tools as utility
 
 print(utility.to_roman(42))  # XLII
@@ -69,8 +69,8 @@ print(utility.run("leap-year-checker", {"year": 2000})["value"])  # True`,
     name: 'Rust',
     requirements: 'Stable Rust and Cargo',
     status: 'Source install',
-    note: 'From your Rust application, substitute the absolute path to your checkout.',
-    install: 'cargo add --path /absolute/path/to/open-utility-tools/packages/rust',
+    note: 'Run from your Cargo project directory.',
+    install: 'cargo add --git https://github.com/saikiranreddyuppula/open-utility-tools.git --rev 30e669857e1fe2f1e247fe39410161ecf2814eb1 open-utility-tools',
     example: `use open_utility_tools::{json, run, to_roman};
 
 fn main() -> open_utility_tools::Result<()> {
@@ -557,7 +557,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
         {language}
         <CopyButton size="icon-sm" label={`Copy ${language} example`} value={code} />
       </div>
-      <pre tabIndex={0} className="overflow-x-auto p-4 text-xs leading-6">
+      <pre tabIndex={0} className="overflow-x-auto whitespace-pre-wrap break-words p-4 text-xs leading-6">
         <code>{code}</code>
       </pre>
     </div>
