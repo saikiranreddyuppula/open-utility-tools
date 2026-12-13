@@ -1,11 +1,16 @@
 import catalog from '../public/catalog.json';
-import { CONTENT_SIGNAL, SITE_NAME, SITE_URL } from '../lib/seo/site';
+import { AGENT_SEARCH, CONTENT_SIGNAL, SITE_NAME, SITE_URL } from '../lib/seo/site';
 import { lookup } from '../lib/tool-discovery';
 import { agentCard, mcpCard } from './agents';
 
 const markdown = 'text/markdown; charset=utf-8';
 const json = 'application/json';
 const linkset = 'application/linkset+json';
+const frontMatter = [
+  '---', 'agent:',
+  ...Object.entries(AGENT_SEARCH).map(([key, value]) => `  ${key}: ${JSON.stringify(value)}`),
+  '---', '',
+].join('\n');
 const links = {
   'api-catalog': { href: SITE_URL + '/.well-known/api-catalog', type: linkset },
   'service-desc': { href: SITE_URL + '/openapi.json', type: json },
@@ -139,29 +144,30 @@ export async function serveContent(request, env, url) {
   }
 
   let response;
-  let type = docType;
   if (doc) {
     response = inline(request, JSON.stringify(doc[1]), doc[0]);
   } else if (isPage && wantsMarkdown(request.headers.get('Accept'))) {
     const asset = pages.get(path);
     if (asset) {
-      response = await env.ASSETS.fetch(new Request(new URL(asset, url), request));
-      type = markdown;
+      // These are bounded, generated Markdown files. Read only this fixed set
+      // so the negotiated page can have its own body, length and validators.
+      const source = await env.ASSETS.fetch(new Request(new URL(asset, url)));
+      if (source.ok) response = inline(request, frontMatter + await source.text(), markdown);
     } else {
       const tool = catalog.tools.find(t => path === `/tools/${t.slug}/`);
       const body = tool ? toolMarkdown(tool) : personalPages.get(path);
-      if (body) response = inline(request, body, markdown);
+      if (body) response = inline(request, frontMatter + body, markdown);
     }
   }
   response ??= await env.ASSETS.fetch(request);
   if (!response.ok && response.status !== 304) return response;
   const headers = new Headers(response.headers);
-  if (type) headers.set('Content-Type', type);
+  if (docType) headers.set('Content-Type', docType);
   if (doc || docType) {
     headers.set('Access-Control-Allow-Origin', '*');
     headers.set('Cache-Control', 'public, max-age=300');
   }
-  if (type === markdown && headers.has('Content-Length')) {
+  if (docType === markdown && headers.has('Content-Length')) {
     headers.set('x-markdown-tokens', String(Math.ceil(Number(headers.get('Content-Length')) / 4)));
   }
   if (isPage) headers.append('Vary', 'Accept');

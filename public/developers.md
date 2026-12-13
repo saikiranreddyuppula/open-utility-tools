@@ -12,7 +12,9 @@ Use the [API catalog](https://www.openutilitytools.com/.well-known/api-catalog) 
 
 [Skill index](https://www.openutilitytools.com/.well-known/agent-skills/index.json) lists Markdown instructions and SHA-256 digests. Verify the raw bytes before using a skill.
 
-For [MCP](https://www.openutilitytools.com/.well-known/mcp/server-card.json), use Streamable HTTP at `https://www.openutilitytools.com/mcp` with protocol version `2025-11-25`. Send JSON-RPC requests using POST with `Content-Type: application/json` and `Accept: application/json, text/event-stream`. After initialization, call `tools/list` or `resources/list`. Read the catalog with `resources/read` or search it with the following call.
+For [MCP](https://www.openutilitytools.com/.well-known/mcp/server-card.json), use Streamable HTTP at `https://www.openutilitytools.com/mcp`. Clients using `2026-07-28` can call `server/discover` and send [per-request metadata and headers](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).
+
+For `2025-11-25`, send JSON-RPC requests using POST with `Content-Type: application/json` and `Accept: application/json, text/event-stream`. After initialization, call `tools/list` or `resources/list`. Read the catalog with `resources/read` or search it with the following call.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_tools","arguments":{"query":"merge pdf"}}}
@@ -26,7 +28,7 @@ For [A2A](https://www.openutilitytools.com/.well-known/agent-card.json), POST a 
 
 Both endpoints accept up to 8 KiB per request. Queries and slugs are limited to 128 characters. Search returns up to ten matching utilities. No utility runs on these endpoints.
 
-In browsers with WebMCP, call `search_tools` with a query, `get_tool` with a slug or `open_tool` with a slug to navigate. Browser search uses the local index.
+In browsers with WebMCP, call `local_search_tools` with a query, `local_get_tool` with a slug or `open_tool` with a slug to navigate. These use the local index. The separate MCP tools `search_tools` and `get_tool` send public keywords and slugs to the server.
 
 ## Run tools locally
 

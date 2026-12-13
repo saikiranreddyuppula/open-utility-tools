@@ -72,7 +72,9 @@
         "operationId": "callMcp",
         "summary": "Use stateless MCP over Streamable HTTP",
         "parameters": [
-          {"name":"MCP-Protocol-Version","in":"header","schema":{"type":"string","const":"2025-11-25"}}
+          {"name":"MCP-Protocol-Version","in":"header","schema":{"type":"string","enum":["2026-07-28","2025-11-25"]}},
+          {"name":"Mcp-Method","in":"header","description":"Match the JSON-RPC method for protocol 2026-07-28.","schema":{"type":"string"}},
+          {"name":"Mcp-Name","in":"header","description":"Tool name or resource URI for protocol 2026-07-28.","schema":{"type":"string"}}
         ],
         "requestBody": {
           "required": true,
@@ -88,6 +90,7 @@
                     "type": "string",
                     "enum": [
                       "initialize",
+                      "server/discover",
                       "notifications/initialized",
                       "ping",
                       "tools/list",

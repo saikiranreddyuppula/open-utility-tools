@@ -68,7 +68,10 @@ test('Markdown is opt-in, varies alongside HTML and respects quality and HEAD', 
     expect(res.headers.get('content-type')).toContain('text/markdown');
     expect(res.headers.get('vary')).toContain('Accept');
     expect(res.headers.get('content-signal')).toBe(CONTENT_SIGNAL);
-    expect(await res.text()).toMatch(/^# /);
+    const body = await res.text();
+    expect(body).toStartWith('---\nagent:\n');
+    expect(body).toContain('endpoint: "' + SITE_URL + '/.well-known/search?q={query}"');
+    expect(body).toContain('\n---\n# ');
     const head = await get(path, 'text/markdown', 'HEAD');
     expect(await head.text()).toBe('');
     expect(head.headers.get('content-type')).toContain('text/markdown');
@@ -81,7 +84,7 @@ test('Markdown is opt-in, varies alongside HTML and respects quality and HEAD', 
 test('all advertised tool pages have their own Markdown', async () => {
   for (const tool of catalog.tools) {
     const res = await get(new URL(tool.url).pathname, 'text/markdown');
-    expect((await res.text()).startsWith('# ' + tool.name + '\n')).toBe(true);
+    expect(await res.text()).toContain('\n# ' + tool.name + '\n');
   }
 });
 
@@ -130,4 +133,25 @@ test('A2A and keyword search expose the same public results', async () => {
   const search = await get('/.well-known/search?q=merge%20pdf');
   expect(await search.text()).toContain(SITE_URL + '/tools/merge-pdf/');
   expect((await get('/.well-known/search?q=')).status).toBe(400);
+});
+
+test('stateless MCP supports the WebMCP bridge and checks mirrored headers', async () => {
+  const version = '2026-07-28';
+  const _meta = {
+    'io.modelcontextprotocol/protocolVersion': version,
+    'io.modelcontextprotocol/clientInfo': { name: 'test', version: '1' },
+    'io.modelcontextprotocol/clientCapabilities': {},
+  };
+  const send = async (method: string, params = {}, headers = {}) => post('/mcp',
+    { id: 1, jsonrpc: '2.0', method, params: { _meta, ...params } },
+    { 'MCP-Protocol-Version': version, 'Mcp-Method': method, ...headers });
+  const info = await (await send('server/discover')).json();
+  expect(info.result.supportedVersions).toContain(version);
+  const list = await (await send('tools/list')).json();
+  expect(list.result.resultType).toBe('complete');
+  expect(list.result.tools).toHaveLength(2);
+  const params = { name: 'search_tools', arguments: { query: 'merge pdf' } };
+  const response = await send('tools/call', params, { 'Mcp-Name': 'search_tools' });
+  expect((await response.json()).result.content[0].text).toContain('merge-pdf');
+  expect((await send('tools/call', params, { 'Mcp-Name': 'get_tool' })).status).toBe(400);
 });

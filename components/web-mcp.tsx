@@ -34,6 +34,10 @@ export function WebMcp() {
       const register = async () => {
         await context.registerTool({
           ...tool,
+          // Cloudflare can also register the server's MCP tools on this page.
+          // Distinguish these on-device actions from their remote counterparts.
+          name: tool.name === 'open_tool' ? tool.name : 'local_' + tool.name,
+          description: tool.description + ' Uses the local browser index.',
           async execute(input) {
             controller.signal.throwIfAborted();
             const navigate = tool.name === 'open_tool';

@@ -7,7 +7,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { ServiceWorkerRegister } from '@/components/service-worker-register';
 import { WebMcp } from '@/components/web-mcp';
 import { TOTAL_TOOL_COUNT } from '@/lib/registry';
-import { SITE_URL, SITE_NAME, SITE_TAGLINE, HOME_OG_IMAGE, OG_WIDTH, OG_HEIGHT, X_HANDLE } from '@/lib/seo/site';
+import { AGENT_SEARCH, SITE_URL, SITE_NAME, SITE_TAGLINE, HOME_OG_IMAGE, OG_WIDTH, OG_HEIGHT, X_HANDLE } from '@/lib/seo/site';
 import './globals.css';
 
 const HOME_DESCRIPTION = `Open Utility Tools offers ${TOTAL_TOOL_COUNT} free browser utilities. Merge PDFs, resize images, format JSON and convert text locally, without uploading files or signing up.`;
@@ -20,12 +20,7 @@ export const metadata: Metadata = {
   },
   description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,
-  other: {
-    'agent:instructions': 'Find utilities by public keywords. Keep files and private inputs on your device.',
-    'agent:endpoint': `${SITE_URL}/.well-known/search?q={query}`,
-    'agent:method': 'GET',
-    'agent:documentation': `${SITE_URL}/developers.md`,
-  },
+  other: Object.fromEntries(Object.entries(AGENT_SEARCH).map(([key, value]) => ['agent:' + key, value])),
   manifest: '/manifest.webmanifest',
   alternates: {
     canonical: '/',

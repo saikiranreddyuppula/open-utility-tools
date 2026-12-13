@@ -4,6 +4,8 @@ import { catalogTools, lookup } from '../lib/tool-discovery';
 
 const version = '1.0.0';
 const protocolVersion = '2025-11-25';
+const statelessVersion = '2026-07-28';
+const supportedVersions = [statelessVersion, protocolVersion];
 const serverInfo = { name: 'com.openutilitytools/catalog', title: SITE_NAME, version };
 const capabilities = { tools: { listChanged: false }, resources: { listChanged: false } };
 const endpoint = SITE_URL + '/mcp';
@@ -12,7 +14,7 @@ const description = 'Search public utility names, descriptions and links. Send o
 export const mcpCard = {
   $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
   ...serverInfo,
-  remotes: [{ type: 'streamable-http', url: endpoint, supportedProtocolVersions: [protocolVersion] }],
+  remotes: [{ type: 'streamable-http', url: endpoint, supportedProtocolVersions: supportedVersions }],
   serverInfo, description, protocolVersion, capabilities, endpoint,
   transport: { type: 'streamable-http', endpoint },
 };
@@ -33,32 +35,53 @@ const result = (id, value) => Response.json({ jsonrpc: '2.0', id, result: value 
 const error = (id, code, message, status = 200) =>
   Response.json({ jsonrpc: '2.0', id, error: { code, message } }, { status });
 
-function mcp({ id, method, params }) {
+function mcp({ id, method, params }, headers) {
+  const version = headers.get('MCP-Protocol-Version');
+  const declared = params?._meta?.['io.modelcontextprotocol/protocolVersion'];
+  if (version && !supportedVersions.includes(version)) {
+    return Response.json({ jsonrpc: '2.0', id, error: {
+      code: -32022, message: 'Unsupported protocol version', data: { requested: version, supported: supportedVersions },
+    } }, { status: 400 });
+  }
+  // Modern clients send a self-contained request. Older clients initialize first.
+  const modern = version === statelessVersion;
+  if (modern || declared) {
+    const name = method === 'tools/call' ? params?.name : method === 'resources/read' ? params?.uri : null;
+    if (version !== declared || headers.get('Mcp-Method') !== method || headers.get('Mcp-Name') !== name) {
+      return error(id, -32020, 'MCP headers must match the request body', 400);
+    }
+    if (!params._meta['io.modelcontextprotocol/clientInfo'] || !params._meta['io.modelcontextprotocol/clientCapabilities']) {
+      return error(id, -32602, 'Missing MCP client metadata', 400);
+    }
+  }
+  const complete = value => result(id, modern ? { resultType: 'complete', ...value } : value);
   switch (method) {
+    case 'server/discover':
+      return complete({ supportedVersions, capabilities, _meta: { 'io.modelcontextprotocol/serverInfo': serverInfo } });
     case 'initialize':
       return result(id, { protocolVersion, serverInfo, capabilities, instructions: description });
     case 'ping':
-      return result(id, {});
+      return complete({});
     case 'tools/list':
-      return result(id, { tools: catalogTools });
+      return complete({ tools: catalogTools });
     case 'tools/call': {
       if (!catalogTools.some(t => t.name === params?.name)) return error(id, -32602, 'Unknown tool');
       try {
         const matches = lookup(catalog.tools, params.name, params.arguments);
-        return result(id, { content: [{ type: 'text', text: JSON.stringify(matches) }] });
+        return complete({ content: [{ type: 'text', text: JSON.stringify(matches) }] });
       } catch (e) {
         return error(id, -32602, e.message);
       }
     }
     case 'resources/list':
-      return result(id, { resources: [resource] });
+      return complete({ resources: [resource] });
     case 'resources/templates/list':
-      return result(id, { resourceTemplates: [] });
+      return complete({ resourceTemplates: [] });
     case 'resources/read':
       if (params?.uri !== resource.uri) return error(id, -32002, 'Resource not found');
-      return result(id, { contents: [{ uri: resource.uri, mimeType: resource.mimeType, text: JSON.stringify(catalog) }] });
+      return complete({ contents: [{ uri: resource.uri, mimeType: resource.mimeType, text: JSON.stringify(catalog) }] });
     default:
-      return error(id, -32601, 'Method not found');
+      return error(id, -32601, 'Method not found', modern ? 404 : 200);
   }
 }
 
@@ -93,9 +116,9 @@ export async function handleAgent(request, url) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
   const type = request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
   if (type !== 'application/json') return new Response(null, { status: 415 });
-  const version = request.headers.get(isMcp ? 'MCP-Protocol-Version' : 'A2A-Version');
-  if (version && version !== (isMcp ? protocolVersion : '1.0')) {
-    return error(null, isMcp ? -32600 : -32009, 'Unsupported protocol version', 400);
+  const version = request.headers.get('A2A-Version');
+  if (!isMcp && version && version !== '1.0') {
+    return error(null, -32009, 'Unsupported protocol version', 400);
   }
 
   // Check streamed bytes too, including requests with no Content-Length.
@@ -129,5 +152,5 @@ export async function handleAgent(request, url) {
   if (typeof rpc.id !== 'string' && !Number.isSafeInteger(rpc.id)) {
     return error(null, -32600, 'Invalid request ID', 400);
   }
-  return isMcp ? mcp(rpc) : a2a(rpc);
+  return isMcp ? mcp(rpc, request.headers) : a2a(rpc);
 }

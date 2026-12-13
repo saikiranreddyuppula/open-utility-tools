@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Find a browser utility for a task and return its canonical link and local processing options.",
       "url": "https://www.openutilitytools.com/.well-known/agent-skills/find-utility/SKILL.md",
-      "digest": "sha256:f75715b304607ccb1c44b86e2474b9c5aaab6bf47f138bafd4662b2b14318c56"
+      "digest": "sha256:d0dee68762d988e087e4d9cd54eb8afefbd7b5d1aca30b5377c1f67433b58d10"
     },
     {
       "name": "run-local-utility",

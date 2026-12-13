@@ -8,6 +8,12 @@
  */
 export const SITE_URL = 'https://www.openutilitytools.com';
 export const CONTENT_SIGNAL = 'ai-train=no, search=yes, ai-input=yes';
+export const AGENT_SEARCH = {
+  instructions: 'Find utilities by public keywords. Keep files and private inputs on your device.',
+  endpoint: `${SITE_URL}/.well-known/search?q={query}`,
+  method: 'GET',
+  documentation: `${SITE_URL}/developers.md`,
+};
 export const SITE_NAME = 'Open Utility Tools';
 export const SITE_TAGLINE = 'Open Utility Tools | Free PDF, Image, Text and Developer Tools';
 
