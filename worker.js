@@ -26,6 +26,9 @@ export default {
       if (/^\/(?:(?:tools|categories)\/[a-z0-9-]+|developers|favorites|recent|offline)$/.test(url.pathname)) {
         url.pathname += '/';
       }
+      if (url.pathname === '/tools/web-markdown-table-generator/') {
+        url.pathname = '/tools/generate-markdown-table/';
+      }
       if (original !== url.href) return Response.redirect(url.href, 301);
     }
 

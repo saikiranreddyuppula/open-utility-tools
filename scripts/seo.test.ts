@@ -45,3 +45,10 @@ test('all follow-up tasks are distinct and routable', () => {
     expect(getRelatedTools(slug).map(t => t.slug)).toEqual(targets);
   }
 });
+
+test('retired Markdown generator has an equivalent, not a catch-all fallback', async () => {
+  expect(getToolMeta('generate-markdown-table')?.name).toBe('Markdown Table Generator');
+  const response = await serve('http://openutilitytools.com/tools/web-markdown-table-generator?example=1');
+  expect(response.headers.get('location')).toBe(origin + '/tools/generate-markdown-table/?example=1');
+  expect((await serve(origin + '/tools/fullwidth-text/')).headers.has('location')).toBe(false);
+});
