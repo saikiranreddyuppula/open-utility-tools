@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { parseColor as parseHex } from '@/lib/color/convert';
 import { Panel, PanelHeader, OptionsBar, Field, StatBar } from '@/components/tools/panel';
 import { CopyButton } from '@/components/tools/copy-button';
 import { ErrorBanner } from '@/components/tools/error-banner';
@@ -10,28 +12,30 @@ import { Slider } from '@/components/ui/slider';
 interface RGB { r: number; g: number; b: number }
 interface HSL { h: number; s: number; l: number }
 
-function parseColor(input: string): RGB | null {
+function parseOpaqueColor(input: string): RGB | null {
   const s = input.trim().toLowerCase();
-  if (!s) return null;
-  const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/.exec(s);
-  if (hex) {
-    const h = hex[1] ?? '';
-    if (h.length === 3) {
-      const r0 = h[0] ?? '0';
-      const g0 = h[1] ?? '0';
-      const b0 = h[2] ?? '0';
-      return { r: parseInt(r0 + r0, 16), g: parseInt(g0 + g0, 16), b: parseInt(b0 + b0, 16) };
-    }
-    return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+  if (/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/.test(s)) return parseHex(s);
+
+  const body = /^rgba?\(([^()]+)\)$/.exec(s)?.[1]?.trim();
+  if (!body) return null;
+
+  // Keep empty comma fields; space-separated RGB requires a slash before alpha.
+  let channels: string[];
+  let alpha: string | undefined;
+  if (body.includes(',')) {
+    channels = body.split(',').map((part) => part.trim());
+    if (channels.length === 4) alpha = channels.pop();
+  } else {
+    const parts = body.split('/');
+    if (parts.length > 2) return null;
+    channels = parts[0]!.trim().split(/\s+/);
+    alpha = parts[1]?.trim();
   }
-  const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(s);
-  if (rgb) {
-    const r = Number(rgb[1]); const g = Number(rgb[2]); const b = Number(rgb[3]);
-    if ([r, g, b].every((v) => Number.isFinite(v))) {
-      return { r: Math.max(0, Math.min(255, Math.round(r))), g: Math.max(0, Math.min(255, Math.round(g))), b: Math.max(0, Math.min(255, Math.round(b))) };
-    }
-  }
-  return null;
+  if (alpha !== undefined && !/^\+?0*(?:1(?:\.0+)?|100(?:\.0+)?%)$/.test(alpha)) return null;
+  if (channels.length !== 3 || !channels.every((v) => /^(?:\d*\.)?\d+$/.test(v))) return null;
+  const values = channels.map(Number);
+  if (values.some((v) => v > 255)) return null;
+  return { r: Math.round(values[0]!), g: Math.round(values[1]!), b: Math.round(values[2]!) };
 }
 
 function rgbToHsl({ r, g, b }: RGB): HSL {
@@ -104,16 +108,16 @@ function Result({ title, rgb, hsl }: { title: string; rgb: RGB; hsl?: HSL }) {
       <span className="text-2xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</span>
       <div className="flex items-center justify-between rounded-md border bg-muted/30 px-2 py-1">
         <span className="text-2xs text-muted-foreground">HEX</span>
-        <span className="flex items-center gap-1 font-mono text-xs"><span>{toHex(rgb)}</span><CopyButton value={toHex(rgb)} size="icon-sm" /></span>
+        <span className="flex items-center gap-1 font-mono text-xs"><span>{toHex(rgb)}</span><CopyButton label={`Copy ${title} HEX`} value={toHex(rgb)} size="icon-sm" /></span>
       </div>
       <div className="flex items-center justify-between rounded-md border bg-muted/30 px-2 py-1">
         <span className="text-2xs text-muted-foreground">RGB</span>
-        <span className="flex items-center gap-1 font-mono text-xs"><span>{rgbStr(rgb)}</span><CopyButton value={rgbStr(rgb)} size="icon-sm" /></span>
+        <span className="flex items-center gap-1 font-mono text-xs"><span>{rgbStr(rgb)}</span><CopyButton label={`Copy ${title} RGB`} value={rgbStr(rgb)} size="icon-sm" /></span>
       </div>
       {hsl && (
         <div className="flex items-center justify-between rounded-md border bg-muted/30 px-2 py-1">
           <span className="text-2xs text-muted-foreground">HSL</span>
-          <span className="flex items-center gap-1 font-mono text-xs"><span>{hslStr(hsl)}</span><CopyButton value={hslStr(hsl)} size="icon-sm" /></span>
+          <span className="flex items-center gap-1 font-mono text-xs"><span>{hslStr(hsl)}</span><CopyButton label={`Copy ${title} HSL`} value={hslStr(hsl)} size="icon-sm" /></span>
         </div>
       )}
     </div>
@@ -125,8 +129,8 @@ export default function HueRotateCalculatorTool() {
   const [angle, setAngle] = useState(60);
 
   const result = useMemo(() => {
-    const rgb = parseColor(color);
-    if (!rgb) return { error: 'Enter a valid HEX (#3b82f6) or RGB color.' };
+    const rgb = parseOpaqueColor(color);
+    if (!rgb) return { error: 'Enter an opaque HEX or RGB color, such as #3b82f6 or rgb(10, 20, 30).' };
     const hsl = rgbToHsl(rgb);
     const rotHsl: HSL = { h: (((hsl.h + angle) % 360) + 360) % 360, s: hsl.s, l: hsl.l };
     const hslRotated = hslToRgb(rotHsl);
@@ -147,8 +151,8 @@ export default function HueRotateCalculatorTool() {
         <OptionsBar>
           <Field htmlFor="hue-color" label="Color (HEX or RGB)" className="min-w-[220px]">
             <div className="flex items-center gap-2">
-              <input type="color" value={color.startsWith('#') && color.length === 7 ? color : '#3b82f6'} onChange={(e) => setColor(e.target.value)} className="h-9 w-12 cursor-pointer rounded-md border p-1" aria-label="Color picker" />
-              <Input id="hue-color" aria-invalid={'error' in result} aria-describedby={'error' in result ? 'hue-error' : undefined} value={color} onChange={(e) => setColor(e.target.value)} className="font-mono" placeholder="#3b82f6" />
+              <input type="color" value={'error' in result ? '#3b82f6' : toHex(result.base)} onChange={(e) => setColor(e.target.value)} className="h-9 w-12 cursor-pointer rounded-md border p-1" aria-label="Color picker" />
+              <Input id="hue-color" aria-invalid={'error' in result} aria-describedby={'error' in result ? 'hue-error hue-help' : undefined} value={color} onChange={(e) => setColor(e.target.value)} className="font-mono" placeholder="#3b82f6" />
             </div>
           </Field>
           <Field htmlFor="hue-angle" label={`Rotation: ${angle > 0 ? '+' : ''}${angle}°`} className="min-w-[240px] flex-1">
@@ -161,11 +165,20 @@ export default function HueRotateCalculatorTool() {
       </Panel>
 
       {'error' in result ? (
-        <ErrorBanner id="hue-error" error={result.error} />
+        <div className="space-y-2">
+          <ErrorBanner id="hue-error" className="text-foreground" error={result.error} />
+          <p id="hue-help" className="text-sm text-muted-foreground">
+            Use three channels from 0 to 255. Omit alpha or set it to 1 or 100%.
+            For transparency, use{' '}
+            <Link className="underline" href="/tools/alpha-blend-over-background/">
+              Alpha Blend Over Background
+            </Link>.
+          </p>
+        </div>
       ) : (
         <Panel>
           <PanelHeader title="Base · HSL rotation · CSS hue-rotate()">
-            <CopyButton value={() => result.cssString} />
+            <CopyButton label="Copy CSS filter function" value={result.cssString} size="icon-sm" />
           </PanelHeader>
           <div className="grid grid-cols-1 gap-4 p-3 sm:grid-cols-3">
             <Result title="Base" rgb={result.base} hsl={result.baseHsl} />
@@ -175,7 +188,7 @@ export default function HueRotateCalculatorTool() {
           <div className="px-3 pb-3">
             <div className="flex items-center justify-between rounded-md border bg-muted/30 px-3 py-2">
               <span className="text-sm text-muted-foreground">CSS filter</span>
-              <span className="flex items-center gap-2 font-mono text-sm"><span>filter: {result.cssString};</span><CopyButton value={`filter: ${result.cssString};`} size="icon-sm" /></span>
+              <span className="flex items-center gap-2 font-mono text-sm"><span>filter: {result.cssString};</span><CopyButton label="Copy CSS filter declaration" value={`filter: ${result.cssString};`} size="icon-sm" /></span>
             </div>
           </div>
           <StatBar items={['HSL rotates true hue; CSS uses a luminance-preserving matrix — results differ']} />
