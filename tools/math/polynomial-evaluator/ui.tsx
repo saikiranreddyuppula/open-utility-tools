@@ -8,7 +8,6 @@ import { ErrorBanner } from '@/components/tools/error-banner';
 import { Input } from '@/components/ui/input';
 
 function fmt(n: number): string {
-  if (!Number.isFinite(n)) return '—';
   return n.toLocaleString(undefined, { maximumFractionDigits: 8 });
 }
 
@@ -78,22 +77,31 @@ export default function PolynomialEvaluator() {
       return { field: 'x', error: 'Enter a valid value for x.' };
     }
 
+    const firstNonzero = coeffs.findIndex((c) => c !== 0);
     const deriv = derivative(coeffs);
     const px = horner(coeffs, x);
     const dpx = horner(deriv, x);
+    if (!deriv.every(Number.isFinite) || !Number.isFinite(px) || !Number.isFinite(dpx)) {
+      return {
+        field: 'range',
+        error: 'The polynomial or its derivative exceeds the numeric range. Try smaller coefficients or a smaller absolute value of x.',
+      };
+    }
 
     return {
       polyStr: polyToString(coeffs),
       derivStr: polyToString(deriv),
-      degree: coeffs.length - 1,
+      degree: firstNonzero === -1 ? 'undefined (zero polynomial)' : coeffs.length - 1 - firstNonzero,
       px,
       dpx,
-      x,
+      // Keep the evaluated operand round-trippable, independent of result rounding.
+      xLabel: String(x),
     };
   }, [coeffStr, xStr]);
 
-  const badX = 'field' in result;
-  const badCoeffs = 'error' in result && !badX;
+  const badX = result.field === 'x';
+  const outOfRange = result.field === 'range';
+  const badCoeffs = 'error' in result && !badX && !outOfRange;
   const controls = (
     <Panel>
       <OptionsBar>
@@ -105,7 +113,7 @@ export default function PolynomialEvaluator() {
           <Input
             id="coeffs"
             aria-invalid={badCoeffs}
-            aria-describedby={badCoeffs ? 'poly-error' : undefined}
+            aria-describedby={badCoeffs || outOfRange ? 'poly-error' : undefined}
             value={coeffStr}
             onChange={(e) => setCoeffStr(e.target.value)}
             className="w-full max-w-72 font-mono"
@@ -116,7 +124,7 @@ export default function PolynomialEvaluator() {
           <Input
             id="poly-x"
             aria-invalid={badX}
-            aria-describedby={badX ? 'poly-error' : undefined}
+            aria-describedby={badX || outOfRange ? 'poly-error' : undefined}
             value={xStr}
             onChange={(e) => setXStr(e.target.value)}
             inputMode="decimal"
@@ -130,34 +138,34 @@ export default function PolynomialEvaluator() {
     return (
       <div className="space-y-4">
         {controls}
-        <ErrorBanner id="poly-error" error={result.error} />
+        <ErrorBanner id="poly-error" className="text-foreground" error={result.error} />
       </div>
     );
   }
 
   const rows: { label: string; value: string }[] = [
     { label: 'P(x)', value: result.polyStr },
-    { label: `P(${fmt(result.x)})`, value: fmt(result.px) },
+    { label: `P(${result.xLabel})`, value: fmt(result.px) },
     { label: "P'(x) derivative", value: result.derivStr },
-    { label: `P'(${fmt(result.x)})`, value: fmt(result.dpx) },
+    { label: `P'(${result.xLabel})`, value: fmt(result.dpx) },
   ];
 
   const copy = [
     `P(x) = ${result.polyStr}`,
-    `P(${fmt(result.x)}) = ${fmt(result.px)}`,
+    `P(${result.xLabel}) = ${fmt(result.px)}`,
     `P'(x) = ${result.derivStr}`,
-    `P'(${fmt(result.x)}) = ${fmt(result.dpx)}`,
+    `P'(${result.xLabel}) = ${fmt(result.dpx)}`,
   ].join('\n');
 
   return (
     <div className="space-y-4">
       {controls}
       <span role="status" className="sr-only">
-        Value {fmt(result.px)}, derivative {fmt(result.dpx)}
+        At x = {result.xLabel}, value {fmt(result.px)}, derivative {fmt(result.dpx)}
       </span>
       <Panel>
         <PanelHeader title="Evaluation & derivative">
-          <CopyButton value={() => copy} />
+          <CopyButton label="Copy evaluation and derivative" value={copy} size="icon-sm" />
         </PanelHeader>
         <div className="grid grid-cols-1 gap-3 p-3">
           {rows.map((row) => (
@@ -165,7 +173,7 @@ export default function PolynomialEvaluator() {
               key={row.label}
               className="flex items-start justify-between gap-3 rounded-md border bg-muted/30 px-3 py-2"
             >
-              <span className="shrink-0 text-sm text-muted-foreground">{row.label}</span>
+              <span className="min-w-0 break-all text-sm text-muted-foreground">{row.label}</span>
               <span className="flex min-w-0 items-start gap-2 font-mono text-sm">
                 <span className="break-all text-right">{row.value}</span>
                 <CopyButton label={`Copy ${row.label}`} value={row.value} size="icon-sm" />
@@ -173,7 +181,7 @@ export default function PolynomialEvaluator() {
             </div>
           ))}
         </div>
-        <StatBar items={[`Degree: ${result.degree}`, `x = ${fmt(result.x)}`, "Horner's method"]} />
+        <StatBar className="h-auto min-h-7 py-1" items={[`Degree: ${result.degree}`, `x = ${result.xLabel}`, "Horner's method"]} />
       </Panel>
     </div>
   );
