@@ -36,6 +36,24 @@ test('robots preserves excluded pages and sets public use preferences', async ()
   expect(body).toContain('Sitemap: ' + SITE_URL + '/sitemap.xml');
 });
 
+test('both origins describe anonymous access without requiring credentials', async () => {
+  for (const origin of [apex, SITE_URL]) {
+    const response = await get('/auth.md', 'text/markdown', 'GET', origin);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toStartWith('text/markdown');
+    expect(response.headers.get('access-control-allow-origin')).toBe('*');
+    const body = await response.text();
+    expect(body).toMatch(/^# .*auth\.md/);
+    expect(body).toContain('No sign-in or account is required');
+    const api = await (await get('/openapi.json', 'application/json', 'GET', origin)).json();
+    expect(api.security).toEqual([]);
+    for (const path of Object.keys(api.paths)) expect(body).toContain(path);
+    const head = await get('/auth.md', '*/*', 'HEAD', origin);
+    expect(head.status).toBe(200);
+    expect(await head.text()).toBe('');
+  }
+});
+
 test('homepage links and RFC 9727 relations resolve on both origins', async () => {
   for (const host of [SITE_URL, apex]) {
     const links = (await get('/', '*/*', 'GET', host)).headers.get('link');

@@ -56,7 +56,7 @@ const documents = new Map([
 function agentDocType(path) {
   if (path === '/robots.txt') return 'text/plain; charset=utf-8';
   if (['/catalog.json', '/openapi.json', '/.well-known/agent-skills/index.json'].includes(path)) return json;
-  if (['/llms.txt', '/llms-full.txt', '/developers.md'].includes(path) ||
+  if (['/llms.txt', '/llms-full.txt', '/developers.md', '/auth.md'].includes(path) ||
       /^\/llms\/[a-z-]+\.md$/.test(path) ||
       /^\/\.well-known\/agent-skills\/[a-z0-9-]+\/SKILL\.md$/.test(path)) return markdown;
 }

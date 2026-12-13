@@ -1,6 +1,6 @@
 # Open Utility Tools developer guide
 
-Use the [API catalog](https://www.openutilitytools.com/.well-known/api-catalog) and [OpenAPI description](https://www.openutilitytools.com/openapi.json) to discover the public interfaces. No registration, credentials or authorization headers are required. Keep files and utility inputs on your device.
+Use the [API catalog](https://www.openutilitytools.com/.well-known/api-catalog) and [OpenAPI description](https://www.openutilitytools.com/openapi.json) to discover the public interfaces. [Anonymous access](https://www.openutilitytools.com/auth.md) requires no registration or credentials. Keep files and utility inputs on your device.
 
 ## Find a tool
 
