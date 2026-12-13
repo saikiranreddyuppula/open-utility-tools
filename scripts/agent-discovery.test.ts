@@ -153,6 +153,21 @@ test('A2A and keyword search expose the same public results', async () => {
   expect((await get('/.well-known/search?q=')).status).toBe(400);
 });
 
+test('A2A replies identify related searches without creating a task', async () => {
+  const send = (extra: object = {}) => rpc('/a2a', 'SendMessage', {
+    message: { messageId: crypto.randomUUID(), role: 'ROLE_USER', parts: [{ text: 'json formatter' }], ...extra },
+  });
+  const first = (await send()).result.message;
+  expect(first.contextId).toBeTruthy();
+  expect(first.parts[0].mediaType).toBe('text/plain');
+  const next = (await send({ contextId: first.contextId })).result.message;
+  expect(next.contextId).toBe(first.contextId);
+  expect(next.messageId).not.toBe(first.messageId);
+  expect((await send()).result.message.contextId).not.toBe(first.contextId);
+  expect((await send({ contextId: 42 })).error.code).toBe(-32602);
+  expect((await send({ taskId: 'no-task' })).error.code).toBe(-32001);
+});
+
 test('stateless MCP supports the WebMCP bridge and checks mirrored headers', async () => {
   const version = '2026-07-28';
   const _meta = {

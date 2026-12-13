@@ -20,7 +20,7 @@ For `2025-11-25`, send JSON-RPC requests using POST with `Content-Type: applicat
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_tools","arguments":{"query":"merge pdf"}}}
 ```
 
-For [A2A](https://www.openutilitytools.com/.well-known/agent-card.json), POST a JSON-RPC 2.0 message to `https://www.openutilitytools.com/a2a` using `Content-Type: application/json` and `A2A-Version: 1.0`. Send one text part with search keywords. The response is a single message.
+For [A2A](https://www.openutilitytools.com/.well-known/agent-card.json), POST a JSON-RPC 2.0 message to `https://www.openutilitytools.com/a2a` using `Content-Type: application/json` and `A2A-Version: 1.0`. Send one text part with search keywords. The response is a single message. Reuse its `contextId` to group related searches. Each search runs independently without stored conversation history or tasks.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"example-1","parts":[{"text":"merge pdf"}]}}}
