@@ -1,0 +1,10 @@
+{
+  "name": "utility-bindings-build",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node parity.mjs" },
+  "devDependencies": {
+    "@open-utility-tools/core": "0.3.0",
+    "esbuild": "0.27.7"
+  }
+}
