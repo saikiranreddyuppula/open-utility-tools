@@ -44,8 +44,7 @@ export function ToolShell({
           <ChevronRight className="size-3" />
           <Link
             href={`/categories/${tool.category}/`}
-            className="hover:text-foreground"
-            style={{ color: `var(${cat.accentVar})` }}
+            className="text-foreground hover:underline"
           >
             {cat.name}
           </Link>

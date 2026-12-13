@@ -69,6 +69,7 @@
     "@types/picomatch": "4.0.3",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "axe-core": "4.14.1",
     "eslint": "latest",
     "eslint-config-next": "latest",
     "lucide-static": "^1.17.0",

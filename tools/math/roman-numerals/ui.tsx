@@ -24,6 +24,7 @@ export default function RomanNumeralsTool() {
       setRoman(toRoman(Number(v)));
       setError(null);
     } catch (e) {
+      setRoman('');
       setError(e instanceof Error ? e.message : 'Invalid');
     }
   };
@@ -39,6 +40,7 @@ export default function RomanNumeralsTool() {
       setNum(String(fromRoman(v)));
       setError(null);
     } catch (e) {
+      setNum('');
       setError(e instanceof Error ? e.message : 'Invalid');
     }
   };
@@ -48,10 +50,16 @@ export default function RomanNumeralsTool() {
       <Panel>
         <div className="divide-y">
           <div className="flex items-center gap-3 px-3 py-3">
-            <span className="w-24 shrink-0 text-2xs font-medium uppercase tracking-wide text-muted-foreground">
+            <label
+              htmlFor="integer"
+              className="w-24 shrink-0 text-2xs font-medium uppercase tracking-wide text-muted-foreground"
+            >
               Integer
-            </span>
+            </label>
             <Input
+              id="integer"
+              aria-invalid={!!error && !!num}
+              aria-describedby={error ? 'roman-error' : undefined}
               value={num}
               onChange={(e) => onNum(e.target.value)}
               type="number"
@@ -59,22 +67,41 @@ export default function RomanNumeralsTool() {
               max={3999}
               className="flex-1 font-mono"
             />
-            <CopyButton value={num} size="icon-sm" disabled={!num} />
+            <CopyButton
+              label="Copy integer"
+              value={num}
+              size="icon-sm"
+              disabled={!!error || !num}
+            />
           </div>
           <div className="flex items-center gap-3 px-3 py-3">
-            <span className="w-24 shrink-0 text-2xs font-medium uppercase tracking-wide text-muted-foreground">
+            <label
+              htmlFor="roman"
+              className="w-24 shrink-0 text-2xs font-medium uppercase tracking-wide text-muted-foreground"
+            >
               Roman
-            </span>
+            </label>
             <Input
+              id="roman"
+              aria-invalid={!!error && !!roman}
+              aria-describedby={error ? 'roman-error' : undefined}
               value={roman}
               onChange={(e) => onRoman(e.target.value)}
               className="flex-1 font-mono text-base tracking-widest"
             />
-            <CopyButton value={roman} size="icon-sm" disabled={!roman} />
+            <CopyButton
+              label="Copy Roman numeral"
+              value={roman}
+              size="icon-sm"
+              disabled={!!error || !roman}
+            />
           </div>
         </div>
       </Panel>
-      {error && <ErrorBanner error={error} />}
+      <ErrorBanner id="roman-error" error={error} />
+      <span role="status" className="sr-only">
+        {!error && num && `${num} equals ${roman}`}
+      </span>
     </div>
   );
 }

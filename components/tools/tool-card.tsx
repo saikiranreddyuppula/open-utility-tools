@@ -20,11 +20,10 @@ export function ToolCard({
   const fav = isFavorite(tool.slug);
 
   return (
-    <Link
-      href={`/tools/${tool.slug}/`}
+    <div
       className={cn(
         'group relative flex flex-col gap-1.5 rounded-lg border bg-card p-3 transition-colors',
-        'hover:border-foreground/15 hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none',
+        'hover:border-foreground/15 hover:bg-accent/40 focus-within:ring-2 focus-within:ring-ring',
         className
       )}
       style={{ ['--cat' as string]: `var(${cat.accentVar})` }}
@@ -43,16 +42,13 @@ export function ToolCard({
         >
           <Icon name={tool.icon} className="size-3.5" />
         </span>
-        <span className="truncate text-sm font-medium">{tool.name}</span>
+        <Link href={`/tools/${tool.slug}/`} className="truncate text-sm font-medium after:absolute after:inset-0">{tool.name}</Link>
         <button
           type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            toggle(tool.slug);
-          }}
-          aria-label={fav ? 'Remove favorite' : 'Add favorite'}
+          onClick={() => toggle(tool.slug)}
+          aria-label={`${fav ? 'Remove favorite' : 'Add favorite'} ${tool.name}`}
           className={cn(
-            'ml-auto rounded p-0.5 text-muted-foreground transition-opacity hover:text-foreground',
+            'relative ml-auto rounded p-0.5 text-muted-foreground transition-opacity hover:text-foreground',
             fav ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus:opacity-100'
           )}
         >
@@ -72,6 +68,6 @@ export function ToolCard({
           </>
         )}
       </div>
-    </Link>
+    </div>
   );
 }

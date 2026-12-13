@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useId,
   type ReactNode,
 } from 'react';
 import { ClipboardPaste, Eraser, Upload } from 'lucide-react';
@@ -68,6 +69,7 @@ export function TextToolLayout({
   minRows = 12,
   className,
 }: TextToolLayoutProps) {
+  const errorId = useId();
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -152,6 +154,7 @@ export function TextToolLayout({
               Upload
             </Button>
             <input
+              aria-label="Upload a text file"
               ref={uploadRef}
               type="file"
               accept={accept}
@@ -173,13 +176,15 @@ export function TextToolLayout({
             </Button>
           </PanelHeader>
           <Textarea
+            aria-label={inputLabel}
+            aria-describedby={error ? errorId : undefined}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={inputPlaceholder}
             spellCheck={false}
             style={minHeight}
             className={cn(
-              'resize-y rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent',
+              'resize-y rounded-none border-0 bg-transparent shadow-none focus-visible:ring-inset focus-visible:ring-2 dark:bg-transparent',
               mono && 'font-mono'
             )}
           />
@@ -201,22 +206,24 @@ export function TextToolLayout({
           <div className="relative flex-1">
             {error ? (
               <div className="p-3">
-                <ErrorBanner error={error} />
+                <ErrorBanner id={errorId} error={error} />
               </div>
             ) : (
               <Textarea
+                aria-label={outputLabel}
                 value={output}
                 readOnly
                 placeholder="Result appears here…"
                 spellCheck={false}
                 style={minHeight}
                 className={cn(
-                  'resize-y rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent',
+                  'resize-y rounded-none border-0 bg-transparent shadow-none focus-visible:ring-inset focus-visible:ring-2 dark:bg-transparent',
                   mono && 'font-mono'
                 )}
               />
             )}
           </div>
+          <span role="status" className="sr-only">{output && `${outputLabel} updated, ${output.length} characters`}</span>
           <StatBar
             items={[
               stats(output),

@@ -143,24 +143,23 @@ export default function ThresholdBwTool() {
               e.target.value = '';
             }}
           />
-          <Field label="Mode">
-            <Tabs
+          <Field htmlFor="threshold-mode" label="Mode">
+            <select id="threshold-mode" className="h-9 rounded-md border bg-background px-2 text-sm"
               value={mode}
-              onValueChange={(v) => {
-                const m = v as Mode;
+              onChange={(event) => {
+                const m = event.target.value as Mode;
                 setMode(m);
                 if (src) process(src, m, threshold, invert);
               }}
             >
-              <TabsList>
-                <TabsTrigger value="threshold">Threshold</TabsTrigger>
-                <TabsTrigger value="dither">Floyd–Steinberg</TabsTrigger>
-              </TabsList>
-            </Tabs>
+              <option value="threshold">Threshold</option>
+              <option value="dither">Floyd–Steinberg</option>
+            </select>
           </Field>
           {mode === 'threshold' && (
             <Field label={`Threshold: ${threshold}`} className="min-w-[200px]">
               <Slider
+                aria-label="Threshold"
                 value={[threshold]}
                 min={0}
                 max={255}
@@ -204,9 +203,7 @@ export default function ThresholdBwTool() {
           <div className="flex flex-col items-center gap-3 p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={outUrl} alt="black and white result" className="max-h-[460px] rounded border" />
-            <a href={outUrl} download="bw-threshold.png">
-              <Button size="sm">Download PNG</Button>
-            </a>
+            <Button asChild size="sm"><a href={outUrl} download="bw-threshold.png">Download PNG</a></Button>
           </div>
         </Panel>
       )}

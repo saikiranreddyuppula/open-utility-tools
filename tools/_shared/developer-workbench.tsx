@@ -70,10 +70,14 @@ function DeveloperToolWorkbench({ definition }: { definition: DeveloperToolDefin
 
   return (
     <div className="flex flex-col gap-3">
+      {definition.slug === 'asyncapi-validator-preview' && (
+        <p className="text-sm text-muted-foreground">Structure preview for AsyncAPI 2 and 3 in JSON or simple YAML. References stay local and unresolved. Full schema validation is outside this preview.</p>
+      )}
       <OptionsBar>
         {definition.fields.map((field) => (
           <WorkbenchField
             key={field.id}
+            invalid={!!error && definition.fields.length === 1}
             field={field}
             value={values[field.id] ?? field.defaultValue}
             onChange={(next) => update(field.id, next)}
@@ -98,7 +102,7 @@ function DeveloperToolWorkbench({ definition }: { definition: DeveloperToolDefin
         </Button>
       </div>
 
-      <ErrorBanner error={error} />
+      <ErrorBanner id="developer-error" error={error} />
 
       <Panel>
         <PanelHeader title={result?.title ?? definition.name}>
@@ -112,15 +116,17 @@ function DeveloperToolWorkbench({ definition }: { definition: DeveloperToolDefin
           />
         </PanelHeader>
         <Textarea
+          aria-label="Result"
           readOnly
           value={output}
           spellCheck={false}
           placeholder="Result appears here..."
           className={cn(
-            'min-h-[220px] resize-y rounded-none border-0 bg-transparent font-mono text-sm shadow-none focus-visible:ring-0 dark:bg-transparent',
+            'min-h-[220px] resize-y rounded-none border-0 bg-transparent font-mono text-sm shadow-none focus-visible:ring-inset focus-visible:ring-2 dark:bg-transparent',
             result?.outputLanguage === 'text' && 'whitespace-pre-wrap',
           )}
         />
+        <span className="sr-only" role="status">{output && `Result updated. ${result?.stats.join(", ")}`}</span>
         <StatBar
           items={[
             result?.stats.join(' | '),
@@ -147,6 +153,7 @@ function DeveloperToolWorkbench({ definition }: { definition: DeveloperToolDefin
           </PanelHeader>
           <Textarea
             readOnly
+            aria-label={section.title}
             value={section.body}
             spellCheck={false}
             className="min-h-[160px] resize-y rounded-none border-0 bg-transparent font-mono text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
@@ -159,18 +166,23 @@ function DeveloperToolWorkbench({ definition }: { definition: DeveloperToolDefin
 
 function WorkbenchField({
   field,
+  invalid,
   value,
   onChange,
 }: {
+  invalid: boolean;
   field: DeveloperToolField;
   value: string;
   onChange: (value: string) => void;
 }) {
+  const id = 'developer-' + field.id;
+  const props = { id, 'aria-invalid': invalid, 'aria-describedby': invalid ? 'developer-error' : undefined };
   const wide = field.type === 'textarea';
   return (
-    <Field label={field.label} className={wide ? 'min-w-full flex-1' : 'min-w-[180px]'}>
+    <Field htmlFor={id} label={field.label} className={wide ? 'min-w-full flex-1' : 'min-w-[180px]'}>
       {field.type === 'textarea' ? (
         <Textarea
+          {...props}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={field.placeholder}
@@ -180,7 +192,7 @@ function WorkbenchField({
         />
       ) : field.type === 'select' ? (
         <Select value={value} onValueChange={onChange}>
-          <SelectTrigger className="w-[220px]">
+          <SelectTrigger {...props} className="w-[220px]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -193,10 +205,11 @@ function WorkbenchField({
         </Select>
       ) : field.type === 'checkbox' ? (
         <div className="flex h-9 items-center">
-          <Switch checked={value === 'true'} onCheckedChange={(checked) => onChange(String(checked))} />
+          <Switch {...props} checked={value === 'true'} onCheckedChange={(checked) => onChange(String(checked))} />
         </div>
       ) : (
         <Input
+          {...props}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={field.placeholder}

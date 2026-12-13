@@ -14,20 +14,21 @@ export default function NumberLinesTool() {
   const [separator, setSeparator] = useState('. ');
   const [skipBlank, setSkipBlank] = useState(false);
 
+  const invalid =
+    !start || !Number.isSafeInteger(+start)
+      ? 'start'
+      : !step || !Number.isSafeInteger(+step)
+        ? 'step'
+        : !pad || !Number.isInteger(+pad) || +pad < 0 || +pad > 100
+          ? 'pad'
+          : null;
   const transform = useCallback(
     (input: string) => {
+      if (invalid) return '';
       if (!input) return '';
-
       const startNum = Number(start);
       const stepNum = Number(step);
-      const padNum = Number(pad);
-
-      if (!Number.isFinite(startNum)) throw new Error('Start value must be a number.');
-      if (!Number.isFinite(stepNum)) throw new Error('Step value must be a number.');
-      if (!Number.isFinite(padNum) || padNum < 0)
-        throw new Error('Padding width must be a non-negative number.');
-
-      const padWidth = Math.floor(padNum);
+      const padWidth = Number(pad);
       const lines = input.split('\n');
       let counter = startNum;
 
@@ -41,7 +42,7 @@ export default function NumberLinesTool() {
 
       return out.join('\n');
     },
-    [start, step, pad, separator, skipBlank],
+    [invalid, start, step, pad, separator, skipBlank],
   );
 
   return (
@@ -55,33 +56,51 @@ export default function NumberLinesTool() {
       downloadName="numbered.txt"
       options={
         <div className="flex flex-wrap items-end gap-4">
-          <Field label="Start">
+          {invalid && (
+            <p id="line-error" role="alert" className="w-full text-sm text-destructive">
+              {invalid === 'pad'
+                ? 'Use a whole padding width from 0 to 100.'
+                : 'Start and step must be whole numbers.'}
+            </p>
+          )}
+          <Field label="Start" htmlFor="line-start">
             <Input
               type="number"
+              id="line-start"
+              aria-invalid={invalid === 'start'}
+              aria-describedby={invalid === 'start' ? 'line-error' : undefined}
               value={start}
               onChange={(e) => setStart(e.target.value)}
               className="w-24"
             />
           </Field>
-          <Field label="Step">
+          <Field label="Step" htmlFor="line-step">
             <Input
               type="number"
+              id="line-step"
+              aria-invalid={invalid === 'step'}
+              aria-describedby={invalid === 'step' ? 'line-error' : undefined}
               value={step}
               onChange={(e) => setStep(e.target.value)}
               className="w-24"
             />
           </Field>
-          <Field label="Zero-pad width">
+          <Field label="Zero-pad width" htmlFor="line-pad">
             <Input
               type="number"
               min={0}
+              max={100}
+              id="line-pad"
+              aria-invalid={invalid === 'pad'}
+              aria-describedby={invalid === 'pad' ? 'line-error' : undefined}
               value={pad}
               onChange={(e) => setPad(e.target.value)}
               className="w-24"
             />
           </Field>
-          <Field label="Separator">
+          <Field label="Separator" htmlFor="line-separator">
             <Input
+              id="line-separator"
               value={separator}
               onChange={(e) => setSeparator(e.target.value)}
               className="w-24"
