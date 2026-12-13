@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-utility-tools"
+version = "0.3.0"
+description = "Python bindings for local Open Utility Tools computations and agent discovery (requires Node.js 20+)"
+requires-python = ">=3.9"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["utilities", "conversion", "agent", "offline"]
+
+[project.urls]
+Homepage = "https://www.openutilitytools.com/developers/"
+Repository = "https://github.com/saikiranreddyuppula/open-utility-tools"
+Documentation = "https://github.com/saikiranreddyuppula/open-utility-tools/blob/main/docs/libraries.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["open_utility_tools"]

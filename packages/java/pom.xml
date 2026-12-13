@@ -1,0 +1,56 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.saikiranreddyuppula</groupId>
+  <artifactId>open-utility-tools</artifactId>
+  <version>0.3.0</version>
+  <name>Open Utility Tools</name>
+  <description>Java bindings to local utility functions and discovery. Requires Node.js 20+.</description>
+  <url>https://www.openutilitytools.com/developers/</url>
+  <licenses><license><name>MIT</name><url>https://opensource.org/license/mit/</url></license></licenses>
+  <developers><developer><id>saikiranreddyuppula</id><name>Sai Kiran Reddy Uppula</name>
+    <url>https://github.com/saikiranreddyuppula</url></developer></developers>
+  <scm>
+    <connection>scm:git:https://github.com/saikiranreddyuppula/open-utility-tools.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/saikiranreddyuppula/open-utility-tools.git</developerConnection>
+    <url>https://github.com/saikiranreddyuppula/open-utility-tools</url>
+  </scm>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+  <dependencies>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.13.2</version></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-source-plugin</artifactId><version>3.3.1</version>
+        <executions><execution><id>sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-javadoc-plugin</artifactId><version>3.12.0</version>
+        <executions><execution><id>docs</id><goals><goal>jar</goal></goals></execution></executions>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <id>central</id>
+      <build><plugins>
+        <plugin>
+          <artifactId>maven-gpg-plugin</artifactId><version>3.2.8</version>
+          <executions><execution><id>sign</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+        </plugin>
+        <plugin>
+          <groupId>org.sonatype.central</groupId><artifactId>central-publishing-maven-plugin</artifactId>
+          <version>0.12.0</version><extensions>true</extensions>
+          <configuration><publishingServerId>central</publishingServerId><autoPublish>true</autoPublish></configuration>
+        </plugin>
+      </plugins></build>
+    </profile>
+  </profiles>
+</project>
