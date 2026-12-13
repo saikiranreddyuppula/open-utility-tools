@@ -1,0 +1,62 @@
+name: Publish Rust
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Release action
+        default: dry-run
+        required: true
+        options: [dry-run, first-release, trusted]
+
+permissions:
+  contents: read
+concurrency: publish-rust
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'saikiranreddyuppula/open-utility-tools'
+    uses: ./.github/workflows/bindings.yml
+  check:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: python3 .github/release/check.py rust "$MODE"
+  publish:
+    if: inputs.mode != 'dry-run'
+    needs: check
+    environment: crates-io
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - name: First release only
+        if: inputs.mode == 'first-release'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          test -n "$CARGO_REGISTRY_TOKEN" || { echo "Missing crates-io bootstrap secret"; exit 1; }
+          cargo publish --locked --manifest-path packages/rust/Cargo.toml
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
+        if: inputs.mode == 'trusted'
+        id: auth
+      - name: Trusted release
+        if: inputs.mode == 'trusted'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked --manifest-path packages/rust/Cargo.toml

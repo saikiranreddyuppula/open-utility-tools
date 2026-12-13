@@ -8,4 +8,4 @@ Add a changeset for any change that should ship to npm:
 bunx changeset
 ```
 
-Pick the package(s), the semver bump (patch/minor/major), and write a summary — it becomes the changelog entry. On release, `bunx changeset version` applies the bumps and `bunx changeset publish` publishes (wired into CI).
+Pick the package(s), the semver bump (patch/minor/major), and write a summary — it becomes the changelog entry. Use `bun run version:packages` in a version PR. After merge, publish only through [GitHub Actions](../docs/libraries.md#github-actions-only).
