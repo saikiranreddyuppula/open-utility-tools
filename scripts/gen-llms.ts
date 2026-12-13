@@ -3,7 +3,8 @@
  * Emits LLM/agent documentation (llmstxt.org) into public/.
  * No UI — files are fetched by agents at well-known URLs.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { getToolUsageInfo, PACKAGE_NAME, PACKAGE_VERSION } from '../lib/npm-usage';
@@ -54,6 +55,9 @@ function buildLlmsTxt(tools: ToolMetaStatic[], grouped: Map<ToolCategory, ToolMe
     '',
     `- [Full catalog](${SITE_URL}/llms-full.txt): every tool name, slug, and description, grouped by category`,
     `- [JSON catalog](${SITE_URL}/catalog.json): machine-readable list of all tools`,
+    `- [Search tools](${SITE_URL}/.well-known/search?q=merge%20pdf) with public keywords in the q parameter.`,
+    `- [Agent interfaces](${SITE_URL}/developers.md) and [API catalog](${SITE_URL}/.well-known/api-catalog) for anonymous discovery via MCP and A2A.`,
+    `- [Agent skills](${SITE_URL}/.well-known/agent-skills/index.json) for finding and using local utilities.`,
     `- [Developer docs](${SITE_URL}/developers/): install and import ${PACKAGE_NAME}`,
     `- [npm package](${NPM_URL}): typed ESM utilities extracted from this site`,
     `- [Local agent guide](${GITHUB_URL}/blob/main/docs/agents.md): discover, describe, run and handle errors`,
@@ -171,11 +175,32 @@ function buildCatalogJson(tools: ToolMetaStatic[]) {
   };
 }
 
+async function writeSkillIndex() {
+  const dir = join(PUBLIC, '.well-known', 'agent-skills');
+  const skills = [];
+  for (const name of (await readdir(dir)).sort()) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) continue;
+    const bytes = await readFile(join(dir, name, 'SKILL.md'));
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(bytes.toString())?.[1];
+    if (!frontmatter) throw new Error(`Missing skill metadata for ${name}`);
+    const metadata = Bun.YAML.parse(frontmatter) as { name: string; description: string };
+    if (metadata.name !== name || !metadata.description) throw new Error(`Invalid skill metadata for ${name}`);
+    skills.push({
+      name, type: 'skill-md', description: metadata.description,
+      url: `${SITE_URL}/.well-known/agent-skills/${name}/SKILL.md`,
+      digest: 'sha256:' + createHash('sha256').update(bytes).digest('hex'),
+    });
+  }
+  const index = { $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json', skills };
+  await writeFile(join(dir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+}
+
 async function main() {
   const tools = visibleTools();
   const grouped = toolsByCategory(tools);
 
   await mkdir(LLMS_DIR, { recursive: true });
+  await writeSkillIndex();
   await writeFile(join(PUBLIC, 'llms.txt'), buildLlmsTxt(tools, grouped));
   await writeFile(join(PUBLIC, 'llms-full.txt'), buildLlmsFull(tools, grouped));
   await writeFile(join(PUBLIC, 'catalog.json'), JSON.stringify(buildCatalogJson(tools)));

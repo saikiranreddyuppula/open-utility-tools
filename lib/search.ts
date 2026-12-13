@@ -1,5 +1,9 @@
 import type { ToolMetaStatic } from './registry/types';
 
+export type SearchableTool = Pick<ToolMetaStatic, 'name' | 'slug' | 'description' | 'tags' | 'keywords'> & {
+  category: string;
+};
+
 const aliases: Record<string, string[]> = {
   'jwt-decoder': ['jwt'],
   'uuid-generator': ['uuid'],
@@ -22,7 +26,7 @@ function normalize(text: string) {
     .trim();
 }
 
-function indexTool(tool: ToolMetaStatic) {
+function indexTool(tool: SearchableTool) {
   const names = [tool.name, tool.slug, ...(aliases[tool.slug] ?? [])].map(normalize);
   const fields = [
     names.join(' '),
@@ -32,9 +36,9 @@ function indexTool(tool: ToolMetaStatic) {
   ];
   return { names, words: fields.map((s) => normalize(s).split(' ')) };
 }
-const cache = new WeakMap<ToolMetaStatic, ReturnType<typeof indexTool>>();
+const cache = new WeakMap<SearchableTool, ReturnType<typeof indexTool>>();
 
-function rank(tool: ToolMetaStatic, q: string, tokens: string[]) {
+function rank(tool: SearchableTool, q: string, tokens: string[]) {
   let index = cache.get(tool);
   if (!index) {
     index = indexTool(tool);
@@ -75,7 +79,7 @@ function rank(tool: ToolMetaStatic, q: string, tokens: string[]) {
   );
 }
 
-export function searchTools(tools: ToolMetaStatic[], query: string, limit = 50): ToolMetaStatic[] {
+export function searchTools<T extends SearchableTool>(tools: T[], query: string, limit = 50): T[] {
   if (!query.trim()) return tools;
   const q = normalize(query);
   if (!q) return [];

@@ -1,56 +1,37 @@
-/**
- * Edge entry for Open Utility Tools.
- *
- * The whole app is a static export served from the `ASSETS` binding. Dynamic
- * behavior is limited to canonical HTTPS page URLs and CORS /
- * content-type for agent docs (`/llms.txt`, `/llms-full.txt`, `/catalog.json`,
- * `/llms/*.md`). Everything else is served as a static asset.
- *
- * `run_worker_first` is enabled in wrangler.jsonc so this runs before asset
- * matching — otherwise the apex's `/` would be served directly without redirecting.
- */
-const CANONICAL_HOST = 'www.openutilitytools.com';
+import { SITE_URL } from './lib/seo/site';
+import { handleAgent } from './edge/agents';
+import { homeLinks, serveContent } from './edge/discovery';
 
-export default {
+const canonical = new URL(SITE_URL);
+
+const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
-
-    // Only redirect real custom-domain hosts to the canonical www host; leave
-    // *.workers.dev and localhost untouched so previews keep working.
-    const host = url.hostname;
-    if (host === 'openutilitytools.com' || host === CANONICAL_HOST) {
+    const path = url.pathname;
+    const rpc = path === '/mcp' || path === '/a2a';
+    // Discovery is origin-scoped. Serve these directly on both HTTPS hosts,
+    // including POST endpoints where a 301 could lose the request body.
+    const discovery = rpc || path.startsWith('/.well-known/') ||
+      ['/robots.txt', '/catalog.json', '/openapi.json', '/developers.md'].includes(path);
+    if (url.hostname === 'openutilitytools.com' || url.hostname === canonical.hostname) {
       const original = url.href;
       url.protocol = 'https:';
-      url.hostname = CANONICAL_HOST;
-      // Only page routes have trailing slashes. Keep assets and Next payloads intact.
-      if (/^\/(?:(?:tools|categories)\/[a-z0-9-]+|developers|favorites|recent|offline)$/.test(url.pathname)) {
+      if (!discovery) url.hostname = canonical.hostname;
+      if (/^\/(?:(?:tools|categories)\/[a-z0-9-]+|developers|favorites|recent|offline)$/.test(path)) {
         url.pathname += '/';
       }
       if (url.pathname === '/tools/web-markdown-table-generator/') {
         url.pathname = '/tools/generate-markdown-table/';
       }
-      if (original !== url.href) return Response.redirect(url.href, 301);
+      if (original !== url.href) {
+        const headers = new Headers({ Location: url.href });
+        if (path === '/') headers.set('Link', homeLinks);
+        return new Response(null, { status: rpc ? 308 : 301, headers });
+      }
     }
-
-    const res = await env.ASSETS.fetch(request);
-    const type = agentDocType(url.pathname);
-    if (!type) return res;
-
-    const headers = new Headers(res.headers);
-    headers.set('Content-Type', type);
-    headers.set('Access-Control-Allow-Origin', '*');
-    headers.set('Cache-Control', 'public, max-age=3600');
-    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    if (rpc) return handleAgent(request, url);
+    return serveContent(request, env, url);
   },
 };
 
-function agentDocType(pathname) {
-  if (pathname === '/catalog.json') return 'application/json; charset=utf-8';
-  if (pathname === '/llms.txt' || pathname === '/llms-full.txt') {
-    return 'text/markdown; charset=utf-8';
-  }
-  if (pathname.startsWith('/llms/') && pathname.endsWith('.md')) {
-    return 'text/markdown; charset=utf-8';
-  }
-  return null;
-}
+export default worker;

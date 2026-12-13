@@ -5,8 +5,9 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { AppShell } from '@/components/layout/app-shell';
 import { Toaster } from '@/components/ui/sonner';
 import { ServiceWorkerRegister } from '@/components/service-worker-register';
+import { WebMcp } from '@/components/web-mcp';
 import { TOTAL_TOOL_COUNT } from '@/lib/registry';
-import { SITE_URL, SITE_NAME, SITE_TAGLINE, HOME_OG_IMAGE, OG_WIDTH, OG_HEIGHT, X_HANDLE } from '@/lib/seo/site';
+import { AGENT_SEARCH, SITE_URL, SITE_NAME, SITE_TAGLINE, HOME_OG_IMAGE, OG_WIDTH, OG_HEIGHT, X_HANDLE } from '@/lib/seo/site';
 import './globals.css';
 
 const HOME_DESCRIPTION = `Open Utility Tools offers ${TOTAL_TOOL_COUNT} free browser utilities. Merge PDFs, resize images, format JSON and convert text locally, without uploading files or signing up.`;
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   },
   description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,
+  other: Object.fromEntries(Object.entries(AGENT_SEARCH).map(([key, value]) => ['agent:' + key, value])),
   manifest: '/manifest.webmanifest',
   alternates: {
     canonical: '/',
@@ -93,6 +95,7 @@ export default function RootLayout({
           <AppShell>{children}</AppShell>
           <Toaster position="bottom-right" />
           <ServiceWorkerRegister />
+          <WebMcp />
         </ThemeProvider>
       </body>
     </html>

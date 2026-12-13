@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "find-utility",
+      "type": "skill-md",
+      "description": "Find a browser utility for a task and return its canonical link and local processing options.",
+      "url": "https://www.openutilitytools.com/.well-known/agent-skills/find-utility/SKILL.md",
+      "digest": "sha256:d0dee68762d988e087e4d9cd54eb8afefbd7b5d1aca30b5377c1f67433b58d10"
+    },
+    {
+      "name": "run-local-utility",
+      "type": "skill-md",
+      "description": "Check whether a utility supports local execution and run a supported operation with the Open Utility Tools JavaScript package.",
+      "url": "https://www.openutilitytools.com/.well-known/agent-skills/run-local-utility/SKILL.md",
+      "digest": "sha256:073cd87107e8736d361eebbbbb3daa893ddebe206451ba61bcf1a6eb3357d256"
+    }
+  ]
+}

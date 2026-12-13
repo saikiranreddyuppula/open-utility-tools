@@ -1,0 +1,178 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Open Utility Tools discovery",
+    "version": "1.0.0",
+    "description": "Search the public directory. Use public keywords only. Utility inputs and files stay on the user’s device."
+  },
+  "servers": [{"url":"https://www.openutilitytools.com"}],
+  "security": [],
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getCatalog",
+        "summary": "List public utilities and local package capabilities",
+        "responses": {
+          "200": {
+            "description": "Complete catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "toolCount": {"type":"integer"},
+                    "packageVersion": {"type":"string"},
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slug": {"type":"string"},
+                          "name": {"type":"string"},
+                          "description": {"type":"string"},
+                          "url": {"type":"string","format":"uri"},
+                          "capability": {"enum":["agent","direct","metadata","web-only"]}
+                        }
+                      }
+                    },
+                    "categories": {"type":"array","items":{"type":"object"}},
+                    "agentOperations": {"type":"array","items":{"type":"object"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchUtilities",
+        "summary": "Find up to ten matching utilities by keyword",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {"type":"string","minLength":1,"maxLength":128},
+            "example": "merge pdf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked names, descriptions and links",
+            "content": {"text/markdown":{"schema":{"type":"string"}}}
+          },
+          "400": {"description":"Invalid or missing keywords"}
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcp",
+        "summary": "Use stateless MCP over Streamable HTTP",
+        "parameters": [
+          {"name":"MCP-Protocol-Version","in":"header","schema":{"type":"string","enum":["2026-07-28","2025-11-25"]}},
+          {"name":"Mcp-Method","in":"header","description":"Match the JSON-RPC method for protocol 2026-07-28.","schema":{"type":"string"}},
+          {"name":"Mcp-Name","in":"header","description":"Tool name or resource URI for protocol 2026-07-28.","schema":{"type":"string"}}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jsonrpc","method"],
+                "properties": {
+                  "jsonrpc": {"const":"2.0"},
+                  "id": {"type":["string","integer"]},
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "initialize",
+                      "server/discover",
+                      "notifications/initialized",
+                      "ping",
+                      "tools/list",
+                      "tools/call",
+                      "resources/list",
+                      "resources/templates/list",
+                      "resources/read"
+                    ]
+                  },
+                  "params": {"type":"object"}
+                }
+              },
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name":"search_tools","arguments":{"query":"merge pdf"}}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"$ref":"#/components/responses/Rpc"},
+          "202": {"description":"Notification accepted"},
+          "default": {"description":"Invalid request, origin, version, size or content type"}
+        }
+      }
+    },
+    "/a2a": {
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "Search with an A2A text message",
+        "parameters": [{"name":"A2A-Version","in":"header","schema":{"type":"string","const":"1.0"}}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jsonrpc","id","method"],
+                "properties": {
+                  "jsonrpc": {"const":"2.0"},
+                  "id": {"type":["string","integer"]},
+                  "method": {"type":"string","enum":["SendMessage"]},
+                  "params": {"type":"object"}
+                }
+              },
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "SendMessage",
+                "params": {"message":{"role":"ROLE_USER","messageId":"example-1","parts":[{"text":"merge pdf"}]}}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"$ref":"#/components/responses/Rpc"},
+          "default": {"description":"Invalid request, origin, version, size or content type"}
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Rpc": {
+        "description": "JSON-RPC result or error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": ["jsonrpc","id"],
+              "properties": {
+                "jsonrpc": {"const":"2.0"},
+                "id": {"type":["integer","string","null"]},
+                "result": {"type":"object"},
+                "error": {"type":"object"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
