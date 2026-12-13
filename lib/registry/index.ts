@@ -11,6 +11,8 @@ import {
 } from './types';
 import { TOOL_META, TOOL_COMPONENTS } from './registry.generated';
 
+import { RELATED_TASKS } from './related';
+
 export * from './types';
 
 /** All tools (including hidden), sorted by name. */
@@ -56,7 +58,7 @@ export function getCategoriesWithTools(): CategoryWithTools[] {
 export function getRelatedTools(slug: string): ToolMetaStatic[] {
   const tool = getToolMeta(slug);
   if (!tool) return [];
-  const related = tool.relatedTools
+  const related = (RELATED_TASKS.get(slug) ?? tool.relatedTools)
     .map((s) => getToolMeta(s))
     .filter((t): t is ToolMetaStatic => Boolean(t) && !t!.hidden);
   if (related.length >= 3) return related.slice(0, 4);

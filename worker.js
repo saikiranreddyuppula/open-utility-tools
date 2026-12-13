@@ -2,7 +2,7 @@
  * Edge entry for Open Utility Tools.
  *
  * The whole app is a static export served from the `ASSETS` binding. Dynamic
- * behavior is limited to canonical-host enforcement (apex → www) and CORS /
+ * behavior is limited to canonical HTTPS page URLs and CORS /
  * content-type for agent docs (`/llms.txt`, `/llms-full.txt`, `/catalog.json`,
  * `/llms/*.md`). Everything else is served as a static asset.
  *
@@ -18,9 +18,15 @@ export default {
     // Only redirect real custom-domain hosts to the canonical www host; leave
     // *.workers.dev and localhost untouched so previews keep working.
     const host = url.hostname;
-    if (host === 'openutilitytools.com') {
+    if (host === 'openutilitytools.com' || host === CANONICAL_HOST) {
+      const original = url.href;
+      url.protocol = 'https:';
       url.hostname = CANONICAL_HOST;
-      return Response.redirect(url.toString(), 301);
+      // Only page routes have trailing slashes. Keep assets and Next payloads intact.
+      if (/^\/(?:(?:tools|categories)\/[a-z0-9-]+|developers|favorites|recent|offline)$/.test(url.pathname)) {
+        url.pathname += '/';
+      }
+      if (original !== url.href) return Response.redirect(url.href, 301);
     }
 
     const res = await env.ASSETS.fetch(request);

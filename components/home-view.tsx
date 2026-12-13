@@ -54,16 +54,14 @@ export function HomeView() {
         <div className="relative mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-24">
           <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-3 py-1 text-2xs font-medium text-muted-foreground backdrop-blur">
             <span className="inline-block size-1.5 rounded-full bg-success" />
-            100% client-side · open source · works offline
+            Browser-based · open source
           </span>
           <h1 className="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Every developer tool.
-            <br className="hidden sm:block" />{' '}
-            <span className="text-primary">None of your data leaves the browser.</span>
+            Open Utility Tools
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-            {TOTAL_TOOL_COUNT} free utilities — convert, format, hash, generate, inspect.
-            Everything runs locally in your browser. No uploads, no tracking, no sign-up.
+            {TOTAL_TOOL_COUNT} free utilities for PDFs, images, text and code.
+            Process files and text in your browser without uploading them or signing up.
           </p>
 
           {/* Hero search */}
@@ -82,10 +80,10 @@ export function HomeView() {
           {/* Trust badges */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-2xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-success" /> No data uploaded
+              <ShieldCheck className="size-3.5 text-success" /> Local file processing
             </span>
             <span className="flex items-center gap-1.5">
-              <WifiOff className="size-3.5" /> Fully offline
+              <WifiOff className="size-3.5" /> Offline support
             </span>
             <span className="flex items-center gap-1.5">
               <Cpu className="size-3.5" /> Rust/WASM speed
