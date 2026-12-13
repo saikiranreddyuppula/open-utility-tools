@@ -1,6 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useState } from 'react';
+import { parseColor as parseHex } from '@/lib/color/convert';
 import { Panel, PanelHeader, OptionsBar, Field, StatBar } from '@/components/tools/panel';
 import { CopyButton } from '@/components/tools/copy-button';
 import { ErrorBanner } from '@/components/tools/error-banner';
@@ -61,40 +63,40 @@ function clamp(n: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, n));
 }
 
-function parseColor(raw: string): RGB | null {
+const NUMBER = /^[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?$/;
+
+function parseOpaqueColor(raw: string): RGB | null {
   const s = raw.trim().toLowerCase();
-  if (!s) return null;
-  const named = NAMED[s];
-  if (named) return parseColor(named);
-  if (s.startsWith('#')) {
-    const hex = s.slice(1);
-    const exp = (n: string): number => parseInt(n + n, 16);
-    if (hex.length === 3) {
-      const r = hex[0];
-      const g = hex[1];
-      const b = hex[2];
-      if (r === undefined || g === undefined || b === undefined) return null;
-      return { r: exp(r), g: exp(g), b: exp(b) };
-    }
-    if (hex.length === 6) {
-      const r = parseInt(hex.slice(0, 2), 16);
-      const g = parseInt(hex.slice(2, 4), 16);
-      const b = parseInt(hex.slice(4, 6), 16);
-      if ([r, g, b].some((v) => Number.isNaN(v))) return null;
-      return { r, g, b };
-    }
-    return null;
+  const hex = Object.hasOwn(NAMED, s) ? NAMED[s] : s;
+  if (hex && /^#[0-9a-f]{3,8}$/.test(hex)) {
+    const color = parseHex(hex);
+    return color?.a === 1 ? color : null;
   }
-  const m = s.match(/^rgba?\(([^)]+)\)$/);
-  if (m && m[1] !== undefined) {
-    const p = m[1].split(/[,/\s]+/).filter(Boolean);
-    const r = Number(p[0]);
-    const g = Number(p[1]);
-    const b = Number(p[2]);
-    if (![r, g, b].every(Number.isFinite)) return null;
-    return { r: clamp(r, 0, 255), g: clamp(g, 0, 255), b: clamp(b, 0, 255) };
+
+  const body = /^rgba?\(([^()]+)\)$/.exec(s)?.[1]?.trim();
+  if (!body) return null;
+
+  // Comma syntax and space/slash syntax have different separator rules.
+  let channels: string[];
+  let alpha: string | undefined;
+  if (body.includes(',')) {
+    channels = body.split(',').map((part) => part.trim());
+    if (channels.length === 4) alpha = channels.pop();
+  } else {
+    const parts = body.split('/');
+    if (parts.length > 2) return null;
+    channels = parts[0]!.trim().split(/\s+/);
+    alpha = parts[1]?.trim();
   }
-  return null;
+  if (alpha !== undefined) {
+    const percent = alpha.endsWith('%');
+    const value = percent ? alpha.slice(0, -1) : alpha;
+    if (!NUMBER.test(value) || Number(value) !== (percent ? 100 : 1)) return null;
+  }
+  if (channels.length !== 3 || !channels.every((v) => NUMBER.test(v))) return null;
+  const values = channels.map(Number);
+  if (values.some((v) => v < 0 || v > 255)) return null;
+  return { r: values[0]!, g: values[1]!, b: values[2]! };
 }
 
 function toHex(c: RGB): string {
@@ -147,51 +149,61 @@ export default function BlendModeTool() {
   const [top, setTop] = useState('#e67e22');
   const [mode, setMode] = useState<BlendMode>('multiply');
 
-  const result = useMemo(() => {
-    const bc = parseColor(base);
-    const tc = parseColor(top);
-    if (!bc) return { error: 'Invalid base color.' };
-    if (!tc) return { error: 'Invalid blend color.' };
-    const out = blend(mode, bc, tc);
-    return {
-      baseHex: toHex(bc),
-      topHex: toHex(tc),
-      outHex: toHex(out),
-      outRgb: `rgb(${out.r}, ${out.g}, ${out.b})`,
-    };
-  }, [base, top, mode]);
+  const bc = parseOpaqueColor(base);
+  const tc = parseOpaqueColor(top);
+  const out = bc && tc ? blend(mode, bc, tc) : null;
+  const baseHex = bc ? toHex(bc) : undefined;
+  const topHex = tc ? toHex(tc) : undefined;
+  const result = out && {
+    outHex: toHex(out),
+    outRgb: `rgb(${out.r}, ${out.g}, ${out.b})`,
+  };
 
   return (
     <div className="space-y-4">
       <Panel>
         <OptionsBar>
-          <div className="flex items-center gap-2">
+          <div className="flex items-end gap-2">
             <input
               type="color"
-              value={base.startsWith('#') && base.length === 7 ? base : '#3498db'}
+              value={baseHex ?? '#3498db'}
               onChange={(e) => setBase(e.target.value)}
               className="h-9 w-12 cursor-pointer rounded-md border p-1"
               aria-label="Base"
             />
-            <Field label="Base color">
-              <Input value={base} onChange={(e) => setBase(e.target.value)} className="w-32 font-mono" />
+            <Field label="Base color" htmlFor="blend-base">
+              <Input
+                id="blend-base"
+                value={base}
+                onChange={(e) => setBase(e.target.value)}
+                aria-invalid={!bc}
+                aria-describedby={!bc ? 'blend-base-error blend-help' : undefined}
+                className="w-32 font-mono"
+              />
             </Field>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-end gap-2">
             <input
               type="color"
-              value={top.startsWith('#') && top.length === 7 ? top : '#e67e22'}
+              value={topHex ?? '#e67e22'}
               onChange={(e) => setTop(e.target.value)}
               className="h-9 w-12 cursor-pointer rounded-md border p-1"
               aria-label="Blend"
             />
-            <Field label="Blend color">
-              <Input value={top} onChange={(e) => setTop(e.target.value)} className="w-32 font-mono" />
+            <Field label="Blend color" htmlFor="blend-top">
+              <Input
+                id="blend-top"
+                value={top}
+                onChange={(e) => setTop(e.target.value)}
+                aria-invalid={!tc}
+                aria-describedby={!tc ? 'blend-top-error blend-help' : undefined}
+                className="w-32 font-mono"
+              />
             </Field>
           </div>
-          <Field label="Blend mode">
+          <Field label="Blend mode" htmlFor="blend-mode">
             <Select value={mode} onValueChange={(v) => setMode(v as BlendMode)}>
-              <SelectTrigger className="w-40">
+              <SelectTrigger id="blend-mode" className="w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -206,21 +218,31 @@ export default function BlendModeTool() {
         </OptionsBar>
       </Panel>
 
-      {'error' in result ? (
-        <ErrorBanner error={result.error} />
+      {!result ? (
+        <div className="space-y-2">
+          {!bc && <ErrorBanner className="text-foreground" id="blend-base-error" error="Enter a valid opaque base color." />}
+          {!tc && <ErrorBanner className="text-foreground" id="blend-top-error" error="Enter a valid opaque blend color." />}
+          <p id="blend-help" className="text-sm text-muted-foreground">
+            Try #abc, #aabbcc, red or rgb(10, 20, 30). Use channels from 0 to 255 and alpha 1 or 100%.
+            For transparency, use{' '}
+            <Link className="underline" href="/tools/alpha-blend-over-background/">
+              Alpha Blend Over Background
+            </Link>.
+          </p>
+        </div>
       ) : (
         <Panel>
           <PanelHeader title="Blended result">
-            <CopyButton value={() => `${result.outHex} / ${result.outRgb}`} />
+            <CopyButton value={`${result.outHex} / ${result.outRgb}`} label="Copy HEX and RGB" size="icon-sm" />
           </PanelHeader>
           <div className="grid gap-3 p-3 sm:grid-cols-3">
             <div className="overflow-hidden rounded-md border">
-              <div className="h-20" style={{ backgroundColor: result.baseHex }} />
-              <div className="text-2xs px-2 py-1 font-mono text-muted-foreground">base {result.baseHex}</div>
+              <div className="h-20" style={{ backgroundColor: baseHex }} />
+              <div className="text-2xs px-2 py-1 font-mono text-muted-foreground">base {baseHex}</div>
             </div>
             <div className="overflow-hidden rounded-md border">
-              <div className="h-20" style={{ backgroundColor: result.topHex }} />
-              <div className="text-2xs px-2 py-1 font-mono text-muted-foreground">blend {result.topHex}</div>
+              <div className="h-20" style={{ backgroundColor: topHex }} />
+              <div className="text-2xs px-2 py-1 font-mono text-muted-foreground">blend {topHex}</div>
             </div>
             <div className="overflow-hidden rounded-md border ring-2 ring-ring">
               <div className="h-20" style={{ backgroundColor: result.outHex }} />
@@ -232,18 +254,18 @@ export default function BlendModeTool() {
               <span className="text-sm text-muted-foreground">HEX</span>
               <span className="flex items-center gap-2 font-mono text-sm">
                 {result.outHex}
-                <CopyButton value={result.outHex} size="icon-sm" />
+                <CopyButton value={result.outHex} label="Copy HEX" size="icon-sm" />
               </span>
             </div>
             <div className="flex items-center justify-between rounded-md border bg-muted/30 px-3 py-2">
               <span className="text-sm text-muted-foreground">RGB</span>
               <span className="flex items-center gap-2 font-mono text-sm">
                 {result.outRgb}
-                <CopyButton value={result.outRgb} size="icon-sm" />
+                <CopyButton value={result.outRgb} label="Copy RGB" size="icon-sm" />
               </span>
             </div>
           </div>
-          <StatBar items={[`${mode} of ${result.baseHex} × ${result.topHex} = ${result.outHex}`]} />
+          <StatBar items={[`${mode} of ${baseHex} × ${topHex} = ${result.outHex}`]} />
         </Panel>
       )}
     </div>
