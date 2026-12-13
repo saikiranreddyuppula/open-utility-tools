@@ -127,6 +127,11 @@ try {
       await page.keyboard.press('Enter');
       const panel = page.locator('#developer-usage-panel');
       await panel.getByText(/npm install @open-utility-tools/).first().waitFor();
+      // Radix keeps the fading tooltip mounted briefly after keyboard activation.
+      await page.locator('[data-slot="tooltip-content"][data-state="closed"]').waitFor({ state: 'detached' });
+      await page.evaluate(() => Promise.all(document.getAnimations()
+        .filter(a => a.effect?.target?.matches('[data-slot="tooltip-content"]'))
+        .map(a => a.finished.catch(() => {}))));
       await audit(slug + ' usage');
       await page.keyboard.press('Enter');
       await panel.waitFor({ state: 'detached' });
