@@ -151,15 +151,17 @@ export default function AddBusinessDays() {
       <Panel>
         <PanelHeader title="Add Business Days" />
         <OptionsBar>
-          <Field label="Start date">
+          <Field label="Start date" htmlFor="business-start">
             <Input
+              id="business-start"
               type="date"
               value={start}
               onChange={(e) => setStart(e.target.value)}
             />
           </Field>
-          <Field label="Business days" hint="Negative goes backwards">
+          <Field label="Business days" htmlFor="business-count" hint="Negative goes backwards">
             <Input
+              id="business-count"
               type="number"
               value={count}
               onChange={(e) => setCount(e.target.value)}
@@ -183,8 +185,9 @@ export default function AddBusinessDays() {
           </Field>
         </OptionsBar>
         <OptionsBar>
-          <Field label="Holidays (one ISO date per line)" className="min-w-[260px] flex-1">
+          <Field label="Holidays (one ISO date per line)" htmlFor="business-holidays" className="min-w-[260px] flex-1">
             <Textarea
+              id="business-holidays"
               value={holidaysText}
               onChange={(e) => setHolidaysText(e.target.value)}
               placeholder={'2026-01-01\n2026-12-25'}

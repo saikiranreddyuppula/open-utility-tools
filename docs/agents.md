@@ -30,7 +30,7 @@ for (const item of discover('business days')) {
 | `metadata` | 907 | Open `webPath` on https://www.openutilitytools.com. No mapped compute API for this workflow. |
 | `undefined` | - | Not in this installed snapshot. Check spelling/version. |
 
-These groups are exclusive. The 127 `coreImportPath` mappings include 56 time modules, one WASM image converter and 70 definitions sharing the developer runner. Two time tools also support `run`. A mapping is not a guarantee of feature parity with a web UI or full protocol conformance. Unmapped domain helpers can still exist. A website-only entry added after this snapshot may have no package metadata at all.
+These package groups are exclusive. The website splits the 907 metadata records into 855 unmapped workflows and 52 explicitly web-only workflows. A metadata import never implies execution. The 127 `coreImportPath` mappings include 56 time modules, one WASM image converter and 70 definitions sharing the developer runner. Two time tools also support `run`. A mapping is not a guarantee of feature parity with a web UI or full protocol conformance. Unmapped domain helpers can still exist. A website-only entry added after this snapshot may have no package metadata at all.
 
 ## Look up metadata or use a specialist API
 
@@ -69,3 +69,5 @@ node scripts/verify-npm.mjs
 Edit source configs or generators, not generated catalog files. For a new operation add a bounded schema, a deterministic example and invalid-input tests. Add a changeset with `bun run changeset`. Review generated exports and [release notes](../packages/core/CHANGELOG.md) after `bun run version:packages`. The consumer check installs a packed artifact outside the workspace, compares legacy exports and checks metadata, examples and types. The site check targets the pinned public version.
 
 Release maintainers publish a matching `core-vX.Y.Z` GitHub release from the reviewed merge commit. The [trusted publishing workflow](../.github/workflows/publish-core.yml) handles npm provenance. Verify with `node packages/core/scripts/check-consumer.mjs --published` before updating site mappings. Never reuse a tag or publish from a local checkout.
+
+Refresh the website snapshot only after the public consumer passes. Run `node scripts/snapshot-core.mjs 0.3.0` with the new version, `bun run llms:gen`, then `node scripts/verify-npm.mjs`. Review all changed capability counts and documentation before merging. The snapshot is generated from the installed package, not from the workspace source.

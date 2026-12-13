@@ -7,6 +7,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { getToolUsageInfo, PACKAGE_NAME, PACKAGE_VERSION } from '../lib/npm-usage';
+import published from '../lib/published-core.json';
+import publishedTools from './published-tools.json';
 import { TOOL_META } from '../lib/registry/registry.generated';
 import { CATEGORIES, CATEGORY_META, type ToolCategory, type ToolMetaStatic } from '../lib/registry/types';
 import { GITHUB_URL, SITE_NAME, SITE_URL } from '../lib/seo/site';
@@ -40,9 +42,9 @@ function buildLlmsTxt(tools: ToolMetaStatic[], grouped: Map<ToolCategory, ToolMe
   const lines: string[] = [
     `# ${SITE_NAME}`,
     '',
-    `> ${tools.length} free, privacy-first developer utilities that run 100% in the browser. No uploads, no accounts, no tracking. Open source (MIT). npm: ${PACKAGE_NAME}.`,
+    `> ${tools.length} free, privacy-first developer utilities that run 100% in the browser. No file uploads or sign-up required. Open source (MIT). npm: ${PACKAGE_NAME}.`,
     '',
-    `Catalog v2 lists metadata. In ${PACKAGE_NAME}@${PACKAGE_VERSION}, use packageImportPath and packageExport only for callable rows. Web-only rows have no verified direct mapping. Use their page URLs. There is no processing API.`,
+    `Catalog v3: install ${PACKAGE_NAME}@${PACKAGE_VERSION}. Only agent entries accept run(slug, input). See agentOperations for schemas and examples. Direct entries use separate functions. Metadata and web-only rows have no mapped execution. Even web-only workflows can have metadataImportPath; use their page URLs. No hosted execution API.`,
     '',
     `- Tool URLs: ${SITE_URL}/tools/{slug}/`,
     `- Category hubs: ${SITE_URL}/categories/{id}/`,
@@ -54,6 +56,7 @@ function buildLlmsTxt(tools: ToolMetaStatic[], grouped: Map<ToolCategory, ToolMe
     `- [JSON catalog](${SITE_URL}/catalog.json): machine-readable list of all tools`,
     `- [Developer docs](${SITE_URL}/developers/): install and import ${PACKAGE_NAME}`,
     `- [npm package](${NPM_URL}): typed ESM utilities extracted from this site`,
+    `- [Local agent guide](${GITHUB_URL}/blob/main/docs/agents.md): discover, describe, run and handle errors`,
     `- [Source](${GITHUB_URL}): MIT-licensed Next.js static export`,
     '',
     '## Categories',
@@ -123,12 +126,14 @@ function buildCategoryMarkdown(id: ToolCategory, tools: ToolMetaStatic[]): strin
 }
 
 function buildCatalogJson(tools: ToolMetaStatic[]) {
+  const metadata = new Set(publishedTools);
   return {
     name: SITE_NAME,
     url: SITE_URL,
     llmsTxt: `${SITE_URL}/llms.txt`,
     llmsFull: `${SITE_URL}/llms-full.txt`,
-    schemaVersion: 2,
+    schemaVersion: 3,
+    agentOperations: published.operations,
     package: PACKAGE_NAME,
     packageVersion: PACKAGE_VERSION,
     privacy: 'client-side-only',
@@ -143,19 +148,24 @@ function buildCatalogJson(tools: ToolMetaStatic[]) {
       toolCount: tools.filter((tool) => tool.category === id).length,
     })),
     tools: tools.map((tool) => {
-      const usage = getToolUsageInfo(tool);
+      const key = tool.category + '/' + tool.slug;
+      const packaged = metadata.has(key);
+      const usage = packaged ? getToolUsageInfo(tool) : null;
       return {
-      id: tool.id,
-      name: tool.name,
-      slug: tool.slug,
-      description: tool.description,
-      category: tool.category,
-      url: toolUrl(tool.slug),
-      tags: tool.tags,
-      keywords: tool.keywords,
-      capability: usage ? 'callable' : 'web-only',
-      packageImportPath: usage?.importPath ?? null,
-      packageExport: usage?.importName ?? null,
+        id: tool.id,
+        name: tool.name,
+        slug: tool.slug,
+        description: tool.description,
+        category: tool.category,
+        url: toolUrl(tool.slug),
+        tags: tool.tags,
+        keywords: tool.keywords,
+        websiteOnly: Boolean(tool.websiteOnly),
+        capability: usage?.capability ?? (packaged && !tool.websiteOnly ? 'metadata' : 'web-only'),
+        runtime: usage?.runtime ?? 'website',
+        metadataImportPath: packaged ? PACKAGE_NAME + '/tools/' + key : null,
+        packageImportPath: usage?.importPath ?? null,
+        packageExport: usage?.importName ?? null,
       };
     }),
   };
