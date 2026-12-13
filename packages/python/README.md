@@ -2,10 +2,10 @@
 
 Local bindings to `@open-utility-tools/core@0.3.0`. Requires **Node.js 20+** on PATH and Python 3.9+. No runtime npm installation, uploads or service account. Each call starts a Node process with the bundled JavaScript and WASM.
 
-From the [repository](https://github.com/saikiranreddyuppula/open-utility-tools) root:
+In a virtual environment, install from [PyPI](https://pypi.org/project/open-utility-tools/0.3.0/):
 
 ```sh
-python3 -m pip install ./packages/python
+python3 -m pip install open-utility-tools==0.3.0
 ```
 
 ```python

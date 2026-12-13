@@ -4,7 +4,7 @@ Use [JavaScript](agents.md) directly, or call the same pinned npm 0.3.0 implemen
 
 ## Installation
 
-The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) contains complete sources and bundled runtimes. Use the source instructions below for Python, Rust and Java until their public registry releases are confirmed. The Go submodule is released as `packages/go/v0.3.0`. For a local checkout, use `replace` as shown below.
+The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) contains complete sources and bundled runtimes. Install [Python 0.3.0 from PyPI](https://pypi.org/project/open-utility-tools/0.3.0/) in a virtual environment with `python3 -m pip install open-utility-tools==0.3.0`. Use the source instructions below for Rust and Java until their public registry releases are confirmed. The Go submodule is released as `packages/go/v0.3.0`. For a local checkout, use `replace` as shown below.
 
 | Language | Requirements | Install from the checked-out repository |
 | --- | --- | --- |
@@ -26,6 +26,8 @@ The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) cont
 From a virtual environment for Python, an existing Cargo project for Rust, or a Go module for Go:
 
 ```sh
+python3 -m pip install open-utility-tools==0.3.0
+# Alternative: install the same Python binding from pinned source
 python3 -m pip install "open-utility-tools @ git+https://github.com/saikiranreddyuppula/open-utility-tools.git@30e669857e1fe2f1e247fe39410161ecf2814eb1#subdirectory=packages/python"
 cargo add --git https://github.com/saikiranreddyuppula/open-utility-tools.git --rev 30e669857e1fe2f1e247fe39410161ecf2814eb1 open-utility-tools
 go get github.com/saikiranreddyuppula/open-utility-tools/packages/go@v0.3.0
@@ -159,7 +161,7 @@ Each job checks for a current merged PR commit, reads the version from the revie
 
 - Python: verify the primary email, then use [PyPI pending publishers](https://pypi.org/manage/account/publishing/) with project `open-utility-tools`, workflow `publish-python.yml` and environment `pypi`.
 - Rust: [crates.io requires an initial token](https://crates.io/docs/trusted-publishing). Use a [short-lived token](https://crates.io/settings/tokens/new) restricted to `publish-new` and the crate name `open-utility-tools` as `CARGO_REGISTRY_TOKEN`. After the first successful release revoke the token and remove the secret. Configure the crate's trusted publisher for `publish-rust.yml` and environment `crates-io`. Trusted mode never falls back to the bootstrap token.
-- Java: use the [Central Portal user token](https://central.sonatype.com/account) pair as `MAVEN_USERNAME` and `MAVEN_PASSWORD`, not account login credentials. Set `GPG_PRIVATE_KEY` (ASCII-armored, passphrase-protected signing key) and `GPG_PASSPHRASE` with the corresponding [public key published](https://central.sonatype.org/publish/requirements/gpg/). The Maven GPG plugin's BC signer reads both from the job environment.
+- Java: use the [Central Portal user token](https://central.sonatype.com/usertoken) pair as `MAVEN_USERNAME` and `MAVEN_PASSWORD`, not account login credentials. Set `GPG_PRIVATE_KEY` (ASCII-armored, passphrase-protected signing key) and `GPG_PASSPHRASE` with the corresponding [public key published](https://central.sonatype.org/publish/requirements/gpg/). The Maven GPG plugin's BC signer reads both from the job environment.
 - npm: retain the [trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `publish-core.yml`. If an environment is specified on npm it must be `npm`. Go needs no registry credentials.
 
 **After publishing:** allow registry propagation, then run `node bindings/parity.mjs --released-python`, substituting `--released-rust`, `--released-java` or `--released-go` as appropriate. These install from the registry or module tag in a new consumer project. For npm use `node packages/core/scripts/check-consumer.mjs --published` after building core. If a release job fails, check registry state and tags before retrying. Never move a tag or reissue a published version. Only advertise an install command after a clean consumer passes.

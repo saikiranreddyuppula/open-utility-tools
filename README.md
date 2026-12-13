@@ -1,6 +1,6 @@
 # Open Utility Tools
 
-[Use the website](https://www.openutilitytools.com/) | [Developer and agent guide](docs/agents.md) | [Python, Rust, Java and Go](docs/libraries.md) | [npm](https://www.npmjs.com/package/@open-utility-tools/core) | [Package reference](packages/core/README.md) | [Changes](packages/core/CHANGELOG.md)
+[Use the website](https://www.openutilitytools.com/) | [Developer and agent guide](docs/agents.md) | [Python, Rust, Java and Go](docs/libraries.md) | [npm](https://www.npmjs.com/package/@open-utility-tools/core) | [PyPI](https://pypi.org/project/open-utility-tools/) | [Package reference](packages/core/README.md) | [Changes](packages/core/CHANGELOG.md)
 
 A searchable collection of 1,000+ browser utilities and a smaller, typed ESM package. The website uses a static Next.js export with local TypeScript and WebAssembly processing. The package exposes selected compute functions independently of the UI.
 
