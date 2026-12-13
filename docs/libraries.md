@@ -4,14 +4,11 @@ Use [JavaScript](agents.md) directly, or call the same pinned npm 0.3.0 implemen
 
 ## Installation
 
-The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) contains complete sources and bundled runtimes. Install [Python 0.3.0 from PyPI](https://pypi.org/project/open-utility-tools/0.3.0/) in a virtual environment with `python3 -m pip install open-utility-tools==0.3.0`. Use the source instructions below for Rust and Java until their public registry releases are confirmed. The Go submodule is released as `packages/go/v0.3.0`. For a local checkout, use `replace` as shown below.
+The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) contains complete sources and bundled runtimes. Install [Python 0.3.0 from PyPI](https://pypi.org/project/open-utility-tools/0.3.0/) in a virtual environment with `python3 -m pip install open-utility-tools==0.3.0`. Rust is available from GitHub source only; publication to crates.io is paused. The Go submodule is released as `packages/go/v0.3.0`. For a local checkout, use `replace` as shown below.
 
-| Language | Requirements | Install from the checked-out repository |
-| --- | --- | --- |
-| [Python](../packages/python) | Python 3.9+ in a virtual environment | `python -m pip install ./packages/python` |
-| [Rust](../packages/rust) | Stable Cargo | From your Rust app: `cargo add --path /absolute/path/to/open-utility-tools/packages/rust` |
-| [Java](../packages/java) | Java 17+ and Maven | `mvn -f packages/java/pom.xml install` then add the dependency below |
-| [Go](../packages/go) | Go 1.21+ | From your Go module: `go mod edit -replace=github.com/saikiranreddyuppula/open-utility-tools/packages/go=/absolute/path/to/open-utility-tools/packages/go` then `go get github.com/saikiranreddyuppula/open-utility-tools/packages/go@v0.3.0` |
+### Java from Maven Central
+
+Use Java 17+, Maven and Node.js 20+ on PATH. Add [Open Utility Tools 0.3.0](https://central.sonatype.com/artifact/io.github.saikiranreddyuppula/open-utility-tools/0.3.0) to `<dependencies>` in your application's `pom.xml`:
 
 ```xml
 <dependency>
@@ -21,7 +18,18 @@ The [repository](https://github.com/saikiranreddyuppula/open-utility-tools) cont
 </dependency>
 ```
 
-### Install without cloning
+Maven resolves the artifact directly. The public release passed all 17 comparisons against npm in a fresh Maven consumer with an empty local repository. To reproduce this check from the repository root, run `npm ci --prefix bindings --ignore-scripts` then `node bindings/parity.mjs --released-java`.
+
+### Optional local builds
+
+| Language | Requirements | Install from the checked-out repository |
+| --- | --- | --- |
+| [Python](../packages/python) | Python 3.9+ in a virtual environment | `python -m pip install ./packages/python` |
+| [Rust](../packages/rust) | Stable Cargo | From your Rust app: `cargo add --path /absolute/path/to/open-utility-tools/packages/rust` |
+| [Java](../packages/java) | Java 17+ and Maven | `mvn -f packages/java/pom.xml install` then use the same dependency as above |
+| [Go](../packages/go) | Go 1.21+ | From your Go module: `go mod edit -replace=github.com/saikiranreddyuppula/open-utility-tools/packages/go=/absolute/path/to/open-utility-tools/packages/go` then `go get github.com/saikiranreddyuppula/open-utility-tools/packages/go@v0.3.0` |
+
+### Python, Rust and Go without a local checkout
 
 From a virtual environment for Python, an existing Cargo project for Rust, or a Go module for Go:
 
@@ -144,6 +152,8 @@ npm --prefix bindings test
 The [CI workflow](../.github/workflows/bindings.yml) compares four isolated consumers against the locked npm artifact. Rebuild and commit the four identical compressed runtimes together. The generator reuses the published JS, replacing the file-relative WASM loader to embed the image module. The original package and website are not modified by this build.
 
 ### GitHub Actions only
+
+**Release status:** New releases of the four Node.js-dependent bindings are paused. The workflows below describe the release process, not a list of published packages.
 
 Use [Actions](https://github.com/saikiranreddyuppula/open-utility-tools/actions) > the workflow below > **Run workflow** on `main`. The default `dry-run` builds and tests without publishing or using registry credentials. Review the commit and run results. Dispatch that same workflow again with the indicated release mode only for a new version. No local uploads, manual tags or automatic publication on push or GitHub Release.
 

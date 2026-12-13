@@ -2,13 +2,17 @@
 
 Local bindings to `@open-utility-tools/core@0.3.0`. Requires **Node.js 20+** on PATH and Java 17+ and Maven. No runtime npm installation, uploads or service account. Each call starts a Node process with the bundled JavaScript and WASM.
 
-From the [repository](https://github.com/saikiranreddyuppula/open-utility-tools) root:
+Add [Open Utility Tools 0.3.0 from Maven Central](https://central.sonatype.com/artifact/io.github.saikiranreddyuppula/open-utility-tools/0.3.0) to `<dependencies>` in your application's `pom.xml`:
 
-```sh
-mvn -f packages/java/pom.xml install
+```xml
+<dependency>
+  <groupId>io.github.saikiranreddyuppula</groupId>
+  <artifactId>open-utility-tools</artifactId>
+  <version>0.3.0</version>
+</dependency>
 ```
 
-Then depend on `io.github.saikiranreddyuppula:open-utility-tools:0.3.0` in your application's Maven project.
+Maven resolves the dependency without a local build. To test a source checkout instead, run `mvn -f packages/java/pom.xml install` from the [repository](https://github.com/saikiranreddyuppula/open-utility-tools) root.
 
 ```java
 import io.github.saikiranreddyuppula.utility.Utility;

@@ -120,6 +120,27 @@ try {
     await page.goto(origin + '/developers/');
     await page.getByRole('heading', { name: 'Local agents' }).waitFor();
     await audit('developers');
+    const libraries = page.locator('#libraries');
+    assert.match(await libraries.innerText(), /Node\.js 20\+ on PATH/);
+    await libraries.getByRole('tab', { name: 'Python' }).focus();
+    await page.keyboard.press('ArrowRight');
+    const rust = libraries.getByRole('tabpanel', { name: 'Rust' });
+    await rust.waitFor();
+    assert.match(await rust.innerText(), /GitHub source only/);
+    assert.match(await rust.innerText(), /crates\.io is paused/);
+    assert.match(await rust.innerText(), /cargo add --git .* --rev [a-f0-9]{40} open-utility-tools/);
+    await audit('Rust source');
+    await page.keyboard.press('ArrowRight');
+    const java = libraries.getByRole('tabpanel', { name: 'Java' });
+    await java.waitFor();
+    const javaText = await java.innerText();
+    assert.match(javaText, /Java 17\+ and Maven/);
+    assert.match(javaText, /<groupId>io\.github\.saikiranreddyuppula<\/groupId>/);
+    assert.match(javaText, /<artifactId>open-utility-tools<\/artifactId>/);
+    assert.match(javaText, /<version>0\.3\.0<\/version>/);
+    assert.equal(await java.getByRole('link', { name: 'Maven Central' }).getAttribute('href'),
+      'https://central.sonatype.com/artifact/io.github.saikiranreddyuppula/open-utility-tools/0.3.0');
+    await audit('Java from Central');
     for (const slug of ['roman-numerals', 'asyncapi-validator-preview', 'add-business-days']) {
       await visit(slug);
       const toggle = page.getByRole('button', { name: 'Show developer usage' });

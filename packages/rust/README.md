@@ -2,11 +2,13 @@
 
 Local bindings to `@open-utility-tools/core@0.3.0`. Requires **Node.js 20+** on PATH and stable Rust and Cargo. No runtime npm installation, uploads or service account. Each call starts a Node process with the bundled JavaScript and WASM.
 
-From the [repository](https://github.com/saikiranreddyuppula/open-utility-tools) root, substituting an absolute package path from your application:
+The Rust binding is available from GitHub source only. Publication to crates.io is paused. Run this in your Cargo project:
 
 ```sh
-cargo add --path ./packages/rust
+cargo add --git https://github.com/saikiranreddyuppula/open-utility-tools.git --rev 30e669857e1fe2f1e247fe39410161ecf2814eb1 open-utility-tools
 ```
+
+For a local checkout, use `cargo add --path /absolute/path/to/open-utility-tools/packages/rust` instead.
 
 ```rust
 use open_utility_tools::{json, run, to_roman};
