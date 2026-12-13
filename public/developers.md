@@ -10,6 +10,8 @@ Use the [API catalog](https://www.openutilitytools.com/.well-known/api-catalog) 
 
 ## Connect an agent
 
+[Try a live MCP search](https://www.openutilitytools.com/developers/#mcp) in the browser. To connect an assistant, add a remote server using Streamable HTTP, paste `https://www.openutilitytools.com/mcp` and leave authentication off. Ask “Find a tool to merge PDFs.” Opening the server URL directly in a browser sends a GET request and returns HTTP 405.
+
 [Skill index](https://www.openutilitytools.com/.well-known/agent-skills/index.json) lists Markdown instructions and SHA-256 digests. Verify the raw bytes before using a skill.
 
 For [MCP](https://www.openutilitytools.com/.well-known/mcp/server-card.json), use Streamable HTTP at `https://www.openutilitytools.com/mcp`. Clients using `2026-07-28` can call `server/discover` and send [per-request metadata and headers](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).
@@ -32,7 +34,7 @@ In browsers with WebMCP, call `local_search_tools` with a query, `local_get_tool
 
 ## Run tools locally
 
-Install `@open-utility-tools/core` at the version listed in the catalog. The [language guide](https://github.com/saikiranreddyuppula/open-utility-tools/blob/main/docs/libraries.md) covers Python, Java, Go and Rust.
+Follow the [library installation instructions](https://www.openutilitytools.com/developers/#install) for JavaScript and TypeScript, or choose a [Python, Rust, Java or Go library](https://www.openutilitytools.com/developers/#libraries). For npm, install `@open-utility-tools/core` at the version listed in the catalog.
 
 ```js
 import { discover, run } from '@open-utility-tools/core/agent';

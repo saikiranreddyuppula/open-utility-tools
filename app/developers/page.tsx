@@ -9,6 +9,7 @@ import {
   Copy,
   FileCode2,
   Package,
+  Plug,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
@@ -16,9 +17,12 @@ import {
 import { CopyButton } from '@/components/tools/copy-button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { HOME_OG_IMAGE, OG_HEIGHT, OG_WIDTH, SITE_NAME, X_HANDLE } from '@/lib/seo/site';
+import { HOME_OG_IMAGE, OG_HEIGHT, OG_WIDTH, SITE_NAME, SITE_URL, X_HANDLE } from '@/lib/seo/site';
 
 import { PACKAGE_NAME, PACKAGE_VERSION } from '@/lib/npm-usage';
+import { McpExample } from './mcp-example';
+
+const MCP_URL = `${SITE_URL}/mcp`;
 const NPM_URL = 'https://www.npmjs.com/package/@open-utility-tools/core';
 const GITHUB_URL = 'https://github.com/saikiranreddyuppula/open-utility-tools';
 const RELEASE_URL = `${GITHUB_URL}/releases/tag/core-v${PACKAGE_VERSION}`;
@@ -126,6 +130,7 @@ func main() {
 const sections = [
   { id: 'install', label: 'Install' },
   { id: 'libraries', label: 'Language libraries' },
+  { id: 'mcp', label: 'Try MCP' },
   { id: 'agents', label: 'Local agents' },
   { id: 'imports', label: 'Imports' },
   { id: 'runtime', label: 'Runtime' },
@@ -204,7 +209,7 @@ const runtimeFacts = [
 export const metadata: Metadata = {
   title: 'Developer Docs',
   description:
-    'Install Open Utility Tools for JavaScript, Python, Rust, Java and Go. Find runtime requirements, supported local operations and working examples.',
+    'Search the Open Utility Tools catalog with MCP or install a local library for JavaScript, TypeScript, Python, Rust, Java or Go.',
   alternates: { canonical: '/developers/' },
   robots: {
     index: true,
@@ -261,8 +266,9 @@ export default function DevelopersPage() {
                 Developer docs
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-                Use JavaScript directly or explore the <a className="underline" href="#libraries">Python, Rust, Java and Go libraries</a>.
-                The <a href="/catalog.json" className="underline">JSON catalog</a> lists website metadata. Use the capability field to select an execution method or open the website.
+                <a className="underline" href="#mcp">Try MCP</a> to search the{' '}
+                <a href="/catalog.json" className="underline">tool catalog</a> from your AI assistant.
+                To run utilities in your own code, <a className="underline" href="#install">install a library</a>.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -325,8 +331,13 @@ export default function DevelopersPage() {
           <section id="install" className="scroll-mt-20">
             <SectionHeader
               icon={<Terminal className="size-4" />}
-              title="JavaScript and TypeScript"
-              description="The package is public on npm and ships ESM plus generated TypeScript declarations."
+              title="Install a library"
+              description={
+                <>
+                  For JavaScript and TypeScript, run this command in your project directory.{' '}
+                  <a className="underline" href="#libraries">See Python, Rust, Java and Go instructions.</a>
+                </>
+              }
             />
             <CodeBlock code={installCommand} language="sh" />
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -377,6 +388,30 @@ export default function DevelopersPage() {
               <a className="underline" href={GITHUB_URL + '/blob/main/docs/libraries.md'}>
                 Installation and compatibility guide
               </a>
+            </p>
+          </section>
+
+          <section id="mcp" className="scroll-mt-20">
+            <SectionHeader
+              icon={<Plug className="size-4" />}
+              title="Try MCP"
+              description="Use the Model Context Protocol (MCP) to find utilities from your AI assistant. Searches use public keywords. Files stay on your device."
+            />
+            <McpExample />
+            <h3 className="mt-5 text-sm font-semibold">Connect your assistant</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Add a remote MCP server in your assistant’s settings. Choose <strong>Streamable HTTP</strong> and
+              paste this URL. Leave authentication off.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3">
+              <code className="min-w-0 break-all text-xs sm:text-sm">{MCP_URL}</code>
+              <CopyButton value={MCP_URL} label="Copy URL" variant="outline" />
+            </div>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              Ask “Find a tool to merge PDFs.” Your assistant can search by keyword with{' '}
+              <code>search_tools</code> or look up a slug like <code>merge-pdf</code> with <code>get_tool</code>.
+              The server accepts POST requests. Opening the URL in a browser sends GET and returns HTTP 405.{' '}
+              <a className="underline" href="/developers.md">Protocol examples</a>
             </p>
           </section>
 
@@ -542,7 +577,7 @@ function SectionHeader({
 }: {
   icon: ReactNode;
   title: string;
-  description: string;
+  description: ReactNode;
 }) {
   return (
     <div className="mb-4">

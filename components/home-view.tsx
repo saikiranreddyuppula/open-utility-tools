@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Search, ArrowRight, ShieldCheck, WifiOff, Cpu } from 'lucide-react';
+import { Search, ArrowRight, ShieldCheck, WifiOff, Cpu, Package, Plug } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Icon } from '@/components/icon';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ToolCard } from '@/components/tools/tool-card';
 import {
@@ -51,7 +52,7 @@ export function HomeView() {
           }}
           aria-hidden
         />
-        <div className="relative mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-24">
+        <div className="relative mx-auto max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-16">
           <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-3 py-1 text-2xs font-medium text-muted-foreground backdrop-blur">
             <span className="inline-block size-1.5 rounded-full bg-success" />
             Browser-based · open source
@@ -59,9 +60,9 @@ export function HomeView() {
           <h1 className="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
             Open Utility Tools
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-            {TOTAL_TOOL_COUNT} free utilities for PDFs, images, text and code.
-            Process files and text in your browser without uploading them or signing up.
+          <p className="mx-auto mt-4 max-w-xl text-sm text-balance text-muted-foreground sm:text-base">
+            {TOTAL_TOOL_COUNT.toLocaleString('en-US')} free utilities for PDFs, images, text and code.
+            Find tools here or through your AI assistant with MCP. No uploads or sign-up.
           </p>
 
           {/* Hero search */}
@@ -70,12 +71,29 @@ export function HomeView() {
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search tools — base64, jwt, image, pdf, uuid…"
+              placeholder="Search tools — PDF, JSON…"
               className="h-12 rounded-xl pl-10 text-base shadow-sm"
               aria-label="Search tools"
               autoComplete="off"
             />
           </div>
+
+          {!searching && (
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+              <Button asChild size="lg" className="h-10 rounded-lg sm:has-[>svg]:px-4">
+                <Link href="/developers/#mcp">
+                  <Plug aria-hidden />
+                  Try MCP
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-10 rounded-lg bg-background sm:has-[>svg]:px-4">
+                <Link href="/developers/#install">
+                  <Package aria-hidden />
+                  Install a library
+                </Link>
+              </Button>
+            </div>
+          )}
 
           {/* Trust badges */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-2xs text-muted-foreground">
@@ -119,7 +137,7 @@ export function HomeView() {
                 <div>
                   <h2 className="text-xl font-semibold tracking-tight">Browse by category</h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {TOTAL_TOOL_COUNT} tools across {cats.length} categories.
+                    {TOTAL_TOOL_COUNT.toLocaleString('en-US')} tools across {cats.length} categories.
                   </p>
                 </div>
               </div>
