@@ -48,6 +48,28 @@ try {
       assert.doesNotMatch(await main.innerText(), /Infinity|NaN/);
     };
 
+    for (const [operand, expected] of [['2', '0'], ['2.000000001', '1e-9'], ['1.999999999', '-1e-9']]) {
+      await x.fill(operand);
+      assert.equal(await main.getByRole('status').innerText(), `At x = ${operand}, value ${expected}, derivative 1`);
+      await main.getByText(expected, { exact: true }).waitFor();
+      await copy(`Copy P(${operand})`, expected);
+      await copy('Copy evaluation and derivative',
+        `P(x) = x^2 − 3x + 2\nP(${operand}) = ${expected}\nP'(x) = 2x − 3\nP'(${operand}) = 1`);
+    }
+    await coeffs.fill('1,-4,4');
+    await x.fill('2.000000001');
+    await main.getByText('2e-9', { exact: true }).waitFor();
+    assert.match(await main.getByRole('status').innerText(), /derivative 2e-9$/);
+    await copy("Copy P'(2.000000001)", '2e-9');
+    await copy('Copy evaluation and derivative',
+      "P(x) = x^2 − 4x + 4\nP(2.000000001) = 0\nP'(x) = 2x − 4\nP'(2.000000001) = 2e-9");
+    await coeffs.fill('1,0');
+    for (const [operand, expected] of [['5e-9', '0.00000001'], ['-5e-324', '-5e-324']]) {
+      await x.fill(operand);
+      await copy(`Copy P(${operand})`, expected);
+    }
+    await audit();
+
     await coeffs.fill('100000000,0');
     await x.fill('0.000000004');
     for (const label of ['P(4e-9)', "P'(4e-9)", 'x = 4e-9']) {
