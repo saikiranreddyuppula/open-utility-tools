@@ -74,7 +74,12 @@ function toHex({ r, g, b }: RGB): string {
   return `#${c(r)}${c(g)}${c(b)}`;
 }
 function rgbStr({ r, g, b }: RGB): string { return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`; }
-function hslStr({ h, s, l }: HSL): string { return `hsl(${Math.round(h)}, ${Math.round(s)}%, ${Math.round(l)}%)`; }
+function hslStr(rgb: RGB): string {
+  // Serialize the displayed 8-bit swatch, not a pre-rounding rotation on a channel boundary.
+  const { h, s, l } = rgbToHsl(rgb);
+  const fmt = (v: number) => Number(v.toFixed(2));
+  return `hsl(${fmt(h)}, ${fmt(s)}%, ${fmt(l)}%)`;
+}
 
 // CSS filter hue-rotate() per the SVG/CSS Filter Effects luminance-preserving matrix.
 function cssHueRotate(rgb: RGB, deg: number): RGB {
@@ -101,7 +106,8 @@ function cssHueRotate(rgb: RGB, deg: number): RGB {
   };
 }
 
-function Result({ title, rgb, hsl }: { title: string; rgb: RGB; hsl?: HSL }) {
+function Result({ title, rgb, showHsl }: { title: string; rgb: RGB; showHsl?: boolean }) {
+  const hsl = showHsl ? hslStr(rgb) : null;
   return (
     <div className="flex flex-col gap-2">
       <div className="h-24 w-full rounded-md border" style={{ backgroundColor: rgbStr(rgb) }} />
@@ -117,7 +123,10 @@ function Result({ title, rgb, hsl }: { title: string; rgb: RGB; hsl?: HSL }) {
       {hsl && (
         <div className="flex items-center justify-between rounded-md border bg-muted/30 px-2 py-1">
           <span className="text-2xs text-muted-foreground">HSL</span>
-          <span className="flex items-center gap-1 font-mono text-xs"><span>{hslStr(hsl)}</span><CopyButton label={`Copy ${title} HSL`} value={hslStr(hsl)} size="icon-sm" /></span>
+          <span className="flex min-w-0 items-center gap-1 font-mono text-xs">
+            <span className="text-right">{hsl}</span>
+            <CopyButton label={`Copy ${title} HSL`} value={hsl} size="icon-sm" />
+          </span>
         </div>
       )}
     </div>
@@ -137,9 +146,7 @@ export default function HueRotateCalculatorTool() {
     const cssRotated = cssHueRotate(rgb, angle);
     return {
       base: rgb,
-      baseHsl: hsl,
       hslRotated,
-      hslRotatedHsl: rotHsl,
       cssRotated,
       cssString: `hue-rotate(${angle}deg)`,
     };
@@ -181,8 +188,8 @@ export default function HueRotateCalculatorTool() {
             <CopyButton label="Copy CSS filter function" value={result.cssString} size="icon-sm" />
           </PanelHeader>
           <div className="grid grid-cols-1 gap-4 p-3 sm:grid-cols-3">
-            <Result title="Base" rgb={result.base} hsl={result.baseHsl} />
-            <Result title="True HSL hue rotation" rgb={result.hslRotated} hsl={result.hslRotatedHsl} />
+            <Result title="Base" rgb={result.base} showHsl />
+            <Result title="True HSL hue rotation" rgb={result.hslRotated} showHsl />
             <Result title={`CSS filter: ${result.cssString}`} rgb={result.cssRotated} />
           </div>
           <div className="px-3 pb-3">

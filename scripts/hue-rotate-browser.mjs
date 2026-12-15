@@ -91,6 +91,44 @@ try {
     await input.fill('bad color');
     await input.fill('rgb(10,20,30)');
     await copy('Copy Base HEX', '#0a141e');
+    const cases = [
+      ['#3b82f6', 60, '#af3bf6'],
+      ['#010000', 120, '#000100'],
+      ['#fffffe', 120, '#feffff'],
+      ['#808080', -90, '#808080'],
+      ['rgb(9.6,20.1,30.3)', 60, '#140a1e'],
+      ['#ff00ff', 120, '#ffff00'],
+      ['#ff0000', -60, '#ff00ff'],
+      ['#ff0000', 360, '#ff0000'],
+      ['#123456', 37],
+    ];
+    const samples = [];
+    for (const [color, angle, expected] of cases) {
+      await input.fill(color);
+      await main.getByLabel(/^Rotation:/).fill(String(angle));
+      const swatches = await hex.allTextContents();
+      if (expected) assert.equal(swatches[1], expected, color);
+      const hsl = await main.getByText(/^hsl\(/).allTextContents();
+      assert.equal(hsl.length, 2);
+      for (const [i, title] of ['Base', 'True HSL hue rotation'].entries()) {
+        await copy(`Copy ${title} HEX`, swatches[i]);
+        await copy(`Copy ${title} HSL`, hsl[i]);
+        const copied = await page.evaluate(() => navigator.clipboard.readText());
+        const rendered = await page.evaluate((value) => {
+          const ctx = document.createElement('canvas').getContext('2d');
+          ctx.fillStyle = value;
+          return ctx.fillStyle;
+        }, copied);
+        assert.equal(rendered, swatches[i], `${color} ${angle}: ${title} ${copied}`);
+        samples.push({ copied, hex: swatches[i] });
+      }
+    }
+    await audit();
+    await page.goto(origin + '/tools/hsl-to-hex/');
+    await main.getByRole('textbox', { name: 'HSL / HSLA' }).fill(samples.map((s) => s.copied).join('\n'));
+    const output = main.getByRole('textbox', { name: 'Result' });
+    await page.waitForFunction(() => document.querySelector('main textarea[readonly]')?.value);
+    assert.deepEqual((await output.inputValue()).split('\n'), samples.map((s) => s.hex));
     assert.deepEqual(errors, []);
     await page.close();
     console.log(width, 'passed: search, opaque inputs, invalid/recovery, distinct outputs, clipboard and axe');
