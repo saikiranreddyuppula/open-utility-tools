@@ -8,7 +8,11 @@ import { ErrorBanner } from '@/components/tools/error-banner';
 import { Input } from '@/components/ui/input';
 
 function fmt(n: number): string {
-  return n.toLocaleString(undefined, { maximumFractionDigits: 8 });
+  if (n === 0) return '0';
+  // Below half a unit in the last displayed place, decimal rounding hides the sign and magnitude.
+  const maximumFractionDigits = 8;
+  if (Math.abs(n) < 0.5 * 10 ** -maximumFractionDigits) return Number(n.toPrecision(7)).toString();
+  return n.toLocaleString(undefined, { maximumFractionDigits });
 }
 
 // Build a readable polynomial string from coefficients (highest degree first).
