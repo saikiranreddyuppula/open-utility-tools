@@ -1,6 +1,6 @@
 # Open Utility Tools — full catalog
 
-> 1042 browser tools. Each URL runs locally; nothing is uploaded.
+> 1044 browser tools. Each URL runs locally; nothing is uploaded.
 
 Index: https://www.openutilitytools.com/llms.txt
 
@@ -54,11 +54,12 @@ Convert, resize, compress & inspect images (43). Markdown index: https://www.ope
 
 ## PDF
 
-Merge, split, rotate & build PDFs (5). Markdown index: https://www.openutilitytools.com/llms/pdf.md
+Merge, split, rotate & build PDFs (6). Markdown index: https://www.openutilitytools.com/llms/pdf.md
 
 - [Image to PDF](https://www.openutilitytools.com/tools/image-to-pdf/): Combine JPG, PNG & other images into a single PDF — one image per page, entirely in your browser.
 - [Merge PDF](https://www.openutilitytools.com/tools/merge-pdf/): Combine multiple PDFs into one, reorder by drag — entirely in your browser.
 - [PDF Info & Metadata](https://www.openutilitytools.com/tools/pdf-metadata/): Inspect a PDF’s page count, version, and document metadata.
+- [PDF to Speech](https://www.openutilitytools.com/tools/pdf-to-speech/): Read selected PDF pages aloud, correct the extracted text and save English audio as a WAV file.
 - [Rotate PDF](https://www.openutilitytools.com/tools/rotate-pdf/): Rotate all or selected pages of a PDF by 90, 180 or 270 degrees.
 - [Split / Extract PDF Pages](https://www.openutilitytools.com/tools/split-pdf/): Extract or delete a selection of pages from a PDF (e.g. 1,3,5-8).
 
@@ -296,7 +297,7 @@ Convert between data & text formats (107). Markdown index: https://www.openutili
 
 ## Text
 
-Transform, analyze & clean text (112). Markdown index: https://www.openutilitytools.com/llms/text.md
+Transform, analyze & clean text (113). Markdown index: https://www.openutilitytools.com/llms/text.md
 
 - [Acronym Extractor](https://www.openutilitytools.com/tools/acronym-expander-finder/): Find acronyms in text and pair them with the expansions defined nearby.
 - [Acronym Maker](https://www.openutilitytools.com/tools/acronym-maker/): Build an acronym or initialism from a phrase using configurable rules.
@@ -397,6 +398,7 @@ Transform, analyze & clean text (112). Markdown index: https://www.openutilityto
 - [Text Case Statistics Report](https://www.openutilitytools.com/tools/text-case-statistics-report/): Counts uppercase, lowercase, digit, punctuation and whitespace characters and reports their percentages.
 - [Text Diff](https://www.openutilitytools.com/tools/text-diff/): Compare two texts line-by-line and highlight additions and removals.
 - [Text Statistics & Frequency](https://www.openutilitytools.com/tools/text-statistics/): Analyze word frequency, character distribution and readability of text.
+- [Text to Speech](https://www.openutilitytools.com/tools/text-to-speech/): Listen to text or a TXT file, review a spoken summary or save English narration as a WAV file.
 - [Text Truncator](https://www.openutilitytools.com/tools/text-truncator/): Truncate text or each line to a maximum length by characters or words, appending an ellipsis or custom suffix.
 - [Text Wrapper](https://www.openutilitytools.com/tools/text-wrap/): Hard-wrap text to a fixed column width, breaking on word boundaries, with optional hanging indent and break-long-word handling.
 - [Title Case Converter](https://www.openutilitytools.com/tools/title-case/): Apply proper headline title case following style rules that keep small words like a, an, and, the lowercase except as the first or last word.

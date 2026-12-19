@@ -9,7 +9,7 @@ const meta: ToolMetaStatic = {
   tags: ['reading', 'time', 'words', 'speech', 'wpm'],
   keywords: ['reading time', 'speaking time', 'words per minute', 'wpm', 'speech duration', 'estimate'],
   icon: 'Clock3',
-  relatedTools: [],
+  relatedTools: ['text-to-speech'],
 };
 
 export default meta;
