@@ -1352,6 +1352,10 @@
       "types": "./dist/tools/data/ascii-table-from-csv.d.ts",
       "import": "./dist/tools/data/ascii-table-from-csv.js"
     },
+    "./tools/data/batch-file-renamer": {
+      "types": "./dist/tools/data/batch-file-renamer.d.ts",
+      "import": "./dist/tools/data/batch-file-renamer.js"
+    },
     "./tools/data/csv-add-row-numbers": {
       "types": "./dist/tools/data/csv-add-row-numbers.d.ts",
       "import": "./dist/tools/data/csv-add-row-numbers.js"
@@ -1491,6 +1495,10 @@
     "./tools/data/data-yaml-frontmatter-extractor": {
       "types": "./dist/tools/data/data-yaml-frontmatter-extractor.d.ts",
       "import": "./dist/tools/data/data-yaml-frontmatter-extractor.js"
+    },
+    "./tools/data/duplicate-file-finder": {
+      "types": "./dist/tools/data/duplicate-file-finder.d.ts",
+      "import": "./dist/tools/data/duplicate-file-finder.js"
     },
     "./tools/data/fixed-width-to-csv": {
       "types": "./dist/tools/data/fixed-width-to-csv.d.ts",
@@ -1724,6 +1732,10 @@
       "types": "./dist/tools/data/markdown-table-to-json.d.ts",
       "import": "./dist/tools/data/markdown-table-to-json.js"
     },
+    "./tools/data/merge-csv-files": {
+      "types": "./dist/tools/data/merge-csv-files.d.ts",
+      "import": "./dist/tools/data/merge-csv-files.js"
+    },
     "./tools/data/ndjson-field-filter": {
       "types": "./dist/tools/data/ndjson-field-filter.d.ts",
       "import": "./dist/tools/data/ndjson-field-filter.js"
@@ -1751,6 +1763,10 @@
     "./tools/data/spdx-license-inventory": {
       "types": "./dist/tools/data/spdx-license-inventory.d.ts",
       "import": "./dist/tools/data/spdx-license-inventory.js"
+    },
+    "./tools/data/split-csv-file": {
+      "types": "./dist/tools/data/split-csv-file.d.ts",
+      "import": "./dist/tools/data/split-csv-file.js"
     },
     "./tools/data/sql-create-table-from-csv": {
       "types": "./dist/tools/data/sql-create-table-from-csv.d.ts",
@@ -2007,6 +2023,10 @@
     "./tools/encoding/protobuf-binary-decoder": {
       "types": "./dist/tools/encoding/protobuf-binary-decoder.d.ts",
       "import": "./dist/tools/encoding/protobuf-binary-decoder.js"
+    },
+    "./tools/encoding/text-file-to-utf8": {
+      "types": "./dist/tools/encoding/text-file-to-utf8.d.ts",
+      "import": "./dist/tools/encoding/text-file-to-utf8.js"
     },
     "./tools/encoding/url-encode": {
       "types": "./dist/tools/encoding/url-encode.d.ts",

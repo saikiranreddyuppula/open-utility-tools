@@ -1,22 +1,22 @@
 # Built Tools
 
-Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **1037 tools** across 12 categories — 11 use Rust/WASM. All run 100% client-side.
+Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **1042 tools** across 12 categories — 11 use Rust/WASM. All run 100% client-side.
 
 | Category | Count |
 |---|---|
 | Image | 43 |
 | PDF | 5 |
-| Data | 111 |
+| Data | 115 |
 | Converters | 107 |
 | Text | 112 |
 | Crypto & Hash | 71 |
-| Encoding | 55 |
+| Encoding | 56 |
 | Generators | 73 |
 | Web & Dev | 198 |
 | Time & Date | 60 |
 | Math & Units | 130 |
 | Color | 72 |
-| **Total** | **1037** |
+| **Total** | **1042** |
 
 
 ## Image (43)
@@ -73,9 +73,10 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **10
 - **Rotate PDF** 🦀 — `/tools/rotate-pdf` — Rotate all or selected pages of a PDF by 90, 180 or 270 degrees.
 - **Split / Extract PDF Pages** 🦀 — `/tools/split-pdf` — Extract or delete a selection of pages from a PDF (e.g. 1,3,5-8).
 
-## Data (111)
+## Data (115)
 
 - **ASCII Box Table from CSV** — `/tools/ascii-table-from-csv` — Render CSV as a bordered ASCII or Unicode box-drawing table for READMEs, code comments, and terminals.
+- **Batch File Renamer** — `/tools/batch-file-renamer` — Rename copies with lowercase names, numbers or text replacements. Check for conflicts and download one ZIP.
 - **CSV Add Row Numbers** — `/tools/csv-add-row-numbers` — Prepend or append a sequential ID / row-number column to a CSV with a configurable start, step, padding, and prefix/suffix.
 - **CSV Change Report** — `/tools/table-reconcile` — Find inserted, removed and edited records by ID even when rows move.
 - **CSV Column Math** — `/tools/csv-column-math` — Add a computed column to a CSV using an arithmetic expression over existing numeric columns, evaluated safely without eval.
@@ -104,6 +105,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **10
 - **CSV Viewer** — `/tools/csv-viewer` — Paste CSV and view it as a sortable, searchable table.
 - **Delimited Column Reorder** — `/tools/data-tsv-column-reorder` — Reorders, drops, or duplicates columns in CSV/TSV data by index or header name.
 - **Dependency Build Order** — `/tools/topological-batches` — Group dependent jobs into parallel stages and flag blocked work.
+- **Duplicate File Finder** — `/tools/duplicate-file-finder` — Find byte-for-byte matches among selected files and save a report showing how much space extra copies take.
 - **Fixed-Width to CSV** — `/tools/fixed-width-to-csv` — Parse fixed-width / column-aligned text into CSV by defining field widths or cut positions.
 - **Histogram Quantile Estimate** — `/tools/histogram-quantile` — Estimate a quantile from cumulative monitoring buckets when raw samples are unavailable.
 - **HTML Table to CSV** — `/tools/html-table-to-csv` — Extract one or all <table> elements from pasted HTML into CSV.
@@ -168,6 +170,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **10
 - **Markdown Front Matter Extractor** — `/tools/data-yaml-frontmatter-extractor` — Splits Markdown into its YAML/TOML front matter and body, and parses the front matter to JSON.
 - **Markdown Table Formatter** — `/tools/markdown-table-formatter` — Reformat a messy Markdown table into clean column-aligned pipes with chosen alignment.
 - **Markdown Table to JSON** — `/tools/markdown-table-to-json` — Convert a Markdown table into a JSON array of objects keyed by the header row.
+- **Merge CSV Files** — `/tools/merge-csv-files` — Append CSV files under one header. Match columns by name even when exports use a different order.
 - **NDJSON Field Filter** — `/tools/ndjson-field-filter` — Select, drop, or rename fields across NDJSON records.
 - **NDJSON to CSV** — `/tools/ndjson-to-csv` — Convert newline-delimited JSON objects into a CSV table with a unified header.
 - **NDJSON to JSON Array** — `/tools/ndjson-to-json-array` — Convert NDJSON / JSON Lines to a single JSON array and back.
@@ -175,6 +178,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **10
 - **npm Duplicate Versions** — `/tools/npm-version-skew` — Find dependencies installed at multiple versions in a package-lock file.
 - **Request Latency Percentiles** — `/tools/request-percentiles` — Measure tail latency and the share of requests within a target.
 - **SPDX License Inventory** — `/tools/spdx-license-inventory` — Group SPDX packages by declared license and flag missing declarations.
+- **Split CSV File** — `/tools/split-csv-file` — Split a CSV by row count or column value. Download a ZIP with the header on every part.
 - **SQL CREATE TABLE from CSV** — `/tools/sql-create-table-from-csv` — Generate a CREATE TABLE statement (with inferred column types) from a CSV header and sample rows.
 - **SQL CREATE TABLE from JSON** — `/tools/sql-create-table-from-json` — Generate a CREATE TABLE statement by inferring columns and types from a JSON array of objects.
 - **SQL Formatter** — `/tools/sql-formatter` — Format and indent SQL queries with keyword casing.
@@ -486,7 +490,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **10
 - **X.509 Certificate Decoder** — `/tools/certificate-decoder-x509` — Decode PEM certificate structure and extract subject, issuer, validity, SAN hints, and fingerprints when visible.
 - **XOR Cipher** — `/tools/xor-cipher` — Encrypt or decrypt text with a repeating-key XOR, output as hex or Base64 and back.
 
-## Encoding (55)
+## Encoding (56)
 
 - **ASCII / Code Point Converter** — `/tools/encoding-ascii-code-point` — Convert text to ASCII/Unicode code point numbers and convert numeric lists back to text.
 - **ASCII ↔ EBCDIC Converter** — `/tools/encoding-ebcdic-converter` — Convert text between ASCII/Latin-1 and IBM EBCDIC code pages, byte for byte.
@@ -529,6 +533,7 @@ Auto-generated from the live registry (`bun run scripts/gen-tools-doc.ts`). **10
 - **ROT-N Cipher (Custom Rotation)** — `/tools/encoding-rot-n-cipher` — Apply a Caesar-style rotation with any shift 0-25, with brute-force preview of all shifts.
 - **Shell Argument Escaper / Quoter** — `/tools/encoding-shell-arg-escape` — Safely quote text as a single shell argument for POSIX sh/bash or PowerShell.
 - **SQL String Escaper** — `/tools/encoding-sql-string-escape` — Escape text into a safe SQL string literal for common database dialects.
+- **Text File to UTF-8** — `/tools/text-file-to-utf8` — Convert UTF-16, Windows-1252 or UTF-8 files to UTF-8. Check the text and choose whether to include a byte order mark.
 - **Text to Binary** — `/tools/binary-text` — Convert text to its binary (and back), with a configurable separator.
 - **Unicode Confusables / Homoglyph Detector** — `/tools/encoding-unicode-confusables-detector` — Detect and normalize visually deceptive lookalike characters in text.
 - **Unicode Escape / Unescape** — `/tools/encoding-unicode-escape` — Convert characters to \uXXXX escape sequences or unescape them back to readable Unicode text.

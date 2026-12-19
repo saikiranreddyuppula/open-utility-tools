@@ -1,7 +1,10 @@
 /** RFC 4180-ish CSV parsing & serialization (handles quotes, commas, newlines). */
 
-export function parseCsv(text: string, delimiter = ','): string[][] {
+// File imports opt into strict syntax and bounded allocation. Paste tools stay permissive.
+export function parseCsv(text: string, delimiter = ',', limits?: { maxCells: number }): string[][] {
   const rows: string[][] = [];
+  let cells = 0;
+  let quoted = false;
   let row: string[] = [];
   let field = '';
   let inQuotes = false;
@@ -9,6 +12,7 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
   const n = text.length;
 
   while (i < n) {
+    if (limits && cells >= limits.maxCells) throw new Error('Too many CSV cells. Use a smaller file.');
     const ch = text[i]!;
     if (inQuotes) {
       if (ch === '"') {
@@ -18,6 +22,7 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
           continue;
         }
         inQuotes = false;
+        quoted = true;
         i++;
         continue;
       }
@@ -25,23 +30,31 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
       i++;
       continue;
     }
+    if (limits && quoted && ch !== delimiter && ch !== '\r' && ch !== '\n') {
+      throw new Error(`Unexpected text after a closing quote in record ${rows.length + 1}.`);
+    }
     if (ch === '"') {
+      if (limits && field) throw new Error(`Unexpected quote in record ${rows.length + 1}.`);
       inQuotes = true;
       i++;
       continue;
     }
     if (ch === delimiter) {
       row.push(field);
+      cells++;
+      quoted = false;
       field = '';
       i++;
       continue;
     }
-    if (ch === '\r') {
+    if (ch === '\r' && (!limits || text[i + 1] === '\n')) {
       i++;
       continue;
     }
-    if (ch === '\n') {
+    if (ch === '\n' || ch === '\r') {
       row.push(field);
+      cells++;
+      quoted = false;
       rows.push(row);
       row = [];
       field = '';
@@ -52,7 +65,9 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
     i++;
   }
   // last field/row
-  if (field.length > 0 || row.length > 0) {
+  if (limits && inQuotes) throw new Error(`Close the quote in record ${rows.length + 1}.`);
+  if (field.length > 0 || row.length > 0 || (limits && quoted)) {
+    if (limits && cells >= limits.maxCells) throw new Error('Too many CSV cells. Use a smaller file.');
     row.push(field);
     rows.push(row);
   }

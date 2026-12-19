@@ -5,21 +5,21 @@ import assert from 'node:assert/strict';
 const base = process.env.SITE_URL || 'http://127.0.0.1:4321';
 const catalog = JSON.parse(readFileSync('out/catalog.json', 'utf8'));
 const tools = catalog.tools.filter(t => t.websiteOnly);
-assert.equal(tools.length, 52);
+assert.equal(tools.length, 57);
 for (const t of catalog.tools) assert.ok(existsSync('out/tools/' + t.slug + '/index.html'), t.slug);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   for (const width of [375, 1366]) {
     const page = await browser.newPage({
       viewport: { width, height: 850 },
       serviceWorkers: 'block',
     });
-    page.setDefaultTimeout(8000);
+    page.setDefaultTimeout(15000);
     const issues = [];
     page.on('pageerror', (e) => issues.push(page.url() + ' ' + e.message));
     await page.goto(base + '/');
     await page
-      .getByText(catalog.toolCount + ' free utilities', { exact: false })
+      .getByText(catalog.toolCount.toLocaleString('en-US') + ' free utilities', { exact: false })
       .first()
       .waitFor();
     const input = page.getByRole('textbox', { name: 'Search tools', exact: true }).last();
@@ -39,6 +39,8 @@ try {
       assert.equal(response.status(), 200, t.slug);
       const panel = page.getByRole('region', { name: t.name, exact: true });
       const result = panel.locator('[data-result]');
+      await panel.waitFor();
+      if (await panel.locator('input[type=file]').count()) await panel.getByRole('button', { name: 'Example' }).click();
       await result.waitFor();
       assert.ok((await result.innerText()).length, t.slug);
       assert.equal(

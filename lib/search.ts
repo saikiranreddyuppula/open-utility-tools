@@ -5,6 +5,11 @@ export type SearchableTool = Pick<ToolMetaStatic, 'name' | 'slug' | 'description
 };
 
 const aliases: Record<string, string[]> = {
+  'merge-csv-files': ['combine csv', 'append csv', 'stack csv files'],
+  'text-file-to-utf8': [
+    'file encoding converter', 'utf16 to utf8', 'utf-16 to utf-8', 'utf-16le to utf-8',
+    'utf-16be to utf-8', 'windows-1252 to utf-8', 'text file to utf8',
+  ],
   'jwt-decoder': ['jwt'],
   'uuid-generator': ['uuid'],
   'base64-text': ['base64'],

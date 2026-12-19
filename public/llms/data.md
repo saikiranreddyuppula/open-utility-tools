@@ -2,13 +2,14 @@
 
 > JSON, CSV, YAML — format, validate, convert
 
-111 tools. Each runs entirely in the browser.
+115 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/data/
 
 ## Tools
 
 - [ASCII Box Table from CSV](https://www.openutilitytools.com/tools/ascii-table-from-csv/): Render CSV as a bordered ASCII or Unicode box-drawing table for READMEs, code comments, and terminals.
+- [Batch File Renamer](https://www.openutilitytools.com/tools/batch-file-renamer/): Rename copies with lowercase names, numbers or text replacements. Check for conflicts and download one ZIP.
 - [CSV Add Row Numbers](https://www.openutilitytools.com/tools/csv-add-row-numbers/): Prepend or append a sequential ID / row-number column to a CSV with a configurable start, step, padding, and prefix/suffix.
 - [CSV Change Report](https://www.openutilitytools.com/tools/table-reconcile/): Find inserted, removed and edited records by ID even when rows move.
 - [CSV Column Math](https://www.openutilitytools.com/tools/csv-column-math/): Add a computed column to a CSV using an arithmetic expression over existing numeric columns, evaluated safely without eval.
@@ -37,6 +38,7 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [CSV Viewer](https://www.openutilitytools.com/tools/csv-viewer/): Paste CSV and view it as a sortable, searchable table.
 - [Delimited Column Reorder](https://www.openutilitytools.com/tools/data-tsv-column-reorder/): Reorders, drops, or duplicates columns in CSV/TSV data by index or header name.
 - [Dependency Build Order](https://www.openutilitytools.com/tools/topological-batches/): Group dependent jobs into parallel stages and flag blocked work.
+- [Duplicate File Finder](https://www.openutilitytools.com/tools/duplicate-file-finder/): Find byte-for-byte matches among selected files and save a report showing how much space extra copies take.
 - [Fixed-Width to CSV](https://www.openutilitytools.com/tools/fixed-width-to-csv/): Parse fixed-width / column-aligned text into CSV by defining field widths or cut positions.
 - [Histogram Quantile Estimate](https://www.openutilitytools.com/tools/histogram-quantile/): Estimate a quantile from cumulative monitoring buckets when raw samples are unavailable.
 - [HTML Table to CSV](https://www.openutilitytools.com/tools/html-table-to-csv/): Extract one or all <table> elements from pasted HTML into CSV.
@@ -101,6 +103,7 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [Markdown Front Matter Extractor](https://www.openutilitytools.com/tools/data-yaml-frontmatter-extractor/): Splits Markdown into its YAML/TOML front matter and body, and parses the front matter to JSON.
 - [Markdown Table Formatter](https://www.openutilitytools.com/tools/markdown-table-formatter/): Reformat a messy Markdown table into clean column-aligned pipes with chosen alignment.
 - [Markdown Table to JSON](https://www.openutilitytools.com/tools/markdown-table-to-json/): Convert a Markdown table into a JSON array of objects keyed by the header row.
+- [Merge CSV Files](https://www.openutilitytools.com/tools/merge-csv-files/): Append CSV files under one header. Match columns by name even when exports use a different order.
 - [NDJSON Field Filter](https://www.openutilitytools.com/tools/ndjson-field-filter/): Select, drop, or rename fields across NDJSON records.
 - [NDJSON to CSV](https://www.openutilitytools.com/tools/ndjson-to-csv/): Convert newline-delimited JSON objects into a CSV table with a unified header.
 - [NDJSON to JSON Array](https://www.openutilitytools.com/tools/ndjson-to-json-array/): Convert NDJSON / JSON Lines to a single JSON array and back.
@@ -108,6 +111,7 @@ Hub: https://www.openutilitytools.com/categories/data/
 - [npm Duplicate Versions](https://www.openutilitytools.com/tools/npm-version-skew/): Find dependencies installed at multiple versions in a package-lock file.
 - [Request Latency Percentiles](https://www.openutilitytools.com/tools/request-percentiles/): Measure tail latency and the share of requests within a target.
 - [SPDX License Inventory](https://www.openutilitytools.com/tools/spdx-license-inventory/): Group SPDX packages by declared license and flag missing declarations.
+- [Split CSV File](https://www.openutilitytools.com/tools/split-csv-file/): Split a CSV by row count or column value. Download a ZIP with the header on every part.
 - [SQL CREATE TABLE from CSV](https://www.openutilitytools.com/tools/sql-create-table-from-csv/): Generate a CREATE TABLE statement (with inferred column types) from a CSV header and sample rows.
 - [SQL CREATE TABLE from JSON](https://www.openutilitytools.com/tools/sql-create-table-from-json/): Generate a CREATE TABLE statement by inferring columns and types from a JSON array of objects.
 - [SQL Formatter](https://www.openutilitytools.com/tools/sql-formatter/): Format and indent SQL queries with keyword casing.
