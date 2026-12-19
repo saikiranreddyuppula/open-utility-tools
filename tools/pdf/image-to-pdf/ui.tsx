@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Loader2, X } from 'lucide-react';
 import { zlibSync } from 'fflate';
@@ -162,8 +164,11 @@ function computeGeometry(imgW: number, imgH: number, opts: LayoutOpts): Geometry
   if (landscape) [pw, ph] = [ph, pw];
 
   const m = Math.max(0, opts.marginMm) * MM_TO_PT;
-  const availW = Math.max(1, pw - 2 * m);
-  const availH = Math.max(1, ph - 2 * m);
+  const availW = pw - 2 * m;
+  const availH = ph - 2 * m;
+  if (Math.min(availW / pw, availH / ph) < 0.1) {
+    throw new Error('Margin is too large for this page size. Reduce the margin or choose a larger page.');
+  }
   const scale = Math.min(availW / imgW, availH / imgH);
   const drawW = imgW * scale;
   const drawH = imgH * scale;
@@ -441,19 +446,21 @@ export default function ImageToPdfTool() {
 
       {error && <ErrorBanner error={error} />}
 
-      {items.length === 0 && (
-        <p className="px-1 text-xs text-muted-foreground">
-          Combine images into a single PDF — one image per page. Everything is processed locally in
-          your browser; nothing is uploaded.
-        </p>
-      )}
+      <p className="px-1 text-xs text-muted-foreground">
+        Select your photos or PNGs saved from <Link className="underline" href="/tools/image-threshold-bw/" prefetch={false}>Black &amp; White Threshold</Link>.
+        Use PNG (lossless) for sharp text, create the PDF, and check the page order before downloading.
+        The PDF contains one image per page, not searchable text. Files stay in your browser.
+      </p>
+      <p role="status" className="px-1 text-xs text-muted-foreground">
+        {busy ? 'Creating PDF…' : result ? 'PDF ready to download.' : ''}
+      </p>
 
       {items.length > 0 && (
         <>
           <OptionsBar>
             <Field label="Page size">
               <Select value={pageSize} onValueChange={(v) => { setPageSize(v as PageSize); clearOutput(); }}>
-                <SelectTrigger className="w-36">
+                <SelectTrigger aria-label="Page size" className="w-36">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -469,7 +476,7 @@ export default function ImageToPdfTool() {
             {fixedSize && (
               <Field label="Orientation">
                 <Select value={orientation} onValueChange={(v) => { setOrientation(v as Orientation); clearOutput(); }}>
-                  <SelectTrigger className="w-32">
+                  <SelectTrigger aria-label="Orientation" className="w-32">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -482,8 +489,9 @@ export default function ImageToPdfTool() {
             )}
 
             {fixedSize && (
-              <Field label="Margin" hint="mm">
+              <Field label="Margin" hint="mm" htmlFor="pdf-image-margin">
                 <Input
+                  id="pdf-image-margin"
                   type="number"
                   min={0}
                   value={marginMm}
@@ -495,7 +503,7 @@ export default function ImageToPdfTool() {
 
             <Field label="Format">
               <Select value={format} onValueChange={(v) => { setFormat(v as Format); clearOutput(); }}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger aria-label="Format" className="w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -508,6 +516,7 @@ export default function ImageToPdfTool() {
             {format === 'jpeg' && (
               <Field label={`Quality: ${Math.round(quality * 100)}%`} className="min-w-[140px]">
                 <Slider
+                  aria-label="JPEG quality"
                   value={[quality]}
                   min={0.3}
                   max={1}
@@ -517,8 +526,9 @@ export default function ImageToPdfTool() {
               </Field>
             )}
 
-            <Field label="Background">
+            <Field label="Background" htmlFor="pdf-image-background">
               <Input
+                id="pdf-image-background"
                 type="color"
                 value={bg}
                 onChange={(e) => { setBg(e.target.value); clearOutput(); }}
@@ -586,18 +596,19 @@ export default function ImageToPdfTool() {
                   <span className="font-mono text-2xs text-muted-foreground">
                     {formatBytes(it.file.size)}
                   </span>
-                  <Button size="icon-sm" variant="ghost" onClick={() => move(i, -1)} disabled={i === 0}>
+                  <Button size="icon-sm" variant="ghost" aria-label={`Move page ${i + 1} up`} onClick={() => move(i, -1)} disabled={i === 0}>
                     <ArrowUp className="size-3.5" />
                   </Button>
                   <Button
                     size="icon-sm"
                     variant="ghost"
+                    aria-label={`Move page ${i + 1} down`}
                     onClick={() => move(i, 1)}
                     disabled={i === items.length - 1}
                   >
                     <ArrowDown className="size-3.5" />
                   </Button>
-                  <Button size="icon-sm" variant="ghost" onClick={() => remove(it.id)}>
+                  <Button size="icon-sm" variant="ghost" aria-label={`Remove page ${i + 1}`} onClick={() => remove(it.id)}>
                     <X className="size-3.5" />
                   </Button>
                 </div>
