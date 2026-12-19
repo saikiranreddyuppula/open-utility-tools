@@ -6,6 +6,7 @@ import { Panel, PanelHeader } from '@/components/tools/panel';
 import { ErrorBanner } from '@/components/tools/error-banner';
 import { Button } from '@/components/ui/button';
 import { downloadFile } from '@/lib/download';
+import { kokoroAssets, narrators, profiles } from '@/lib/speech/voices';
 import { assets, englishScript, passages } from '@/lib/speech/text';
 
 function installed() {
@@ -20,6 +21,12 @@ function DevicePlayer({ text, voice, speed }: { text: string; voice: SpeechSynth
   const [error, setError] = useState('');
   const active = useRef<SpeechSynthesisUtterance | null>(null);
   const playing = state === 'playing';
+  // The browser queues one utterance at a time. Read the latest rate even
+  // when the previous utterance's end callback belongs to an older render.
+  const rate = useRef(speed);
+  useEffect(() => {
+    rate.current = speed;
+  }, [speed]);
 
   function cancel() {
     if (!active.current) return;
@@ -50,7 +57,7 @@ function DevicePlayer({ text, voice, speed }: { text: string; voice: SpeechSynth
     active.current = utterance;
     utterance.voice = current;
     utterance.lang = current.lang;
-    utterance.rate = speed;
+    utterance.rate = rate.current;
     utterance.onend = () => {
       if (active.current !== utterance) return;
       active.current = null;
@@ -90,7 +97,7 @@ function DevicePlayer({ text, voice, speed }: { text: string; voice: SpeechSynth
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button
-          className="h-11 grow"
+          className="h-11 grow hover:opacity-100 hover:shadow-md"
           disabled={!text}
           onClick={() => {
             if (!playing) return read(index);
@@ -134,50 +141,144 @@ function DevicePlayer({ text, voice, speed }: { text: string; voice: SpeechSynth
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">
-        Resume repeats the current passage. Choose a WAV voice to save audio.
+        Speed changes take effect on the next passage. Pause and resume to repeat this one.
       </p>
       <ErrorBanner error={error} />
     </>
   );
 }
 
-function WavePlayer({ text, voice, onStart }: { text: string; voice: string; onStart: () => void }) {
-  const [audio, setAudio] = useState<Blob>();
+function Speed({ speed, change }: { speed: number; change: (rate: number) => void }) {
+  return (
+    <div className="grid min-w-0 gap-1">
+      <label className="grid gap-1 font-medium">
+        <span className="flex justify-between">
+          Reading speed <span className="tabular-nums text-primary">{speed}×</span>
+        </span>
+        <input
+          type="range"
+          className="h-8 w-full min-w-0 accent-primary"
+          min={0.6}
+          max={2}
+          step={0.05}
+          value={speed}
+          aria-valuetext={speed + ' times normal speed'}
+          onChange={(e) => change(+e.target.value)}
+        />
+      </label>
+      <div className="grid grid-cols-5 gap-1">
+        {[0.75, 1, 1.25, 1.5, 2].map((value) => (
+          <Button
+            key={value}
+            type="button"
+            variant={speed === value ? 'default' : 'outline'}
+            className="h-10 min-w-0 px-0 text-xs tabular-nums hover:opacity-100"
+            aria-pressed={speed === value}
+            onClick={() => change(value)}
+          >
+            {value}×
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WavePlayer({
+  text,
+  voice,
+  speed,
+  onStart,
+}: {
+  text: string;
+  voice: string;
+  speed: number;
+  onStart: () => void;
+}) {
+  const natural = narrators.some(([id]) => id === voice);
+  const [audio, setAudio] = useState<{ blob: Blob; speed: number }>();
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState('');
+  const [previewing, setPreviewing] = useState(false);
+  const player = useRef<HTMLAudioElement>(null);
+  const sample = useRef<HTMLAudioElement | null>(null);
   const worker = useRef<Worker | null>(null);
+
   function stop() {
     worker.current?.terminate();
     worker.current = null;
+    sample.current?.pause();
+    sample.current = null;
   }
   useEffect(() => stop, []);
   useEffect(() => {
     if (!audio) return;
-    const url = URL.createObjectURL(audio);
+    const url = URL.createObjectURL(audio.blob);
     setSrc(url);
     return () => URL.revokeObjectURL(url);
   }, [audio]);
+  useEffect(() => {
+    if (player.current && audio) {
+      player.current.defaultPlaybackRate = speed / audio.speed;
+      player.current.playbackRate = speed / audio.speed;
+    }
+    if (sample.current) sample.current.playbackRate = speed;
+  }, [speed, audio, src, progress]);
+
+  function preview() {
+    setError('');
+    if (previewing) {
+      stop();
+      setPreviewing(false);
+      return;
+    }
+    onStart();
+    const sound = new Audio(profiles + voice + '.mp3');
+    sample.current = sound;
+    sound.defaultPlaybackRate = speed;
+    sound.playbackRate = speed;
+    setPreviewing(true);
+    sound.onended = () => {
+      if (sample.current === sound) setPreviewing(false);
+    };
+    sound.play().catch(() => {
+      if (sample.current !== sound) return;
+      setPreviewing(false);
+      setError('Could not play this sample. Check your connection and try again.');
+    });
+  }
 
   function make() {
     setError('');
+    stop();
+    setPreviewing(false);
+    player.current?.pause();
     try {
       const script = englishScript(text);
-      const job = new Worker(assets + '/voice-worker.js');
+      const job = natural
+        ? new Worker(kokoroAssets + 'natural-worker.js', { type: 'module' })
+        : new Worker(assets + '/flite-speed.js');
       onStart();
       worker.current = job;
-      setBusy(true);
+      setProgress('Preparing speech…');
       const finish = (output?: Blob) => {
         if (worker.current !== job) return;
         stop();
-        setBusy(false);
-        if (output) setAudio(output);
+        setProgress('');
+        if (output) setAudio({ blob: output, speed });
         else
-          setError('Could not create audio. Check your connection for the voice download or try less text.');
+          setError(
+            'Could not create audio. Check your connection, shorten the text or try a lightweight voice.',
+          );
       };
-      job.onmessage = (e) => finish(e.data);
+      job.onmessage = (e) => {
+        if (worker.current !== job) return;
+        if (typeof e.data === 'string') setProgress(e.data);
+        else finish(e.data);
+      };
       job.onerror = () => finish();
-      job.postMessage({ voice, script });
+      job.postMessage({ voice, script, speed });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Voice unavailable.');
     }
@@ -185,35 +286,73 @@ function WavePlayer({ text, voice, onStart }: { text: string; voice: string; onS
 
   return (
     <>
-      <p className="text-sm text-muted-foreground">
-        Create an English recording on this device. The first use loads a 22 MB voice pack from this site. Up
-        to 6,000 characters. Accents are simplified.
-      </p>
-      {src && audio ? (
-        <>
-          <audio className="w-full min-w-0" controls src={src} aria-label="Listen to generated speech" />
-          <Button className="h-11" onClick={() => downloadFile(audio, 'narration.wav')}>
-            <Download /> Download WAV
-          </Button>
-        </>
-      ) : busy ? (
+      {progress ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span role="status">Preparing speech…</span>
+          <div role="status">
+            <p>{progress}</p>
+            {natural && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                This can take several minutes. Keep this tab open.
+              </p>
+            )}
+          </div>
           <Button
             variant="outline"
             className="h-11"
             onClick={() => {
               stop();
-              setBusy(false);
+              setProgress('');
             }}
           >
             Cancel
           </Button>
         </div>
+      ) : src && audio ? (
+        <>
+          <audio
+            ref={player}
+            className="w-full min-w-0"
+            controls
+            controlsList="nodownload noplaybackrate"
+            src={src}
+            aria-label="Listen to generated speech"
+          />
+          {audio.speed === speed ? (
+            <Button
+              className="h-11 hover:opacity-100 hover:shadow-md"
+              onClick={() => downloadFile(audio.blob, 'narration.wav')}
+            >
+              <Download /> Download WAV
+            </Button>
+          ) : (
+            <>
+              <p role="status" className="text-sm text-muted-foreground">
+                Playback is now {speed}×. Update the recording to save it at this speed.
+              </p>
+              <Button className="h-11 hover:opacity-100 hover:shadow-md" onClick={make}>
+                <Headphones /> Update WAV to {speed}×
+              </Button>
+            </>
+          )}
+        </>
       ) : (
-        <Button className="h-11" disabled={!text} onClick={make}>
-          <Headphones /> Create audio
-        </Button>
+        <>
+          {natural && (
+            <Button variant="outline" className="h-11" onClick={preview}>
+              {previewing ? <Square /> : <Play />}
+              {previewing ? 'Stop preview' : 'Preview voice'}
+            </Button>
+          )}
+          <p className="text-sm text-muted-foreground">
+            {natural
+              ? 'Creating audio loads about 125 MB on first use. Start with a short passage. For faster results, choose a lightweight voice.'
+              : 'This lightweight voice loads 22 MB on first use.'}{' '}
+            Your text stays on this device. Save up to 6,000 English characters at the selected speed.
+          </p>
+          <Button className="h-11 hover:opacity-100 hover:shadow-md" disabled={!text} onClick={make}>
+            <Headphones /> Create audio
+          </Button>
+        </>
       )}
       <ErrorBanner error={error} />
     </>
@@ -233,7 +372,7 @@ export function Player({ text, revision }: { text: string; revision: number }) {
   }, []);
   const id = (v: SpeechSynthesisVoice) => 'local-' + v.voiceURI + '-' + v.lang;
   const preferred = voices.find((v) => v.default) ?? voices[0];
-  const selected = choice || (preferred ? id(preferred) : 'slt');
+  const selected = choice || (preferred ? id(preferred) : 'af_heart');
   const device = voices.find((v) => id(v) === selected);
   return (
     <Panel className="min-w-0">
@@ -248,6 +387,17 @@ export function Player({ text, revision }: { text: string; revision: number }) {
             value={selected}
             onChange={(e) => setChoice(e.target.value)}
           >
+            <optgroup label="Natural voices · WAV">
+              {narrators.map(([key, name]) => (
+                <option key={key} value={key}>
+                  {name} · {key.startsWith('a') ? 'US' : 'UK'} English · {key[1] === 'f' ? 'Female' : 'Male'}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Lightweight voices · WAV">
+              <option value="slt">English US · Flite SLT · WAV</option>
+              <option value="rms">English US · Flite RMS · WAV</option>
+            </optgroup>
             {voices.length > 0 && (
               <optgroup label="Installed on this device">
                 {voices.map((v) => (
@@ -262,40 +412,16 @@ export function Player({ text, revision }: { text: string; revision: number }) {
                 Voice no longer available
               </option>
             )}
-            <optgroup label="English audio export">
-              <option value="slt">English US · Flite SLT · WAV</option>
-              <option value="rms">English US · Flite RMS · WAV</option>
-            </optgroup>
           </select>
         </label>
-        {voices.length === 0 && (
-          <p className="text-xs text-muted-foreground">
-            No installed local voices detected. You can use either WAV voice without a GPU.
-          </p>
+        {device && (
+          <Button variant="outline" className="h-11" onClick={() => setChoice('af_heart')}>
+            Try natural voices & save WAV
+          </Button>
         )}
+        <Speed speed={speed} change={setSpeed} />
         {device ? (
-          <>
-            <label className="grid gap-1">
-              <span className="flex justify-between font-medium">
-                Reading speed <span className="tabular-nums">{speed.toFixed(1)}×</span>
-              </span>
-              <input
-                type="range"
-                className="h-8 w-full accent-primary"
-                min={0.6}
-                max={2}
-                step={0.1}
-                value={speed}
-                onChange={(e) => setSpeed(+e.target.value)}
-              />
-            </label>
-            <DevicePlayer
-              key={[revision, selected, speed].join(':')}
-              voice={device}
-              speed={speed}
-              text={text}
-            />
-          </>
+          <DevicePlayer key={revision + selected} voice={device} speed={speed} text={text} />
         ) : selected.startsWith('local-') ? (
           <p role="alert">Select a new local voice.</p>
         ) : (
@@ -303,6 +429,7 @@ export function Player({ text, revision }: { text: string; revision: number }) {
             key={revision + selected}
             text={text}
             voice={selected}
+            speed={speed}
             onStart={() => setChoice(selected)}
           />
         )}

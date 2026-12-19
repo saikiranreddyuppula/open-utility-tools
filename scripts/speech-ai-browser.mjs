@@ -145,7 +145,10 @@ async function browserContracts() {
     assert.equal(await p.evaluate(() => speechSynthesis.calls.length), 2);
     await p.evaluate(() => speechSynthesis.calls[1].onend());
     await p.getByText('Passage 2 of 4').waitFor();
+    await button(p, '1.5×').click();
+    assert(await p.getByText('Passage 2 of 4').isVisible());
     await button(p, 'Next passage').click();
+    assert.equal(await p.evaluate(() => speechSynthesis.calls.at(-1).rate), 1.5);
     await button(p, 'Previous passage').click();
     await button(p, 'Stop').click();
     await button(p, 'Summarize with browser AI').click();

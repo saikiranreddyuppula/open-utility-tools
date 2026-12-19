@@ -52,6 +52,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // The speech worker manages its large, versioned data files. Avoid a
+  // second copy or a background refresh on each recording. Let the browser
+  // handle byte-range requests for its short audio samples.
+  if (
+    url.pathname.startsWith('/voices/v1/') ||
+    (url.pathname.startsWith('/speech/kokoro-v1/') && /\.(bin|json|wasm)$/.test(url.pathname))
+  ) return;
+
   // Navigations: network-first, fall back to cache, then the offline page.
   if (request.mode === 'navigate') {
     event.respondWith(

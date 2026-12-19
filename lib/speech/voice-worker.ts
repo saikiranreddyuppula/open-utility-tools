@@ -3,7 +3,7 @@
 import { File, OpenFile, PreopenDirectory, WASI } from '@bjorn3/browser_wasi_shim';
 import { assets } from './text';
 
-self.onmessage = async ({ data }: MessageEvent<{ voice: 'slt' | 'rms'; script: string }>) => {
+self.onmessage = async ({ data }: MessageEvent<{ voice: 'slt' | 'rms'; script: string; speed: number }>) => {
   try {
     const response = await fetch(assets + '/flite.wasm');
     if (!response.ok) throw Error();
@@ -14,7 +14,17 @@ self.onmessage = async ({ data }: MessageEvent<{ voice: 'slt' | 'rms'; script: s
       ['out.wav', output],
     ]);
     const wasi = new WASI(
-      ['flite', '-voice', data.voice, '-f', 'in.txt', '-o', 'out.wav'],
+      [
+        'flite',
+        '-voice',
+        data.voice,
+        '--setf',
+        'duration_stretch=' + 1 / data.speed,
+        '-f',
+        'in.txt',
+        '-o',
+        'out.wav',
+      ],
       [],
       [
         new OpenFile(new File([])),
