@@ -63,3 +63,6 @@ scripts/_*
 docs/_*
 docs/NEW-TOOLS-PLAN.json
 docs/NEW-TOOLS-FINAL.json
+
+# Generated on-demand browser speech engines and licenses
+/public/speech/

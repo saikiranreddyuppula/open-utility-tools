@@ -12,6 +12,6 @@
     "resolveJsonModule": true,
     "paths": { "@/*": ["../*"] }
   },
-  "include": ["gen-registry.ts", "selftest.ts"],
+  "include": ["gen-registry.ts", "selftest.ts", "speech-assets.ts"],
   "comment2": "gen-tools-doc.ts and gen-llms.ts import the app registry (which imports .tsx); they are validated by Bun at runtime, not here."
 }

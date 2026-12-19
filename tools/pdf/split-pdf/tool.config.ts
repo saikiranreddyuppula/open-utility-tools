@@ -9,7 +9,7 @@ const meta: ToolMetaStatic = {
   tags: ['pdf', 'split', 'extract', 'pages', 'delete'],
   keywords: ['split pdf', 'extract pages', 'delete pages', 'pdf pages', 'remove pages'],
   icon: 'Scissors',
-  relatedTools: ['merge-pdf', 'rotate-pdf', 'pdf-metadata'],
+  relatedTools: ['merge-pdf', 'rotate-pdf', 'pdf-metadata', 'pdf-to-speech'],
   loadWasm: true,
 };
 

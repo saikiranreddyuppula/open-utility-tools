@@ -8,9 +8,9 @@
     "packages/*"
   ],
   "scripts": {
-    "predev": "bun run registry:gen",
+    "predev": "bun run registry:gen && bun scripts/speech-assets.ts",
     "dev": "next dev",
-    "prebuild": "bun run registry:gen && bun run og:gen",
+    "prebuild": "bun scripts/speech-assets.ts && bun run registry:gen && bun run og:gen",
     "build": "bash scripts/build.sh",
     "build:nocheck": "next build",
     "wasm:build": "bash scripts/build-wasm.sh && bun run registry:gen",
@@ -27,6 +27,8 @@
     "version:packages": "changeset version"
   },
   "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@echogarden/flite-wasi": "0.1.1",
     "@jridgewell/trace-mapping": "0.3.31",
     "@noble/post-quantum": "0.8.0",
     "@radix-ui/react-accordion": "latest",
@@ -45,6 +47,8 @@
     "@radix-ui/react-switch": "latest",
     "@radix-ui/react-tabs": "latest",
     "@radix-ui/react-tooltip": "latest",
+    "@wllama/wllama": "4.1.0",
+    "@wllama/wllama-compat": "4.1.0",
     "class-variance-authority": "latest",
     "clsx": "latest",
     "cmdk": "latest",
@@ -53,6 +57,7 @@
     "lucide-react": "latest",
     "next": "latest",
     "next-themes": "latest",
+    "pdfjs-dist": "6.5.438",
     "picomatch": "4.0.7",
     "react": "latest",
     "react-dom": "latest",

@@ -2,7 +2,7 @@
 
 > Transform, analyze & clean text
 
-112 tools. Each runs entirely in the browser.
+113 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/text/
 
@@ -107,6 +107,7 @@ Hub: https://www.openutilitytools.com/categories/text/
 - [Text Case Statistics Report](https://www.openutilitytools.com/tools/text-case-statistics-report/): Counts uppercase, lowercase, digit, punctuation and whitespace characters and reports their percentages.
 - [Text Diff](https://www.openutilitytools.com/tools/text-diff/): Compare two texts line-by-line and highlight additions and removals.
 - [Text Statistics & Frequency](https://www.openutilitytools.com/tools/text-statistics/): Analyze word frequency, character distribution and readability of text.
+- [Text to Speech](https://www.openutilitytools.com/tools/text-to-speech/): Listen to text or a TXT file, review a spoken summary or save English narration as a WAV file.
 - [Text Truncator](https://www.openutilitytools.com/tools/text-truncator/): Truncate text or each line to a maximum length by characters or words, appending an ellipsis or custom suffix.
 - [Text Wrapper](https://www.openutilitytools.com/tools/text-wrap/): Hard-wrap text to a fixed column width, breaking on word boundaries, with optional hanging indent and break-long-word handling.
 - [Title Case Converter](https://www.openutilitytools.com/tools/title-case/): Apply proper headline title case following style rules that keep small words like a, an, and, the lowercase except as the first or last word.

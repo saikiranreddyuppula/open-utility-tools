@@ -61,6 +61,7 @@ const eslintConfig = [
       'packages/rust/target/**',
       'packages/core/docs-api/**',
       'public/sw.js',
+      'public/speech/**',
     ],
   },
 ];
