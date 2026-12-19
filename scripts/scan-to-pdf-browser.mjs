@@ -21,12 +21,17 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 850 }, serviceWorkers: 'block' });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(origin + '/tools/image-threshold-bw/');
+    page.setDefaultTimeout(12000);
+    await page.goto(origin + '/tools/image-threshold-bw/', { waitUntil: 'networkidle' });
     const input = page.locator('main input[type=file]');
     const preview = page.getByRole('img', { name: 'black and white result' });
     const pngLink = page.getByRole('link', { name: 'Download PNG', exact: true });
     await input.setInputFiles(scan);
-    await pngLink.waitFor();
+    try {
+      await pngLink.waitFor();
+    } catch (error) {
+      throw new Error(JSON.stringify({ viewport: width, errors, body: (await page.locator('main').innerText()).slice(0, 1200) }), { cause: error });
+    }
     await input.setInputFiles(bad);
     await page.getByText('Could not load image. Try a JPG or PNG.', { exact: true }).waitFor();
     assert.equal(await pngLink.count(), 0);
