@@ -77,7 +77,7 @@ try {
         .filter({ has: page.locator('input[type=file]') })
         .last();
       const choose = panel.locator('input[type=file]');
-      const example = panel.getByRole('button', { name: 'Example' });
+      const example = panel.getByRole('button', { name: 'Example', disabled: false });
       const download = panel.getByRole('button', { name: /^Download/ });
       const result = panel.locator('[data-result]');
       await example.waitFor();

@@ -18,6 +18,9 @@ export function FileTask({ name, task }: { name: string; task: Task }) {
   const [result, setResult] = useState<Result | string>();
   const [headers, setHeaders] = useState<string[]>();
   const [example, setExample] = useState(false);
+  // The static export can paint the form before React attaches its file handlers.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   function load(next: File[], sample = false) {
     if (picker.current) picker.current.value = '';
@@ -57,7 +60,7 @@ export function FileTask({ name, task }: { name: string; task: Task }) {
     <section aria-label={name} className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
       <Panel className="min-w-0">
         <PanelHeader title="Input" className="h-auto min-h-12 flex-wrap py-1">
-          <Button variant="ghost" className="h-10" onClick={() => load(task.sample(), true)}>
+          <Button variant="ghost" className="h-10" disabled={!ready} onClick={() => load(task.sample(), true)}>
             <RotateCcw /> Example
           </Button>
           <Button variant="ghost" className="h-10" onClick={() => load([])} disabled={!files.length}>
@@ -75,6 +78,7 @@ export function FileTask({ name, task }: { name: string; task: Task }) {
               </span>
               <input
                 type="file"
+                disabled={!ready}
                 ref={picker}
                 aria-label={multiple ? 'Choose files' : 'Choose file'}
                 aria-describedby="file-limit"
@@ -106,6 +110,7 @@ export function FileTask({ name, task }: { name: string; task: Task }) {
             const choices = key === 'column' ? headers : field.choices;
             if (key === 'column' && !choices) return null;
             const props = {
+              disabled: !ready,
               value: options[key] || choices?.[0] || '',
               onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
                 setResult(undefined);
