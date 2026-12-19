@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { utterances, wave } from '../lib/speech/narration';
 import { readNotes, readPdf } from '../lib/speech/document';
 import { englishScript, pageRange, passages, sample, validateText } from '../lib/speech/text';
 import { getRelatedTools, getToolMeta, TOOLS } from '../lib/registry';
@@ -62,4 +63,25 @@ test('file readers reject binary, oversized, empty and invalid inputs', async ()
   await expect(readNotes(f(new Uint8Array([255])))).rejects.toThrow('UTF-8');
   await expect(readNotes(f('a'.repeat(300001)))).rejects.toThrow('300 KB');
   await expect(readPdf(f('broken'), new AbortController().signal)).rejects.toThrow('valid PDF');
+});
+
+test('Kokoro respects vocabulary IDs and bounds long pronunciations without truncation', () => {
+  expect(utterances('Hello. Yes!', (s) => (s === 'Hello.' ? 'a.' : 'b!'))).toEqual([[43, 4, 16, 44, 5]]);
+  const groups = utterances('123', () => 'a '.repeat(601));
+  expect(groups.every((g) => g.length <= 240)).toBe(true);
+  expect(groups.flat().filter((id) => id === 43)).toHaveLength(601);
+  expect(() => utterances('x', () => '')).toThrow('No speech');
+  expect(() => utterances('z', () => 'a'.repeat(500))).toThrow('Word too long');
+});
+
+test('24 kHz mono WAV preserves chunk order and clips out-of-range PCM', async () => {
+  const file = wave([new Float32Array([-2, -0.5]), new Float32Array([0, 0.5, 2])]);
+  const bytes = new DataView(await file.arrayBuffer());
+  expect(bytes.getUint32(4, true)).toBe(46);
+  expect(bytes.getUint32(24, true)).toBe(24000);
+  expect(bytes.getUint32(40, true)).toBe(10);
+  expect(Array.from({ length: 5 }, (_, i) => bytes.getInt16(44 + 2 * i, true))).toEqual([
+    -32768, -16384, 0, 16384, 32767,
+  ]);
+  expect(() => wave([])).toThrow('Empty audio');
 });

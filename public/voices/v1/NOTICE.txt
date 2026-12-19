@@ -1,0 +1,20 @@
+Kokoro-82M v1.0 by hexgrad, Apache License 2.0
+https://huggingface.co/hexgrad/Kokoro-82M
+ONNX conversion and voice profiles from onnx-community
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231
+License text available at /speech/kokoro-v1/LICENSE
+
+The .bin files in this directory are unchanged profiles from voices/.
+The joined onnx/model_quantized.onnx is distributed as six unchanged byte
+ranges via kokoro-q8-shards 1.0.0. The vocabulary is the model.vocab
+object extracted from tokenizer.json. The MP3 previews are synthesized
+with these profiles at speed 1 and encoded at 24 kHz, 64 kbps.
+Sample script
+On a quiet morning, the first train crossed the river just as the sun came up.
+
+Misaki JS 0.2.0 by Crealika
+License, notices and attribution at /speech/kokoro-v1/LICENSE,
+/speech/kokoro-v1/NOTICE and /speech/kokoro-v1/THIRD_PARTY_NOTICES.md
+
+ONNX Runtime Web 1.24.3 by Microsoft
+See ort-license.txt and ort-notices.txt in this directory.
