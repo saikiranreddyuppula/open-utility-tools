@@ -53,7 +53,8 @@ const { tool: jsonFormatterTool } = await import('../dist/tools/data/json-format
 const { runDeveloperTool, getDeveloperToolDefinition } = await import('../dist/developer-tools.js');
 
 await check('tool catalog ships all browser tools', () => {
-  assert.equal(TOOL_CATALOG.length, 1037);
+  const catalog = JSON.parse(readFileSync(new URL('../../../public/catalog.json', import.meta.url), 'utf8'));
+  assert.deepEqual(TOOL_CATALOG.map(t => t.slug).sort(), catalog.tools.map(t => t.slug).sort());
   assert.equal(
     getToolBySlug('json-formatter').packageImportPath,
     '@open-utility-tools/core/tools/data/json-formatter',

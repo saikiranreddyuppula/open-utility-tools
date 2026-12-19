@@ -1,5 +1,10 @@
 // Ordered follow-up tasks for pages where category order gives poor suggestions.
 export const RELATED_TASKS = new Map<string, string[]>([
+  ['file-hash', ['duplicate-file-finder', 'hash-compare-verify', 'batch-file-renamer']],
+  ['image-thumbnail-batch', ['batch-file-renamer', 'image-compress-quality', 'image-contact-sheet-builder']],
+  ['encoding-utf8-byte-inspector', ['text-file-to-utf8', 'unicode-inspector', 'encoding-unicode-normalization']],
+  ['csv-delimiter-converter', ['text-file-to-utf8', 'merge-csv-files', 'split-csv-file']],
+  ['csv-dedupe', ['merge-csv-files', 'csv-viewer', 'split-csv-file']],
   ['polynomial-evaluator', ['quadratic-equation-solver', 'expression-calculator', 'slope-line-equation']],
   ['hue-rotate-calculator', ['rgb-to-hsl-converter', 'color-invert-calculator', 'complementary-color-finder']],
   ['roman-numerals', ['roman-numeral-variants', 'number-base-converter', 'ordinal-number-converter']],

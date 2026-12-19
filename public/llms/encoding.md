@@ -2,7 +2,7 @@
 
 > Base64, hex, URL, compression & more
 
-55 tools. Each runs entirely in the browser.
+56 tools. Each runs entirely in the browser.
 
 Hub: https://www.openutilitytools.com/categories/encoding/
 
@@ -49,6 +49,7 @@ Hub: https://www.openutilitytools.com/categories/encoding/
 - [ROT-N Cipher (Custom Rotation)](https://www.openutilitytools.com/tools/encoding-rot-n-cipher/): Apply a Caesar-style rotation with any shift 0-25, with brute-force preview of all shifts.
 - [Shell Argument Escaper / Quoter](https://www.openutilitytools.com/tools/encoding-shell-arg-escape/): Safely quote text as a single shell argument for POSIX sh/bash or PowerShell.
 - [SQL String Escaper](https://www.openutilitytools.com/tools/encoding-sql-string-escape/): Escape text into a safe SQL string literal for common database dialects.
+- [Text File to UTF-8](https://www.openutilitytools.com/tools/text-file-to-utf8/): Convert UTF-16, Windows-1252 or UTF-8 files to UTF-8. Check the text and choose whether to include a byte order mark.
 - [Text to Binary](https://www.openutilitytools.com/tools/binary-text/): Convert text to its binary (and back), with a configurable separator.
 - [Unicode Confusables / Homoglyph Detector](https://www.openutilitytools.com/tools/encoding-unicode-confusables-detector/): Detect and normalize visually deceptive lookalike characters in text.
 - [Unicode Escape / Unescape](https://www.openutilitytools.com/tools/encoding-unicode-escape/): Convert characters to \uXXXX escape sequences or unescape them back to readable Unicode text.
